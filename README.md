@@ -24,22 +24,30 @@ Pages are in `src/content/docs/`. See the [contributing guide](src/content/docs/
 | `npm run preview` | Serve the built site locally |
 | `npm run lint` | Check Markdown style. `npm run lint:fix` fixes what it can |
 | `npm run typecheck` | Check the Astro and TypeScript files |
+| `npm test` | Check that the site can't be read without signing in |
 | `npm run deploy` | Build and deploy to Cloudflare |
+
+## Sign-in
+
+Only Team 401 members can read the site. A small Worker in `worker/` checks every request, including pictures and search data, and sends signed-out visitors to [auth.team401.org](https://auth.team401.org).
+
+The session is a signed cookie, so there is no database. It lasts 4 hours. After that, the browser checks with auth.team401.org again. Members who are still signed in there come straight back, and removed members don't.
+
+The `@team401/auth-worker` package isn't used here because it needs a D1 database.
+
+`npm run dev` has no sign-in, because it only runs on your computer.
 
 ## Deployment
 
-Nothing is published yet. Merging does not deploy, and the Worker has no web address.
-
-The Worker is `team401-docs`, set up in `cloudflare.config.ts`. Run the **Deploy** workflow by hand from the Actions tab. It needs the `CLOUDFLARE_API_TOKEN` secret.
+Nothing is published yet, and merging does not deploy. Run the **Deploy** workflow by hand from the Actions tab. It needs the `CLOUDFLARE_API_TOKEN` secret, with permission to edit Workers.
 
 ### Going live
 
-This repo is private, but **a private repo does not make the website private**. Do these in order:
-
-1. In Cloudflare Zero Trust, create an Access application for `docs.team401.org` and choose who can sign in.
-2. Remove the current redirect on `docs.team401.org`.
-3. Add `domains: ['docs.team401.org']` in `cloudflare.config.ts` and run the **Deploy** workflow.
-4. Open the site in a private browser window. It should ask you to sign in.
-5. Redirect `team401.org/Docs/*` to `docs.team401.org/*` so old links keep working. Page addresses have not changed.
-6. Add `push: branches: [main]` to `.github/workflows/deploy.yml` so merges deploy.
-7. Turn off GitHub Pages and delete the `gh-pages` branch, which still holds a copy of the old site.
+1. Register `docs` in the [auth repo](https://github.com/team401/auth) with a migration, like `0017_calibration_application.sql`. Use the `active_member` policy, the origin `https://docs.team401.org` and the callback `https://docs.team401.org/auth/callback`. Without this, auth.team401.org refuses the sign-in.
+2. Set the cookie secret with `openssl rand -base64 48 | npx wrangler secret put SESSION_SECRET`. Changing it later signs everyone out.
+3. Remove the current redirect on `docs.team401.org`.
+4. Uncomment `routes` in `wrangler.jsonc` and run the **Deploy** workflow.
+5. Open the site in a private browser window. It should ask you to sign in.
+6. Redirect `team401.org/Docs/*` to `docs.team401.org/*` so old links keep working.
+7. Add `push: branches: [main]` to `.github/workflows/deploy.yml` so merges deploy.
+8. Turn off GitHub Pages and delete the `gh-pages` branch, which still holds a copy of the old site.

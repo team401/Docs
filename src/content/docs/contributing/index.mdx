@@ -4,7 +4,7 @@ title: "Contributing to 401 Docs"
 
 import { FileTree, Steps } from '@astrojs/starlight/components';
 
-This site uses [Starlight](https://starlight.astro.build/), a documentation theme for [Astro](https://astro.build/). Pages are Markdown files, so you can add or fix one without knowing any web development.
+This site uses [Starlight](https://starlight.astro.build/), a documentation theme for [Astro](https://astro.build/). Pages are Markdown files, so you can add or fix one without knowing any web development. Only signed-in team members can read the site.
 
 ## Fix a page in your browser
 
@@ -48,6 +48,7 @@ Do this for bigger changes, so you can see them as you work.
    npm run lint
    npm run typecheck
    npm run build
+   npm test
    ```
 
    The build fails if a link to another page on this site is broken.
