@@ -1,0 +1,76 @@
+/* Team 401 colors, matching team401.org: maroon #861f41 and copper #d35401. */
+:root {
+  --t401-maroon: #861f41;
+  --sl-color-accent-low: #3d1804;
+  --sl-color-accent: #d35401;
+  --sl-color-accent-high: #ffb68a;
+  --sl-color-bg-nav: var(--t401-maroon);
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #fbe3d5;
+  --sl-color-accent: #b84900;
+  --sl-color-accent-high: #6b2a00;
+  --sl-color-bg-nav: var(--t401-maroon);
+}
+
+/* The header is maroon in both themes, so its text and icons stay white. */
+.page > header.header {
+  --sl-color-white: #fff;
+  --sl-color-text: #fff;
+  --sl-color-text-accent: #fff;
+  --sl-color-gray-1: #fff;
+  --sl-color-gray-2: #f3e3e8;
+  --sl-color-gray-3: #f3e3e8;
+  --sl-color-gray-5: #b96a83;
+  color: #fff;
+}
+
+.page > header.header select {
+  color: #fff;
+}
+
+.page > header.header option {
+  color: #000;
+}
+
+.page > header.header button[data-open-modal] {
+  background: rgb(0 0 0 / 0.25);
+  border-color: rgb(255 255 255 / 0.35);
+}
+
+.t401-button {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--sl-color-accent);
+  border-radius: 0.3rem;
+  background: transparent;
+  color: var(--sl-color-text-accent);
+  font: inherit;
+  font-size: var(--sl-text-sm);
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.t401-button--primary {
+  background: #b84900;
+  border-color: #b84900;
+  color: #fff;
+}
+
+.t401-button:hover {
+  filter: brightness(1.15);
+}
+
+/* Keep the shortcut hint readable on the maroon search box in light mode. */
+.page > header.header kbd {
+  background: rgb(0 0 0 / 0.35);
+  color: #fff;
+}
+
+/* On phones, the "On this page" bar sits under the header and uses page colors. */
+mobile-starlight-toc nav {
+  --sl-color-bg-nav: var(--sl-color-bg);
+}

@@ -1,0 +1,3 @@
+# Links to the old GitHub Pages site had /Docs/ in front of every page.
+/Docs/* /:splat 301
+/docs/* /:splat 301

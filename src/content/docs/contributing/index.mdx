@@ -1,0 +1,116 @@
+---
+title: "Contributing to 401 Docs"
+---
+
+import { FileTree, Steps } from '@astrojs/starlight/components';
+
+This site uses [Starlight](https://starlight.astro.build/), a documentation theme for [Astro](https://astro.build/). Pages are Markdown files, so you can add or fix one without knowing any web development.
+
+## Fix a page in your browser
+
+For a small change, you don't need to install anything.
+
+<Steps>
+
+1. Click **Edit page** at the bottom of the page you want to change.
+
+2. Make your change on GitHub, then click **Commit changes**.
+
+3. Choose to create a new branch and open a pull request. Someone on the team will review it.
+
+</Steps>
+
+## Run 401 Docs locally
+
+Do this for bigger changes, so you can see them as you work.
+
+<Steps>
+
+1. Install [Node.js](https://nodejs.org/). The version we use is in the `.nvmrc` file.
+
+2. Clone this repo and install its packages:
+
+   ```bash
+   git clone https://github.com/team401/Docs
+   cd Docs
+   npm ci
+   ```
+
+3. Start the site, then open the address it prints. The page updates each time you save.
+
+   ```bash
+   npm run dev
+   ```
+
+4. Before you open a pull request, run the same checks that GitHub will:
+
+   ```bash
+   npm run lint
+   npm run typecheck
+   npm run build
+   ```
+
+   The build fails if a link to another page on this site is broken.
+
+</Steps>
+
+## Project layout
+
+<FileTree>
+
+- astro.config.mjs Site settings and the left menu
+- src/
+    - content/docs/ Every page on the site
+        - index.mdx The home page
+        - programming/
+            - index.md
+            - images/ Pictures used by the pages beside it
+            - ...
+        - ...
+    - components/ Reusable pieces, such as the copy link button
+    - styles/ Team colors
+- public/ Files served as they are, such as animated GIFs
+
+</FileTree>
+
+## Add a page
+
+<Steps>
+
+1. Create a `.md` file in the right folder under `src/content/docs/`. The file path becomes the web address.
+
+2. Start it with a title. Don't add a `#` heading for the title, because the site does that for you.
+
+   ```md
+   ---
+   title: "My New Page"
+   ---
+
+   Your first paragraph goes here.
+   ```
+
+3. Add the page to `sidebar` in `astro.config.mjs` so it shows up in the left menu.
+
+</Steps>
+
+## Writing tips
+
+- **Link to another page** with its full address on the site, such as `/programming/coding-standards/`.
+- **Add a picture** by putting it in the `images` folder next to your page, then use `![What the picture shows](./images/my-picture.png)`. Put animated GIFs in `public/images/` instead and use `/images/my-animation.gif`.
+- **Add a callout** with `:::note`, `:::tip`, `:::caution` or `:::danger`:
+
+  ```md
+  :::caution
+  Turn the robot off first.
+  :::
+  ```
+
+- **Use tabs or cards** by naming the file `.mdx` instead of `.md`. The [Starlight docs](https://starlight.astro.build/components/using-components/) list every component.
+
+## Recommended VS Code extensions
+
+VS Code offers to install these when you open the project:
+
+- [Astro](https://marketplace.visualstudio.com/items?itemName=astro-build.astro-vscode)
+- [MDX](https://marketplace.visualstudio.com/items?itemName=unifiedjs.vscode-mdx)
+- [markdownlint](https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint) checks for style errors in Markdown files

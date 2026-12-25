@@ -1,0 +1,31 @@
+{
+  "name": "team401-docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint": "markdownlint-cli2 \"**/*.{md,mdx}\" \"#node_modules\"",
+    "lint:fix": "npm run lint -- --fix",
+    "typecheck": "astro check",
+    "deploy": "npm run build && cf deploy dist"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6",
+    "starlight-image-zoom": "^0.16.3",
+    "starlight-links-validator": "^0.27.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "cf": "^1.4.0",
+    "markdownlint-cli2": "^0.25.0",
+    "typescript": "^6.0.3"
+  }
+}
