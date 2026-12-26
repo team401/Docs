@@ -80,3 +80,66 @@ mobile-starlight-toc nav {
   list-style: none;
   padding-inline-start: 0.25rem;
 }
+
+/*
+ * Layout. Starlight pushes the page text against the "On this page" column and
+ * gives that column half of the spare room, which looks lopsided on big screens.
+ * Here the column is only as wide as it needs to be, and the text is centered.
+ */
+@media screen and (min-width: 72rem) {
+  :root {
+    --t401-toc-width: 15rem;
+  }
+
+  .right-sidebar-container,
+  .right-sidebar {
+    width: var(--t401-toc-width);
+  }
+
+  .right-sidebar-panel .sl-container {
+    width: auto;
+    max-width: none;
+  }
+
+  [data-has-sidebar][data-has-toc] .main-pane {
+    --sl-content-margin-inline: auto;
+    width: calc(100% - var(--t401-toc-width));
+  }
+}
+
+/* More room for text and tables once the screen has it to spare. */
+@media screen and (min-width: 90rem) {
+  :root {
+    --sl-content-width: 54rem;
+  }
+}
+
+/* A wide search box in the middle of the header. */
+@media (min-width: 50rem) {
+  .page > header.header .header {
+    --t401-search-width: 44rem;
+    --t401-header-side: calc((100% - var(--t401-search-width)) / 2 - var(--sl-nav-gap));
+    grid-template-columns:
+      minmax(max-content, var(--t401-header-side))
+      minmax(0, var(--t401-search-width))
+      minmax(max-content, 1fr);
+  }
+
+  .page > header.header .header > :last-child {
+    justify-self: end;
+  }
+
+  .page > header.header button[data-open-modal] {
+    max-width: none;
+  }
+}
+
+/* Line the search box up with the page text, which sits between two columns of different widths. */
+@media screen and (min-width: 72rem) {
+  [data-has-sidebar][data-has-toc] .page > header.header .header {
+    --t401-header-side: calc(
+      (100% - var(--t401-search-width) + var(--sl-sidebar-width) - var(--t401-toc-width)) / 2 -
+        var(--sl-nav-gap)
+    );
+  }
+}
