@@ -1,0 +1,33 @@
+---
+title: "G-code page"
+---
+
+A cheat sheet for speeds and codes, so you don't have to leave Mach3.
+
+![The G-code page](../images/g-code-screen.png)
+
+:::note
+G28 and G29 are swapped on this screen. The table below is right.
+:::
+
+| Code | What it does |
+| --- | --- |
+| `G0` | Move as fast as possible. Not for cutting |
+| `G1` | Move in a straight line at the feed rate |
+| `G2`, `G3` | Arc, clockwise or counterclockwise |
+| `G4` | Wait |
+| `G20`, `G21` | Inches, millimeters |
+| `G28` | Go to the home position |
+| `G29` | Come back from it |
+| `G31` | Move until the probe touches |
+| `G53` | Use machine coordinates for this one line |
+| `G54` to `G59` | Pick a work offset |
+| `G90`, `G91` | Positions from zero, or from where you are now |
+| `M0`, `M1` | Stop, or stop only if M1 BREAK is on |
+| `M3`, `M5` | Spindle on, spindle off |
+| `M6` | Change tool |
+| `M7`, `M8` | Mist or coolant on |
+| `M9` | Mist and coolant off |
+| `M30` | End, and go back to the start |
+
+See [Speeds and feeds](/fabrication/omio-x8/feeds-speeds/) for how to use the numbers on the left.

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Inter, Arial, Helvetica, sans-serif" role="img"><title>How a hole or pocket is probed</title><defs><marker id="a24292f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24292f"/></marker><marker id="ad35401" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d35401"/></marker><marker id="a861f41" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#861f41"/></marker><marker id="a2476b5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2476b5"/></marker><marker id="ac62828" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="a2e7d32" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker><marker id="a8b949e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker></defs><rect width="960" height="400" rx="12" fill="#fff"/><text x="240" y="40" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Hole or pocket center, from above</text>
+<rect x="70" y="70" width="340" height="270" rx="8" fill="#c9d1d8" stroke="#24292f" stroke-width="2"/>
+<circle cx="240" cy="205" r="105" fill="#fff" stroke="#24292f" stroke-width="2"/>
+<path d="M258 205 L328 205" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<path d="M222 205 L152 205" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<path d="M240 223 L240 293" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<path d="M240 187 L240 117" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<circle cx="240" cy="205" r="10" fill="#d35401" stroke="#24292f" stroke-width="2"/>
+<text x="240" y="372" font-size="17" fill="#24292f" text-anchor="middle">Touches all four walls, then finds the middle.</text>
+<text x="720" y="40" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Start height, from the side</text>
+<rect x="530" y="170" width="130" height="150" rx="2" fill="#c9d1d8" stroke="#24292f" stroke-width="2"/>
+<rect x="780" y="170" width="130" height="150" rx="2" fill="#c9d1d8" stroke="#24292f" stroke-width="2"/>
+<rect x="530" y="320" width="380" height="30" rx="2" fill="#ead9c3" stroke="#24292f" stroke-width="2"/>
+<rect x="710" y="114" width="20" height="40" rx="2" fill="#c3cad1" stroke="#24292f" stroke-width="2"/>
+<rect x="690" y="152" width="60" height="48" rx="6" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<circle cx="736" cy="166" r="5" fill="#4caf50" stroke="#fff" stroke-width="1"/>
+<path d="M720 200 L720 256" fill="none" stroke="#8b949e" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="720" cy="261" r="9" fill="#d35401" stroke="#24292f" stroke-width="2"/>
+<text x="720" y="372" font-size="17" fill="#24292f" text-anchor="middle">Ball already down inside, clear of the floor.</text></svg>

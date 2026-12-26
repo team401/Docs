@@ -1,0 +1,49 @@
+---
+title: "7. Spoilboard"
+---
+
+**Goal:** a flat board that can't shift, with Z zero on its top instead of on the stock.
+
+We're using one full-size board, not slats. You can surface one board in a single pass, so the zero is the same everywhere. Slats each move and swell on their own and leave steps at the seams.
+
+![The board with about 20 table screws, a grid of pin holes and a bare Z spot](../images/spoilboard-plan.svg)
+
+Start from the team's [2022 board in Onshape](https://cad.onshape.com/documents/439e1274ef8e3eab67b0cfe7/w/776ecc1baf6d367d18df2c8f/e/76bd33e7d200f7b5516dfc94) and change it to match this page. Take the slot measurements from [Baseline](/fabrication/omio-x8/upgrades/baseline/).
+
+## Design
+
+| Feature | Use |
+| --- | --- |
+| Material | 3/4 in MDF. Exterior-grade (Extira) handles coolant better |
+| Size | About 23-1/4 x 31-1/4 in, so the 1-1/2 in surfacing bit covers it all with no raised lip. Check that it fits the table |
+| Table screws | About 20, on the slot centers, no more than 8 in apart, with a row near every edge |
+| Pin holes | The same 3 x 4 grid of 1/4 in holes as the 2022 board, so the old jigs fit |
+| Z spot | A bare 3 x 3 in square, clear of the screws, where stock and tape never go |
+
+![Section through a screw: button head and washer in a counterbore, threaded into a T-nut in the table slot](../images/spoilboard-section.svg)
+
+| Screw hole | Size |
+| --- | --- |
+| Through hole | 9/32 in |
+| Counterbore | 3/4 in wide, 3/8 in deep, with a flat bottom |
+| Screw | 1/4-20 x 3/4 in button head with a 5/8 in washer. Check that it doesn't hit the bottom of the slot |
+
+Use button heads with washers, not flat heads. A flat head is a wedge, so it splits MDF and pulls through.
+
+## Build it
+
+- [ ] Cut the holes. Seal every face and edge with two coats of polyurethane or shellac. Coolant makes bare MDF swell.
+- [ ] Clean the table. Put in every screw loosely, then tighten from the middle out.
+- [ ] Surface the top about 0.02 in at a time. See [Surface the spoilboard](/fabrication/omio-x8/maintenance/#surface-the-spoilboard).
+- [ ] Reseal the top lightly.
+- [ ] Mark the Z spot clearly.
+
+## Move Z zero to the board
+
+- [ ] In CAM, put the origin at the bottom of the stock. See [Choose where Z zero is](/fabrication/omio-x8/cam/#choose-where-z-zero-is).
+- [ ] Put the touch plate on the Z spot and run **TOUCH PLATE Z**. The macro needs no changes.
+- [ ] Take the plate off and lower the cutter onto a sheet of paper on the board. Z should read close to 0.
+- [ ] Post old programs again before you use them, and add `ZBOARD` or `ZTOP` to every file name.
+- [ ] Tell everyone who runs the router. **GO TO XYZ 0** now drives through the stock.
+
+**Done when** two parts cut from different sheets both come free and leave only a faint mark in the board.

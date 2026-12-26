@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" font-family="Inter, Arial, Helvetica, sans-serif" role="img"><title>Air path to the mister</title><defs><marker id="a24292f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24292f"/></marker><marker id="ad35401" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d35401"/></marker><marker id="a861f41" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#861f41"/></marker><marker id="a2476b5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2476b5"/></marker><marker id="ac62828" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="a2e7d32" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker><marker id="a8b949e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker></defs><rect width="960" height="300" rx="12" fill="#fff"/><rect x="25" y="60" width="150" height="90" rx="8" fill="#eef1f4" stroke="#24292f" stroke-width="2"/>
+<text x="100.0" y="111" font-size="19" fill="#24292f" text-anchor="middle" font-weight="700">Compressor</text>
+<rect x="215" y="60" width="150" height="90" rx="8" fill="#eef1f4" stroke="#24292f" stroke-width="2"/>
+<text x="290.0" y="101" font-size="19" fill="#24292f" text-anchor="middle" font-weight="700">Regulator</text>
+<text x="290.0" y="123" font-size="16" fill="#24292f" text-anchor="middle">100 PSI max</text>
+<rect x="405" y="60" width="150" height="90" rx="8" fill="#fbe7ec" stroke="#861f41" stroke-width="2"/>
+<text x="480.0" y="101" font-size="19" fill="#24292f" text-anchor="middle" font-weight="700">Valve</text>
+<text x="480.0" y="123" font-size="16" fill="#24292f" text-anchor="middle">closed when off</text>
+<rect x="595" y="60" width="150" height="90" rx="8" fill="#eef1f4" stroke="#24292f" stroke-width="2"/>
+<text x="670.0" y="101" font-size="19" fill="#24292f" text-anchor="middle" font-weight="700">Mister</text>
+<text x="670.0" y="123" font-size="16" fill="#24292f" text-anchor="middle">block</text>
+<rect x="785" y="60" width="150" height="90" rx="8" fill="#eef1f4" stroke="#24292f" stroke-width="2"/>
+<text x="860.0" y="101" font-size="19" fill="#24292f" text-anchor="middle" font-weight="700">Nozzle</text>
+<text x="860.0" y="123" font-size="16" fill="#24292f" text-anchor="middle">at the cutter</text>
+<path d="M177 105 L211 105" fill="none" stroke="#2476b5" stroke-width="5" stroke-linejoin="round" marker-end="url(#a2476b5)"/>
+<path d="M367 105 L401 105" fill="none" stroke="#2476b5" stroke-width="5" stroke-linejoin="round" marker-end="url(#a2476b5)"/>
+<path d="M557 105 L591 105" fill="none" stroke="#2476b5" stroke-width="5" stroke-linejoin="round" marker-end="url(#a2476b5)"/>
+<path d="M747 105 L781 105" fill="none" stroke="#2476b5" stroke-width="5" stroke-linejoin="round" marker-end="url(#a2476b5)"/>
+<rect x="595" y="205" width="150" height="70" rx="8" fill="#dcebf7" stroke="#2476b5" stroke-width="2"/>
+<text x="670.0" y="246" font-size="17" fill="#24292f" text-anchor="middle" font-weight="700">Coolant bottle</text>
+<path d="M670 205 L670 154" fill="none" stroke="#d35401" stroke-width="5" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<text x="290" y="215" font-size="18" fill="#24292f" text-anchor="middle">Use a 2-way, normally closed valve.</text>
+<text x="290" y="238" font-size="18" fill="#24292f" text-anchor="middle">It blocks the air and does not vent it.</text></svg>

@@ -1,0 +1,107 @@
+---
+title: "Set the zero"
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import NeedsUpgrade from '~/components/NeedsUpgrade.astro';
+
+The zero tells the machine where your part is. The 3D probe finds X and Y. The touch plate sets Z with the real cutter.
+
+![The 3D probe touches the side of the stock for X and Y. Then the touch plate sets Z with the cutter fitted](./images/zero-tools.svg)
+
+:::danger
+The probe and the cutter are different lengths, so the probe **can't** set Z for the cutter. Always set Z after the cutter is in.
+:::
+
+## X and Y
+
+<Tabs>
+<TabItem label="3D probe">
+
+<NeedsUpgrade id="probe">Until then, use the By hand tab.</NeedsUpgrade>
+
+<Steps>
+
+1. Fit the probe in its collet and plug it into the Probe port. The light on it should be green.
+
+2. Raise it clear of everything. On the Probing page, press **TEST PROBE** and follow the messages. You do this once each time Mach3 starts.
+
+3. Check that **BALL DIA** is right, **AUTO ZERO** is lit and **G54** is selected.
+
+4. Jog to the start position for the button you want. For an outside corner, put the ball just above the part and about 1/8 in inside both edges.
+
+5. Press the button with your hand on the E-stop. It touches each side twice.
+
+6. Check it. Jog up, then to X0 Y0. The ball should be centered over the corner.
+
+7. **Take the probe out** and put it in its case.
+
+</Steps>
+
+![The probe starts just above the part, moves out past the edge, drops, then touches the side](./images/probe-outside.svg)
+
+For a hole or pocket, start with the ball already inside:
+
+![The probe touches all four walls of a hole and finds the middle](./images/probe-inside.svg)
+
+[The Probing page](/fabrication/omio-x8/screens/probing/) explains every button and setting.
+
+</TabItem>
+<TabItem label="By hand">
+
+Good enough for plate that has extra stock all the way around.
+
+<Steps>
+
+1. Fit the cutter, with the spindle off.
+
+2. Jog until the cutter is over the spot you want as zero.
+
+3. Press **X ZERO** and **Y ZERO**.
+
+</Steps>
+
+For a closer zero, use an edge finder. Touch an edge, move over by half the edge finder's diameter, then zero that axis.
+
+</TabItem>
+</Tabs>
+
+## Z with the touch plate
+
+![The plate sits flat with the clip on the cutter. The tool touches twice, then lifts, and Z zero is the surface under the plate](./images/touch-plate.svg)
+
+<Steps>
+
+1. Fit the cutter and tighten it.
+
+2. **Read the file name.** For `ZBOARD`, put the plate on the board's bare Z spot. For `ZTOP`, put it flat on the stock.
+
+3. Plug in the plate and put the clip on the cutter.
+
+4. **Test it.** Touch the plate to the cutter by hand. **PROBE ACTIVE** should light on the screen. If it doesn't, stop. The machine won't know when to stop either.
+
+5. Jog the cutter to about 1/2 in above the plate.
+
+6. Press **PROBE Z** on the main page, or **TOUCH PLATE Z** on the Probing page. The tool touches, lifts and touches again.
+
+7. **Take off the clip and the plate.**
+
+8. Check it. Lower the cutter by hand until it just drags a sheet of paper on the same surface. The Z position should read close to 0.
+
+</Steps>
+
+**PLATE HEIGHT** has to match the real thickness of the plate. If every part comes out too deep or too shallow by the same amount, check that first.
+
+### Without the plate
+
+1. Jog to about 1/8 in above the surface.
+2. Set the jog step to 0.01 in and lower the cutter until it's nearly touching.
+3. Set the step to 0.001 in. Slide a piece of paper under the cutter and lower until the paper drags.
+4. Press **Z ZERO**. You're about 0.004 in high, which is the paper.
+
+## Two ways to crash
+
+![GO TO XYZ 0 drives the cutter through the stock. An old ZTOP program cuts a full stock thickness too deep](./images/zero-crash.svg)
+
+- **GO TO XYZ 0** takes the cutter to Z 0 too. With the zero on the board, that's straight through your stock. Move X and Y by typing `G0 X0 Y0` in MDI instead, with Z raised.
+- **The wrong zero for the file.** Match the plate's position to `ZBOARD` or `ZTOP` every time.

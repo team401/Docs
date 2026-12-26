@@ -1,0 +1,51 @@
+---
+title: "Omio X8 Router"
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import UpgradeTable from '~/components/UpgradeTable.astro';
+
+The Omio X8-2200L is our CNC router. It cuts flat parts from aluminum plate, polycarbonate, Delrin and wood, and it drills and slots tube. A Windows PC running Mach3 controls it.
+
+:::danger[New here?]
+Read [Safety](/fabrication/omio-x8/safety/) first, and have a mentor with you for your first job.
+:::
+
+<CardGrid>
+  <LinkCard title="Run a job" description="Every step from file to finished part" href="/fabrication/omio-x8/running/" />
+  <LinkCard title="Set the zero" description="Probe X and Y, then touch off Z" href="/fabrication/omio-x8/zeroing/" />
+  <LinkCard title="Checklists" description="Before, during and after a job" href="/fabrication/omio-x8/checklists/" />
+  <LinkCard title="Something is wrong" description="Symptoms and fixes" href="/fabrication/omio-x8/troubleshooting/" />
+</CardGrid>
+
+## How a job goes
+
+![Eight steps: check, home, hold the stock, probe X and Y, swap to the cutter, set Z, air cut, then cut](./images/job-flow.svg)
+
+## Which way is which
+
+![From above, X plus is to the right and Y plus is away from you. From the front, Z plus is up](./images/axes.svg)
+
+These docs describe directions as you see them standing at the front. Machine Z 0 is the top of travel, so machine Z numbers are negative everywhere below that.
+
+## What is connected to what
+
+![The PC controls the control box by USB. The control box runs the motors, spindle and mister, and reads the probe. The water cooler runs on its own](./images/system.svg)
+
+## Specifications
+
+| | |
+| --- | --- |
+| Travel | X 565 mm (22.2 in), Y 770 mm (30.3 in) |
+| Z travel | 85 mm (3.3 in), or 140 mm (5.5 in) with the dust cover off |
+| Spindle | 2.2 kW, water cooled, 6,000 to 24,000 RPM |
+| Tool holder | ER20 collets, for shanks up to 1/2 in |
+| Fastest feed | 4,000 mm/min (157 in/min) |
+| Positioning accuracy | 0.05 mm (0.002 in) |
+| Weight | 90 kg (200 lb) |
+
+## Upgrades
+
+The router is being overhauled. Pages here describe how it works **once an upgrade is installed**, with a note saying what to do until then.
+
+<UpgradeTable />

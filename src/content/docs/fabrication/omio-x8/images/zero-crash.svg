@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="Inter, Arial, Helvetica, sans-serif" role="img"><title>Two ways to crash with a board zero</title><defs><marker id="a24292f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24292f"/></marker><marker id="ad35401" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d35401"/></marker><marker id="a861f41" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#861f41"/></marker><marker id="a2476b5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2476b5"/></marker><marker id="ac62828" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="a2e7d32" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker><marker id="a8b949e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker></defs><rect width="960" height="430" rx="12" fill="#fff"/><text x="240" y="40" font-size="22" fill="#c62828" text-anchor="middle" font-weight="700">GO TO XYZ 0</text>
+<rect x="40" y="320" width="400" height="50" rx="2" fill="#ead9c3" stroke="#24292f" stroke-width="2"/>
+<rect x="90" y="250" width="300" height="70" rx="2" fill="#c9d1d8" stroke="#24292f" stroke-width="2"/>
+<rect x="228.0" y="190" width="24" height="130" rx="1" fill="#e4e8ec" stroke="#24292f" stroke-width="2"/>
+<path d="M228.0 316 L252.0 304" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M228.0 298 L252.0 286" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M228.0 280 L252.0 268" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M228.0 262 L252.0 250" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M228.0 244 L252.0 232" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M228.0 226 L252.0 214" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M228.0 208 L252.0 196" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M290 150 L290 312" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round" marker-end="url(#ac62828)"/>
+<text x="240" y="405" font-size="18" fill="#24292f" text-anchor="middle">Drives through the stock to the board.</text>
+<text x="720" y="40" font-size="22" fill="#c62828" text-anchor="middle" font-weight="700">Old ZTOP program, board zero</text>
+<rect x="520" y="320" width="400" height="30" rx="2" fill="#ead9c3" stroke="#24292f" stroke-width="2"/>
+<rect x="520" y="350" width="400" height="30" rx="2" fill="#c3cad1" stroke="#24292f" stroke-width="2"/>
+<rect x="570" y="250" width="300" height="70" rx="2" fill="#c9d1d8" stroke="#24292f" stroke-width="2"/>
+<rect x="708.0" y="192" width="24" height="180" rx="1" fill="#e4e8ec" stroke="#24292f" stroke-width="2"/>
+<path d="M708.0 368 L732.0 356" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M708.0 350 L732.0 338" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M708.0 332 L732.0 320" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M708.0 314 L732.0 302" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M708.0 296 L732.0 284" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M708.0 278 L732.0 266" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M708.0 260 L732.0 248" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M708.0 242 L732.0 230" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M708.0 224 L732.0 212" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M708.0 206 L732.0 194" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M770 150 L770 366" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round" marker-end="url(#ac62828)"/>
+<text x="720" y="405" font-size="18" fill="#24292f" text-anchor="middle">Cuts a full stock thickness too deep.</text>
+<text x="590" y="372" font-size="16" fill="#24292f" text-anchor="middle">table</text></svg>

@@ -1,0 +1,61 @@
+---
+title: "Document a Machine"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Every shop machine gets the same set of pages, so people know where to look. A template makes them for you.
+
+## Make the pages
+
+<Steps>
+
+1. Set up the site on your computer. See [Contributing to 401 Docs](/contributing/#run-401-docs-locally).
+
+2. Run this with the machine's name:
+
+   ```bash
+   npm run new-machine -- "Haas Mini Mill"
+   ```
+
+   It makes a folder in `src/content/docs/fabrication/` and adds the machine to the menu and the Fabrication page.
+
+3. Open `src/data/machines.json` and write the machine's `about` line.
+
+4. Fill in each page. Notes that look like `{/* this */}` tell you what goes there. They never show on the site, so delete them as you go.
+
+</Steps>
+
+## What goes on each page
+
+| Page | It answers |
+| --- | --- |
+| Overview | What is this machine, and what is it good for? |
+| Safety | What could hurt me, and how do I stop it? |
+| Start up and shut down | How do I turn it on and leave it safe? |
+| Set up a job | How do I hold the material, pick a tool and set zero? |
+| Run a job | What do I press, in what order, and what should I see? |
+| Maintenance | What needs doing, and when was it last done? |
+| Troubleshooting | It's doing something odd. What now? |
+
+A bigger machine can have more pages. The [Omio router](/fabrication/omio-x8/) splits "Set up a job" into several and adds pages for its screens and upgrades. Put the file in the machine's folder, then add its name to `sidebar` in `machines.json`.
+
+## Writing for the shop
+
+- Put one action in each step, and start it with a verb.
+- Put a warning **before** the step it belongs to.
+- Give real numbers, such as "0.5 in" instead of "a little".
+- Use the exact words on the button or label.
+- Test it: watch someone new follow the page without helping them.
+
+## Pictures
+
+A labeled photo often beats a paragraph. Try to get these for every machine:
+
+- The whole machine from the front, with the main parts labeled
+- The emergency stop
+- The control panel or screen
+- A part clamped correctly, and one clamped badly
+- Any gauge, with what it should read
+
+Take photos in good light, get close, and keep people out of them.

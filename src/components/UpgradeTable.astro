@@ -1,0 +1,24 @@
+---
+/** The list of Omio upgrades and whether each one is finished. */
+import upgrades from '~/data/omio-upgrades.json';
+---
+
+<table>
+  <thead>
+    <tr><th>Upgrade</th><th>What you get</th><th>Needs</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    {
+      upgrades.map((item) => (
+        <tr>
+          <td>
+            <a href={`/fabrication/omio-x8/upgrades/${item.id}/`}>{item.name}</a>
+          </td>
+          <td>{item.gives}</td>
+          <td>{item.needs}</td>
+          <td>{item.done ? 'Done' : 'Not started'}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

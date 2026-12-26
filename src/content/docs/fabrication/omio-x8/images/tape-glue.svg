@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" font-family="Inter, Arial, Helvetica, sans-serif" role="img"><title>Tape and glue layers</title><defs><marker id="a24292f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24292f"/></marker><marker id="ad35401" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d35401"/></marker><marker id="a861f41" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#861f41"/></marker><marker id="a2476b5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2476b5"/></marker><marker id="ac62828" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="a2e7d32" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker><marker id="a8b949e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker></defs><rect width="960" height="300" rx="12" fill="#fff"/><rect x="60" y="40" width="440" height="60" rx="2" fill="#c9d1d8" stroke="#24292f" stroke-width="2"/>
+<path d="M505 70.0 L560 70.0" fill="none" stroke="#8b949e" stroke-width="2" stroke-linejoin="round"/>
+<text x="572" y="76" font-size="18" fill="#24292f" text-anchor="start">Thin plate</text>
+<rect x="60" y="100" width="440" height="24" rx="2" fill="#8fc1e8" stroke="#24292f" stroke-width="2"/>
+<path d="M505 112.0 L560 112.0" fill="none" stroke="#8b949e" stroke-width="2" stroke-linejoin="round"/>
+<text x="572" y="118" font-size="18" fill="#24292f" text-anchor="start">Painter&#x27;s tape, stuck to the plate</text>
+<rect x="60" y="124" width="440" height="18" rx="2" fill="#fff3b0" stroke="#24292f" stroke-width="2"/>
+<path d="M505 133.0 L560 133.0" fill="none" stroke="#8b949e" stroke-width="2" stroke-linejoin="round"/>
+<text x="572" y="139" font-size="18" fill="#24292f" text-anchor="start">Superglue</text>
+<rect x="60" y="142" width="440" height="24" rx="2" fill="#8fc1e8" stroke="#24292f" stroke-width="2"/>
+<path d="M505 154.0 L560 154.0" fill="none" stroke="#8b949e" stroke-width="2" stroke-linejoin="round"/>
+<text x="572" y="160" font-size="18" fill="#24292f" text-anchor="start">Painter&#x27;s tape, stuck to the board</text>
+<rect x="60" y="166" width="440" height="70" rx="2" fill="#ead9c3" stroke="#24292f" stroke-width="2"/>
+<path d="M505 201.0 L560 201.0" fill="none" stroke="#8b949e" stroke-width="2" stroke-linejoin="round"/>
+<text x="572" y="207" font-size="18" fill="#24292f" text-anchor="start">Spoilboard</text>
+<text x="480" y="275" font-size="17" fill="#24292f" text-anchor="middle">The glue joins tape to tape, so no glue touches the plate or the board.</text></svg>

@@ -1,0 +1,46 @@
+---
+title: "Maintenance"
+---
+
+| When | What to do |
+| --- | --- |
+| After every job | Clear chips from the table, rails and ball screws. Wipe the collet and taper |
+| Weekly | Check the water level, hoses and clamps. Clean the cooler's fan filter. Check that the spoilboard screws are tight |
+| Monthly | Clean and lubricate the rails and ball screws. Check the cutter for wobble. Check that the motor couplers are tight |
+| Every 3 to 6 months | Change the coolant in the spindle loop. Tighten the gantry, spindle mount and table bolts |
+| Every season | Back up `C:\Mach3`. Surface or replace the spoilboard. Check that the axes are square |
+
+Use the lubricant that Omio's manual calls for, and wipe off the extra. Oily rails collect chips.
+
+## Change the spindle coolant
+
+1. Turn off the spindle and the cooler.
+2. Drain the loop into a container.
+3. Flush it with distilled water and drain it again.
+4. Fill with premixed PC coolant (Mayhems XT1). Don't add water, and never put the mister's Kool Mist in this loop.
+5. Run the pump in short bursts, topping up until the bubbles stop.
+6. Check every fitting for leaks for 30 minutes before you use the spindle.
+
+## Surface the spoilboard
+
+1. Check that every table screw sits well below the surface. The board needs replacing when it's down to 5/8 in thick.
+2. Mister off, vacuum on, dust masks on.
+3. Scribble pencil lines over the whole board.
+4. Cut about 0.02 in at a time until the pencil is gone.
+5. Seal the top lightly, let it dry, and set Z zero again before the next job.
+
+## Check that it's square
+
+1. Drill four small holes in scrap at the corners of a big rectangle.
+2. Measure both diagonals. They should match within about 0.010 in.
+3. If they don't, tell a mentor before you adjust anything.
+
+## Back up Mach3
+
+Copy all of `C:\Mach3` to a USB drive. The settings live in the `.xml` file named after the profile. Without it, the machine moves the wrong distances.
+
+## Log
+
+| Date | What was done | Who |
+| --- | --- | --- |
+| | | |

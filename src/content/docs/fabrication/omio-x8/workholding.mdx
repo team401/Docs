@@ -1,0 +1,56 @@
+---
+title: "Hold the stock"
+---
+
+import NeedsUpgrade from '~/components/NeedsUpgrade.astro';
+
+If the stock moves, the part is ruined and the cutter usually breaks. Hold it well enough that you can't move it by hand.
+
+<NeedsUpgrade id="spoilboard">Until then, check that the current MDF board is tight to the table before every job.</NeedsUpgrade>
+
+## Pick a method
+
+| Job | Method |
+| --- | --- |
+| Thin plate, medium or large parts | Tape and glue |
+| Plate over 1/8 in, or any part under about 4 x 4 in | Screws and tabs |
+| Tube | Tube fixture or vises |
+
+## Tape and glue
+
+Good for thin sheet that clamps would bend.
+
+![Painter's tape on the plate and on the board, with superglue between the two layers](./images/tape-glue.svg)
+
+1. Wipe the plate and the board clean and dry. Oil stops the tape from sticking.
+2. Cover the bottom of the plate with painter's tape, side by side without overlaps. Rub it down.
+3. Do the same on the board where the plate will go.
+4. Put thin lines of superglue on one side. Use regular thin superglue, because gel doesn't spread.
+5. Press the plate down and hold it flat for a minute.
+
+Afterward, peel slowly from one edge. Coolant weakens tape, so use screws for long jobs with a lot of mist.
+
+## Screws and tabs
+
+1. Pick spots in the scrap area, or use holes that the part needs anyway.
+2. Drill clearance holes in the plate and small pilot holes in the board.
+3. Drive wood screws until snug. Don't pull thin plate into a bow.
+4. **Draw every screw in CAM** so the simulation shows a collision.
+5. Add tabs so the part can't come loose on the last pass.
+
+For small parts, cut the holes first, pause, put screws through them, and then cut the outline.
+
+## Tube
+
+1. Clamp the tube in the fixture or vises, against the same stop every time.
+2. Check that it sits flat and doesn't rock.
+3. Keep clamps out of the path, including where the tool moves between holes.
+4. To cut the other side, flip the tube against the same stop.
+
+Our vise and bumper jigs drop onto the spoilboard's 1/4 in pin holes, so they go back to the same place each time.
+
+## Before you cut
+
+- Push hard on the stock. Does it move?
+- Is every clamp and screw lower than the program's clearance height?
+- Is the Z spot on the board still bare?

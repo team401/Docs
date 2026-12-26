@@ -1,0 +1,13 @@
+---
+title: "Later ideas"
+---
+
+The router works without these.
+
+- **Fixed tool setter.** A sensor bolted to the table could measure each new tool by itself, so nobody has to set Z by hand. This is the biggest upgrade left for jobs with several tools.
+- **Safer GO TO XYZ 0.** Make the button lift Z to the top, then move only X and Y.
+- **Safer touch plate macro.** M930 doesn't check whether the probe input is already on before it starts. The other probing macros do.
+- **Fix the labels.** Swap G28 and G29 on the G-code page. On Diagnostics, change "Broche" to "Spindle" and "Coolent" to "Coolant".
+- **Better G-code page.** Add `M7`, `M8`, `M9`, `G31` and a startup checklist.
+- **Overheat alarm.** A cheap thermostat board on the spindle could sound a buzzer. It should never control the pump.
+- **Flow sensor.** Stop the job by itself if the water stops.

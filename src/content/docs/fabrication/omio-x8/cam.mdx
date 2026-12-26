@@ -1,0 +1,50 @@
+---
+title: "Prepare the program"
+---
+
+import NeedsUpgrade from '~/components/NeedsUpgrade.astro';
+
+CAM software turns your CAD model into G-code. These settings have to match how you'll set up the machine.
+
+## Settings that matter
+
+| Setting | Use |
+| --- | --- |
+| Post processor | The generic Mach3 post (Mach3Mill) |
+| Units | Inches |
+| Work offset | G54, unless you have a reason |
+| X and Y origin | A corner or hole you can reach with the probe |
+| Z origin | Bottom of the stock for through-cut plate. See below |
+| Stock size | What you **measured**, not what the label says |
+| Coolant | Mist for aluminum, off for wood |
+| Entry | Ramp or helix in. Don't plunge straight down |
+
+## Choose where Z zero is
+
+![Zero on the board compared with zero on top of the stock](./images/z-zero.svg)
+
+| | Zero on the board | Zero on the stock |
+| --- | --- | --- |
+| File name ends in | `ZBOARD` | `ZTOP` |
+| Use it for | Plate parts that you cut all the way through | Engraving, and pockets whose depth matters |
+| Stock top is at | Z = stock thickness | Z 0 |
+| Through cuts end at | Z 0 with tape, or Z -0.010 without | Stock thickness, plus 0.010 |
+
+Tube uses its own zero on the fixture.
+
+<NeedsUpgrade id="spoilboard">Until then, use `ZTOP`, because the current board isn't flat enough.</NeedsUpgrade>
+
+:::danger[Put ZBOARD or ZTOP in every file name]
+Running a `ZTOP` program with the zero on the board cuts a full stock thickness too deep, into the board and maybe the table.
+:::
+
+If you hold the plate with tape, add the tape's thickness to the stock height.
+
+## Check before you post
+
+- [ ] The simulation shows no red and no crash.
+- [ ] Every clearance and rapid height is above the stock, clamps and screws.
+- [ ] Clamps and screws are in the model.
+- [ ] The tool in CAM is the tool you'll fit: diameter, number of flutes and length.
+- [ ] After each tool change, the program moves X and Y **before** it moves Z down.
+- [ ] The file name says the part, the tool and `ZBOARD` or `ZTOP`, such as `intake-plate_4mm_ZBOARD`.

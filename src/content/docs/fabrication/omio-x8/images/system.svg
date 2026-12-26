@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="Inter, Arial, Helvetica, sans-serif" role="img"><title>What connects to what</title><defs><marker id="a24292f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24292f"/></marker><marker id="ad35401" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d35401"/></marker><marker id="a861f41" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#861f41"/></marker><marker id="a2476b5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2476b5"/></marker><marker id="ac62828" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="a2e7d32" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker><marker id="a8b949e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker></defs><rect width="960" height="460" rx="12" fill="#fff"/><rect x="380" y="170" width="200" height="110" rx="8" fill="#fbe7ec" stroke="#861f41" stroke-width="2"/>
+<text x="480.0" y="212" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Control box</text>
+<text x="480.0" y="234" font-size="16" fill="#24292f" text-anchor="middle">drives and</text>
+<text x="480.0" y="254" font-size="16" fill="#24292f" text-anchor="middle">motion card</text>
+<rect x="40" y="180" width="200" height="90" rx="8" fill="#eef1f4" stroke="#24292f" stroke-width="2"/>
+<text x="140.0" y="222" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Windows PC</text>
+<text x="140.0" y="244" font-size="16" fill="#24292f" text-anchor="middle">runs Mach3</text>
+<path d="M240 225 L376 225" fill="none" stroke="#24292f" stroke-width="4" stroke-linejoin="round" marker-end="url(#a24292f)" marker-start="url(#a24292f)"/>
+<text x="308" y="212" font-size="17" fill="#24292f" text-anchor="middle">USB</text>
+<rect x="40" y="40" width="200" height="80" rx="8" fill="#eef1f4" stroke="#24292f" stroke-width="2"/>
+<text x="140.0" y="86" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Pendant</text>
+<path d="M140 120 L140 176" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#a24292f)"/>
+<text x="152" y="154" font-size="16" fill="#24292f" text-anchor="start">wireless</text>
+<rect x="700" y="40" width="220" height="80" rx="8" fill="#eef1f4" stroke="#24292f" stroke-width="2"/>
+<text x="810.0" y="86" font-size="18" fill="#24292f" text-anchor="middle" font-weight="700">Motors and switches</text>
+<path d="M580 195 L640 195 L640 80 L696 80" fill="none" stroke="#24292f" stroke-width="4" stroke-linejoin="round" marker-end="url(#a24292f)" marker-start="url(#a24292f)"/>
+<rect x="700" y="185" width="220" height="80" rx="8" fill="#eef1f4" stroke="#24292f" stroke-width="2"/>
+<text x="810.0" y="232" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Spindle</text>
+<path d="M580 225 L696 225" fill="none" stroke="#24292f" stroke-width="4" stroke-linejoin="round" marker-end="url(#a24292f)"/>
+<rect x="700" y="340" width="220" height="90" rx="8" fill="#dcebf7" stroke="#2476b5" stroke-width="2"/>
+<text x="810.0" y="382" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Water cooler</text>
+<text x="810.0" y="404" font-size="16" fill="#24292f" text-anchor="middle">12 V, always on</text>
+<path d="M810 340 L810 269" fill="none" stroke="#2476b5" stroke-width="6" stroke-linejoin="round" marker-end="url(#a2476b5)" marker-start="url(#a2476b5)"/>
+<text x="824" y="312" font-size="17" fill="#2476b5" text-anchor="start">water</text>
+<rect x="380" y="340" width="200" height="90" rx="8" fill="#dcebf7" stroke="#2476b5" stroke-width="2"/>
+<text x="480.0" y="382" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Mister</text>
+<text x="480.0" y="404" font-size="16" fill="#24292f" text-anchor="middle">relay and valve</text>
+<path d="M480 280 L480 336" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linejoin="round" marker-end="url(#a2e7d32)"/>
+<text x="494" y="314" font-size="17" fill="#2e7d32" text-anchor="start">M7 / M9</text>
+<rect x="40" y="340" width="200" height="90" rx="8" fill="#e9f3ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="140.0" y="370" font-size="18" fill="#24292f" text-anchor="middle" font-weight="700">3D probe or</text>
+<text x="140.0" y="392" font-size="18" fill="#24292f" text-anchor="middle" font-weight="700">touch plate</text>
+<text x="140.0" y="413" font-size="16" fill="#24292f" text-anchor="middle">one at a time</text>
+<path d="M240 385 L310 385 L310 255 L376 255" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linejoin="round" marker-end="url(#a2e7d32)"/>
+<text x="322" y="300" font-size="16" fill="#2e7d32" text-anchor="start">Probe port</text></svg>

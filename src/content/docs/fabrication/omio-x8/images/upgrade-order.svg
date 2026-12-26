@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Inter, Arial, Helvetica, sans-serif" role="img"><title>Order of the upgrades</title><defs><marker id="a24292f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24292f"/></marker><marker id="ad35401" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d35401"/></marker><marker id="a861f41" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#861f41"/></marker><marker id="a2476b5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2476b5"/></marker><marker id="ac62828" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="a2e7d32" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker><marker id="a8b949e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker></defs><rect width="960" height="360" rx="12" fill="#fff"/><rect x="30" y="130" width="190" height="70" rx="8" fill="#fff" stroke="#861f41" stroke-width="2"/>
+<text x="125.0" y="171" font-size="19" fill="#24292f" text-anchor="middle" font-weight="700">1. Baseline</text>
+<rect x="270" y="30" width="190" height="70" rx="8" fill="#fff" stroke="#861f41" stroke-width="2"/>
+<text x="365.0" y="71" font-size="19" fill="#24292f" text-anchor="middle" font-weight="700">2. Cooling</text>
+<rect x="270" y="130" width="190" height="70" rx="8" fill="#fff" stroke="#861f41" stroke-width="2"/>
+<text x="365.0" y="171" font-size="19" fill="#24292f" text-anchor="middle" font-weight="700">3. Screens</text>
+<rect x="510" y="30" width="190" height="70" rx="8" fill="#fff" stroke="#861f41" stroke-width="2"/>
+<text x="605.0" y="71" font-size="19" fill="#24292f" text-anchor="middle" font-weight="700">6. Mister</text>
+<rect x="510" y="130" width="190" height="70" rx="8" fill="#fff" stroke="#861f41" stroke-width="2"/>
+<text x="605.0" y="171" font-size="19" fill="#24292f" text-anchor="middle" font-weight="700">4. 3D probe</text>
+<rect x="510" y="230" width="190" height="70" rx="8" fill="#fff" stroke="#861f41" stroke-width="2"/>
+<text x="605.0" y="271" font-size="19" fill="#24292f" text-anchor="middle" font-weight="700">5. Tool changes</text>
+<rect x="750" y="130" width="190" height="70" rx="8" fill="#fff" stroke="#861f41" stroke-width="2"/>
+<text x="845.0" y="171" font-size="19" fill="#24292f" text-anchor="middle" font-weight="700">7. Spoilboard</text>
+<path d="M220 150 L245 150 L245 65 L266 65" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<path d="M220 165 L266 165" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<path d="M460 65 L506 65" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<path d="M460 165 L506 165" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<path d="M460 175 L485 175 L485 265 L506 265" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<path d="M460 155 L485 155 L485 75 L506 75" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<path d="M365 200 L365 325 L845 325 L845 204" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/></svg>

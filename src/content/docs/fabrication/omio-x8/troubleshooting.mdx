@@ -1,0 +1,59 @@
+---
+title: "Troubleshooting"
+---
+
+Stop the machine first, then look for the symptom.
+
+## It won't move or connect
+
+| What you see | Check |
+| --- | --- |
+| RESET keeps flashing | Is the E-stop released? Is an axis sitting on a limit switch? Look at the [Diagnostics page](/fabrication/omio-x8/screens/diagnostics/) |
+| Mach3 doesn't control anything | Is the control box on? Restart Mach3. Use a USB 2.0 port, not USB 3.0, and check both ends of the cable |
+| Moves the wrong way or the wrong distance | Mach3 opened with the wrong profile. Close it and open the right one |
+| Jogging does nothing | Is **JOGGING** lit? Is the jog speed above 0%? |
+| Soft limit warning when you load a file | The part doesn't fit from this zero, or the machine hasn't been homed |
+| The pendant does nothing | Pair it again. See [Start up](/fabrication/omio-x8/startup/#pair-the-pendant) |
+
+## The part is wrong
+
+| What you see | Likely cause |
+| --- | --- |
+| Holes are oval, or one direction is off size | A motor coupler is slipping. Tighten its clamp screw |
+| Everything is too deep or too shallow by the same amount | **PLATE HEIGHT** is wrong, or the plate was on the wrong surface |
+| Cuts through on one side only | The board isn't flat, or the stock is bowed |
+| Position drifts during the job | The stock moved, or an axis lost steps. Slow down and take less depth |
+| All in the wrong place | Wrong work offset, or X and Y were zeroed on the wrong corner |
+| Outside cuts are too big or too small | The cutter in CAM doesn't match the real one |
+
+## The cut is bad
+
+| What you see | Try |
+| --- | --- |
+| Chatter | Less depth. Check clamping, tool stickout and the collet nut |
+| The cutter slides down out of the collet | Stop now. Wrong collet size, or dirt in it. Clean both and tighten again |
+| Aluminum welds to the cutter | Mist on, more feed, less RPM |
+| Broken cutters | Check for wobble, plunging straight down, and chips packing into the slot |
+
+## The spindle is hot or noisy
+
+Stop right away. Check that the pump is running and water is moving. The water should stay under 35 °C (95 °F). If it's noisy when it's cool, don't use it, and tell a mentor. The bearings may be going.
+
+## Probe and touch plate
+
+| What you see | Check |
+| --- | --- |
+| **PROBE ACTIVE** never lights | Plug, clip and wires. For the 3D probe, is its light on? |
+| **PROBE ACTIVE** is always on | Something is touching, the stylus is stuck, or a wire is shorted |
+| "Failed to find Probe" | The cutter started too high. Start within 1/2 in of the plate |
+| "Probe out of tolerance" | The two touches didn't match. Clean the plate and cutter and try again |
+| "PROBING STOPPED" | See the [message list](/fabrication/omio-x8/screens/probing/#messages) |
+
+## Mist
+
+| What you see | Check |
+| --- | --- |
+| Nothing comes out | Compressor on, regulator up, bottle full, nozzle clear |
+| The valve doesn't click | The mister's 2 A fuse, then the light on the relay |
+| Drips after it turns off | Lower the coolant bottle below the nozzle |
+| Air never stops | The valve is in backward, or a chip is stuck in it |

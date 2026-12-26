@@ -1,0 +1,19 @@
+[
+  {
+    "slug": "omio-x8",
+    "name": "Omio X8 router",
+    "about": "CNC router for plate, tube, plastic and wood",
+    "sidebar": [
+      { "slug": "", "label": "Overview" },
+      "safety",
+      { "label": "Use the router", "items": ["startup", "workholding", "cam", "zeroing", "running", "tool-changes", "feeds-speeds", "checklists"] },
+      { "label": "Mach3 screens", "items": ["screens", "screens/main", "screens/probing", "screens/diagnostics", "screens/g-code"] },
+      { "label": "Look after it", "items": ["maintenance", "troubleshooting"] },
+      {
+        "label": "Upgrades",
+        "items": ["upgrades", "upgrades/parts", "upgrades/baseline", "upgrades/cooling", "upgrades/screens", "upgrades/probe", "upgrades/tool-changes", "upgrades/mister", "upgrades/spoilboard", "upgrades/ideas"]
+      },
+      { "label": "Behind the scenes", "items": ["macros", "screenset", "references"] }
+    ]
+  }
+]

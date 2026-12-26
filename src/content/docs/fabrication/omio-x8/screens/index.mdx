@@ -1,0 +1,30 @@
+---
+title: "Mach3 screens"
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import NeedsUpgrade from '~/components/NeedsUpgrade.astro';
+
+Mach3 is the program that runs the router. We use our own set of screens, `Team401_v1.1.set`. Click the tabs along the top to switch pages.
+
+<NeedsUpgrade id="screens">Until then, you'll see the original WCP screens. They look similar, but the Probing page is empty.</NeedsUpgrade>
+
+<CardGrid>
+  <LinkCard title="Main screen" description="Load, zero, run and jog" href="/fabrication/omio-x8/screens/main/" />
+  <LinkCard title="Probing" description="Find edges, corners and centers" href="/fabrication/omio-x8/screens/probing/" />
+  <LinkCard title="Diagnostics" description="See every input and output" href="/fabrication/omio-x8/screens/diagnostics/" />
+  <LinkCard title="G-code" description="Speeds and common codes" href="/fabrication/omio-x8/screens/g-code/" />
+</CardGrid>
+
+## On every page
+
+- **RESET / STOP!** stops everything. It flashes until you clear it, and nothing moves while it flashes.
+- **FILE, MODE and INFO** show the loaded program, the active modes and messages. Read INFO when something refuses to run.
+- **LOG** opens the message history, and **CLEAR** empties the message line.
+- **MDI** runs one line of G-code when you type it and press Enter. Press Esc to leave it, or your next key press may go in the box.
+
+## Splash screens
+
+Mach3 shows one of these while it starts.
+
+![The Team 401 splash screens](../images/splash-screens.png)

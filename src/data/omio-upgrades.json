@@ -1,0 +1,9 @@
+[
+  { "id": "baseline", "name": "1. Baseline", "gives": "Backups, and the numbers later upgrades need", "needs": "Multimeter, calipers", "done": false },
+  { "id": "cooling", "name": "2. Spindle cooling", "gives": "A sealed water loop that is always on", "needs": "Upgrade 1, cooling parts", "done": false },
+  { "id": "screens", "name": "3. Mach3 screens", "gives": "Team 401 screens and the probing page", "needs": "Upgrade 1", "done": false },
+  { "id": "probe", "name": "4. 3D probe", "gives": "X and Y zero at the press of a button", "needs": "Upgrades 1 and 3, a DC supply", "done": false },
+  { "id": "tool-changes", "name": "5. Tool changes", "gives": "The router parks itself for tool changes", "needs": "Upgrade 3", "done": false },
+  { "id": "mister", "name": "6. Automatic mister", "gives": "Mist that follows the program", "needs": "Upgrades 1 to 3, mister parts", "done": false },
+  { "id": "spoilboard", "name": "7. Spoilboard", "gives": "A flat board that stays put, with Z zero on its top", "needs": "Upgrade 3, MDF, surfacing bit", "done": false }
+]

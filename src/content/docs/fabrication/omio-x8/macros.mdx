@@ -1,0 +1,83 @@
+---
+title: "How the macros work"
+---
+
+A macro is a small script that Mach3 runs when it reads an M-code. Ours are in `mach3/macros/Mach3Mill` in the [omio-401 repo](https://github.com/team401/omio-401), and go in `C:\Mach3\macros\Mach3Mill` on the router's PC.
+
+## List
+
+| Macro | Button | What it does |
+| --- | --- | --- |
+| `M930` | TOUCH PLATE Z | Sets Z zero with the touch plate |
+| `M938` | TEST PROBE | Checks the probe and unlocks the others |
+| `M939` | LOAD DEFAULTS | Fills in the settings |
+| `M940` | Outside center | Middle of a block or boss |
+| `M941` to `M944` | Outside corners | Front-left, front-right, back-left, back-right |
+| `M945` to `M948` | Outside edges | Left, right, front, back |
+| `M950` | Inside center | Middle of a hole or pocket |
+| `M951` to `M954` | Inside corners | Front-left, front-right, back-left, back-right |
+| `M955` to `M958` | Inside walls | Left, right, front, back |
+| `M960`, `M961` | Tube centers | X, Y |
+| `M962`, `M963` | Slot centers | X, Y |
+| `M965` | EDGE ANGLE | Measures only |
+| `M966` | MEASURE Z | Measures only |
+| `M6Start`, `M6End` | none | Run by themselves at a tool change |
+
+## Probing
+
+Every probing macro follows the same rules:
+
+1. **Check first.** The probe has passed its test, isn't already touching, and every setting makes sense.
+2. **Move with `G31`.** Sideways and downward moves use the probing move, so the machine stops if the ball touches anything on the way.
+3. **Touch twice.** A fast touch finds the surface, and a slow one measures it.
+4. **Allow for the ball.** The wall is half a ball away from where the center stopped.
+5. **Set zero last.** If anything fails, your old zero is still there.
+6. **Put things back.** Units, G90 or G91, and the feed go back to what they were.
+
+If the machine moves further than it was told, the macro stops. That catches displays that are locked to millimeters.
+
+## Touch plate
+
+`M930` touches the plate twice. If the two readings match within 0.010 in, it sets Z to the plate's thickness, so zero is the surface under the plate. Then it lifts 1/4 in clear. It works the same on the board or on the stock.
+
+## Tool change
+
+**`M6Start`** runs when the program asks for a tool:
+
+1. Stops the spindle and mist.
+2. Checks that X, Y and Z are homed. If not, it stays put and tells you what to do.
+3. Lifts to the top, and checks that Z really got there.
+4. Moves to the door at `DoorX`, `DoorY`, in millimeters from home.
+5. Tells you which tool to fit, and waits.
+
+**`M6End`** runs when you press Cycle Start. It only lifts Z to the top. It doesn't go back down to the old height, because the new tool may be longer.
+
+## Change a macro
+
+The probing macros `M938` to `M966` are made by a script, so don't edit them by hand. In the repo:
+
+```bash
+python tools/generate_probing_macros.py
+python tools/simulate_probing.py
+python tools/simulate_tool_change.py
+```
+
+The two simulators run the macros against a pretend machine, including broken probes and missed edges. Edit `M930`, `M6Start` and `M6End` directly. Then test on the router in the air, and in foam.
+
+### Things we learned
+
+- The Omio's controller doesn't support Mach3's `GetVar()`. Read the position with `GetOEMDRO(800)` for X, 801 for Y and 802 for Z.
+- Scripts have to wait for `IsMoving()` to finish, then wait a little more for the display to settle.
+- `GetOEMLED(825)` is the probe input. 807, 808 and 809 are on when X, Y and Z are **not** homed.
+
+## Other macros we looked at
+
+These are in `reference/community` in the repo. Don't install them.
+
+| Macro | Verdict |
+| --- | --- |
+| Tool change | Good idea, so ours is based on it. The original drops back to the old height, which would crash a longer tool |
+| Z touch plate | `M930` already does this, and touches twice |
+| X and Y edges and centers | They change the position before touching, so a missed touch leaves a wrong zero. They touch once, and move at full speed without watching the probe |
+
+Where everything came from is on the [references page](/fabrication/omio-x8/references/).

@@ -1,0 +1,44 @@
+---
+title: "2. Spindle cooling"
+---
+
+**Goal:** water always flows when the machine is on.
+
+We're replacing the pump in a bucket with a PC water cooler that has the pump, radiator, reservoir and fans in one unit. It runs at full speed whenever the machine is on. It has no fan controller, so there's nothing to set and nothing to forget.
+
+![Cool water goes from the pump to the spindle. Warm water comes back through the radiator](../images/cooling-loop.svg)
+
+## Power the cooler
+
+One 12 V supply runs the pump, the fans and later the mister.
+
+![One 12 volt supply feeds the pump, three fans and the mister fuse](../images/cooling-power.svg)
+
+- [ ] With the supply unplugged, cut off its round plug. Cut the single male (pin) end off the Molex splitter.
+- [ ] Find + and - on the supply with a meter.
+- [ ] Join supply + to the splitter's yellow wire, and supply - to both black wires. Cap the red wire.
+- [ ] Before you connect anything, check for +12 V between yellow and black at both sockets. **Reversed power can destroy the pump.**
+- [ ] Plug the pump into one Molex socket.
+- [ ] Cut the single input end off fan splitter A. Join its +12 V and ground wires to the supply. If the wires are all black, find them with a meter from the plug: pin 1 is ground and pin 2 is +12 V.
+- [ ] Plug one fan into splitter A. Plug splitter B into A's other end, and the other two fans into B.
+- [ ] Leave a tap on supply + and - for the mister.
+
+## Install the loop
+
+- [ ] Mount the cooler away from chips and **not above the control box**. Fit the fan filters.
+- [ ] Flush the old water out of the spindle and hose with distilled water. Replace any hose that's slimy or cracked.
+- [ ] Connect pump outlet > spindle in > spindle out > cooler inlet. Clamp every barb.
+- [ ] Turn the pump knob clockwise out of PWM mode, and start low.
+- [ ] Fill the reservoir with premixed coolant. Don't add water.
+- [ ] Run the pump in short bursts, topping up until the bubbles stop. Never run it dry.
+- [ ] Check for leaks for 30 minutes with the spindle off.
+- [ ] Run the spindle at medium speed for 10 minutes. The water should stay well under 35 °C.
+
+Never pinch a hose or block the flow with the pump on. The radiator may only be rated for 0.32 bar, or about 5 PSI.
+
+## Make it start with the machine
+
+- [ ] If the control box is rated 15 A or less, plug it and the cooler into one heavy-duty 15 A metal power strip. Its switch turns on both.
+- [ ] If it's rated higher, give the control box its own outlet and turn the cooler on first.
+
+**Done when** nothing leaks and the water stays under 35 °C on a real job. Nothing warns you if the pump stops, so feel the spindle now and then.

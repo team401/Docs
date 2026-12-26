@@ -1,0 +1,13 @@
+---
+/** A card for every machine in src/data/machines.json. */
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import machines from '~/data/machines.json';
+---
+
+<CardGrid>
+  {
+    machines.map((machine) => (
+      <LinkCard title={machine.name} description={machine.about} href={`/fabrication/${machine.slug}/`} />
+    ))
+  }
+</CardGrid>

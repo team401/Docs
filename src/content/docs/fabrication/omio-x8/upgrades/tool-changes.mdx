@@ -1,0 +1,20 @@
+---
+title: "5. Tool changes"
+---
+
+**Goal:** when a program asks for a new tool, the router lifts, parks where you can reach it, and waits.
+
+![The path of a tool change](../images/tool-change.svg)
+
+- [ ] Open `M6Start.m1s`. Set `DoorX` and `DoorY` to the position from [Baseline](/fabrication/omio-x8/upgrades/baseline/), in millimeters. The values in the file, 300 and -700, came from another team's machine.
+- [ ] Back up the `M6Start.m1s` and `M6End.m1s` already in `C:\Mach3\macros\Mach3Mill`, then copy in ours.
+- [ ] In **Config > General Config**, set Tool Change to **Stop Spindle, Wait for Cycle Start**.
+- [ ] Home the machine **with no tool fitted**, and type `T2 M6` in MDI. It should lift to the top first, then move to the door.
+- [ ] Press Cycle Start. It should only lift Z.
+- [ ] While it's paused, check that TOUCH PLATE Z works. If it doesn't, keep to one program for each tool.
+- [ ] Look at a two-tool program from CAM. After each `M6`, it has to move X and Y **before** it moves Z down.
+- [ ] Run a two-tool program in the air, then in foam.
+
+[Change tools](/fabrication/omio-x8/tool-changes/) covers the steps for every tool change. [How the macros work](/fabrication/omio-x8/macros/#tool-change) explains what the files do.
+
+**Done when** a two-tool program runs correctly in the air and then in foam.
