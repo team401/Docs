@@ -1,0 +1,116 @@
+---
+title: "Installing WPILib"
+description: Which WPILib version you need, and how to install it.
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+WPILib is the software library that runs our robots. Its installer gives you everything you need to write robot code:
+
+- A separate copy of VS Code, set up for robot projects
+- The right versions of Java and Gradle
+- Tools such as AdvantageScope, Elastic, Glass and SysId
+
+You need the WPILib copy of VS Code even if you already have VS Code. The two don't affect each other.
+
+## Pick a version
+
+The version has to match the robot's controller, because the 2027 season replaces the roboRIO with Systemcore.
+
+| Robot | Controller | WPILib version |
+| --- | --- | --- |
+| 2027 robot, and anything moved to Systemcore | Systemcore | [Latest 2027 release](https://github.com/wpilibsuite/allwpilib/releases) |
+| 2026 robot and older | roboRIO | [2026.2.1](https://github.com/wpilibsuite/allwpilib/releases/tag/v2026.2.1) |
+
+Each year installs in its own folder, so you can have both. If you aren't sure which one you need, look at `projectYear` in the project's `.wpilib/wpilib_preferences.json` file.
+
+:::caution[2027 is still in beta]
+As of December 2026, the newest 2027 release is `2027.1-1.0-beta`. WPILib, the Systemcore image, the Driver Station and the vendor libraries all have to match, so ask a programming lead before you update one of them. Everyone should install the full release when it comes out at kickoff.
+:::
+
+## Check your computer
+
+WPILib 2027 needs one of these, and all must be 64-bit:
+
+- Windows 11
+- macOS 15 or newer
+- Ubuntu 26.04 or Debian 13
+
+Windows 10 isn't supported anymore. It may still work, but an update could break it.
+
+The download is about 2.5 GB, so do it at home or on fast Wi-Fi.
+
+## Install it
+
+<Steps>
+
+1. Open the release for your version from the table above. Scroll to **Downloads** and get the file for your computer.
+
+2. Open the installer.
+
+   <Tabs syncKey="os">
+   <TabItem label="Windows">
+
+   Right-click the `.iso` file and choose **Mount**, then run `WPILibInstaller.exe`. If Windows says it protected your PC, click **More info**, then **Run anyway**.
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   Open the `.dmg` file, then open **WPILibInstaller**.
+
+   </TabItem>
+   <TabItem label="Linux">
+
+   Put your version in place of `VERSION`:
+
+   ```bash
+   tar -xf WPILib_Linux-VERSION.tar.gz
+   cd WPILib_Linux-VERSION/
+   ./WPILibInstaller
+   ```
+
+   </TabItem>
+   </Tabs>
+
+3. Click **Start** and choose **Everything**.
+
+4. Click **Install for this User**. It doesn't need an administrator password.
+
+5. For VS Code, choose **Download for this computer only**. Click **Next** when it finishes, then wait for the install to complete.
+
+</Steps>
+
+The [WPILib installation guide](https://docs.wpilib.org/en/latest/docs/zero-to-motion/wpilib-setup.html) has pictures of each screen. For a 2026 robot, use the [2026 guide](https://docs.wpilib.org/en/2026/docs/zero-to-robot/step-2/wpilib-setup.html).
+
+## Check that it works
+
+You don't need a robot for this.
+
+<Steps>
+
+1. Open **WPILib VS Code** for your year from the Start menu, the desktop or your Applications folder.
+
+2. [Clone](/programming/getting-started/installing-git/) a robot project that uses the same year, and open its folder.
+
+3. Press `Ctrl+Shift+P` (`Cmd+Shift+P` on a Mac) and run **WPILib: Build Robot Code**. The first build downloads libraries, so it needs internet and takes a while.
+
+4. When it says `BUILD SUCCESSFUL`, run **WPILib: Simulate Robot Code** to try the code without a robot.
+
+</Steps>
+
+:::tip[Red errors in a new project]
+If VS Code can't find classes that end in `AutoLogged`, build the project once. AdvantageKit creates those classes during the build. If the errors stay, run **Java: Clean Java Language Server Workspace** from the same menu.
+:::
+
+## Move a 2026 project to 2027
+
+Open the project in the 2027 version of WPILib VS Code and accept the offer to import it. The importer makes a new project and fixes many of the renamed classes for you. You then need to add the vendor libraries again, because 2026 versions don't work.
+
+Read the [2027 changelog](https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html) and the list of [removed features](https://docs.wpilib.org/en/latest/docs/yearly-overview/removed-features.html) first. These changes matter most to us:
+
+- **The field origin moved.** Position (0, 0) is now the center of the field, and +X points toward the blue alliance. Check autos, vision and any saved field positions before you enable.
+- **Classes moved.** Packages that started with `edu.wpi.first` now start with `org.wpilib`, and constants are in `ALL_CAPS`. The importer updates many of them.
+- **Methods were renamed.** `robotInit()` is gone, so use the `Robot` constructor. In `TimedRobot`, the `Init` and `Exit` methods now end in `Start` and `End`.
+- **SmartDashboard, Shuffleboard and PathWeaver are gone.** We use Elastic, AdvantageScope and PathPlanner.
+
+The [compatibility table](https://github.com/wpilibsuite/SystemcoreTesting#software-compatibility) shows which vendor libraries work with each release.

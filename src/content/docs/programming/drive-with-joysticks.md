@@ -1,105 +1,89 @@
 ---
 title: "Drive With Joysticks Command"
+description: Use coppercore's DriveWithJoysticks command to drive a swerve robot.
 ---
 
-This command, placed inside of coppercore's wpilib_interface library, has several advanced features to help make driving smoother. These include:
+`DriveWithJoysticks` is a command in coppercore's `wpilib_interface` library. It turns two joysticks into field-centric swerve driving, and it adds:
 
-- enhanced sensitivity via squaring the magnitude of linear and rotational velocities
-- adjustable deadbands
-- adjustable max speeds (linear and rotational)
+- A deadband, so a joystick that isn't perfectly centered doesn't move the robot
+- An exponent, so small joystick movements give finer control
+- Maximum speeds that you can change while driving, such as for a slow mode
 
-## Using the Command
+## Add the library
 
-### Importing Library
-
-To import the command simply add this line to the robot code's build.gradle under dependencies similar to how other coppercore dependencies are added
+Add this to `dependencies` in the robot project's `build.gradle`, next to the other coppercore lines:
 
 ```groovy
 dependencies {
-    ...
-    implementation "io.github.team401.coppercore:wpilib_interface:$version"
-    ...
+    // ...
+    implementation "io.github.team401.coppercore:wpilib_interface:$coppercoreVersion"
 }
 ```
 
-## Setting Up Drive Subsystem
+See [Use coppercore in a project](/programming/getting-started/#use-coppercore-in-a-project) for how to choose a version.
 
-In order to use this command, the drive subsystem must implement the DriveTemplate located in wpilib_interface library:
+## Set up the drive subsystem
+
+The drive subsystem has to implement `DriveTemplate`, which has one method:
 
 ```java
-public class SwerveDrive implements DriveTemplate {
-    ...
-}
+public void setGoalSpeeds(ChassisSpeeds goalSpeeds, boolean fieldCentric);
 ```
 
-***Note:*** by implementing DriveTemplate, you DO NOT have to extend SubsystemBase, this step is already included within the DriveTemplate.
-
-### Adding SetGoalSpeeds method
-
-The DriveTemplate also requires that the driveSubsytem have a setGoalSpeeds method. This is how the DriveWithJoysticks command will tell drive what speeds are being commmanded. An example of adding this to the talonfx-swerve used in 2025 is shown below.
+The command calls it every loop while it's running. `DriveTemplate` is an interface, so your class still extends `SubsystemBase`. This example is a shorter version of our 2026 code:
 
 ```java
-public class Drive implements DriveTemplate {
-    public ChassisSpeeds goalSpeeds = new ChassisSpeeds();
-    //...
-    public void setGoalSpeeds(ChassisSpeeds speeds) {
-        this.goalSpeeds = speeds;
-    }
+public class Drive extends SubsystemBase implements DriveTemplate {
+    // ...
 
-    // NOTE: parameter was removed from this method since we set goal speeds elsewhere
-    public void runVelocity() { 
-        // Calculate module setpoints
-        ChassisSpeeds discreteSpeeds = ChassisSpeeds.discretize(goalSpeeds, 0.02); // only difference is found on this line, where speeds discretized are based on set goal speeds
-        SwerveModuleState[] setpointStates = kinematics.toSwerveModuleStates(discreteSpeeds);
-        SwerveDriveKinematics.desaturateWheelSpeeds(setpointStates, TunerConstants.kSpeedAt12Volts);
-
-        // Log unoptimized setpoints and setpoint speeds
-        Logger.recordOutput("SwerveStates/Setpoints", setpointStates);
-        Logger.recordOutput("SwerveChassisSpeeds/Setpoints", discreteSpeeds);
-
-        // Send setpoints to modules
-        for (int i = 0; i < 4; i++) {
-            modules[i].runSetpoint(setpointStates[i]);
+    @Override
+    public void setGoalSpeeds(ChassisSpeeds goalSpeeds, boolean fieldCentric) {
+        if (!fieldCentric) {
+            runVelocity(goalSpeeds);
+            return;
         }
 
-        // Log optimized setpoints (runSetpoint mutates each state)
-        Logger.recordOutput("SwerveStates/SetpointsOptimized", setpointStates);
+        // "Forward" is away from the driver, so turn it around for red.
+        boolean isRed = DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Red;
+        Rotation2d rotation = isRed ? getRotation().plus(Rotation2d.kPi) : getRotation();
+
+        runVelocity(ChassisSpeeds.fromFieldRelativeSpeeds(goalSpeeds, rotation));
     }
 }
 ```
 
-Furthermore, to keep things uniform throughout code, any other commands for running velocity should now be sent to setGoalSpeeds method. Braking could be done like so `drive.setGoalSpeeds(new ChassisSpeeds(0));`
+`runVelocity` is the method from the AdvantageKit swerve template that sends speeds to the modules.
 
-### Adjusting RunVelocity
+:::caution[WPILib 2027]
+This example is for 2026. In 2027 the field's +X direction points toward the blue alliance, so the red and blue directions change. Test this with the robot on blocks before you drive it.
+:::
 
-finally, remove the parameter from runVelocity method like above, and add this runVelocity method to the end of the drivetrains periodic method. If you notice drive isn't moving, you likely forgot this step.
+## Use the command
 
-```java
-@Override
-public void periodic {
-    //...
-    this.runVelocity();
-    //...
-}
-```
-
-***Note:*** This is needed because the DriveWithJoysticks command calls setGoalSpeeds every loop, however, without ever running runVelocity the robot would never move. Speeds would be updated but never sent to drive motors.
-
-## Adding Command to RobotContainer
-
-This just involved setting the default command for drive to a new instance of the DriveWithJoysticks command. Linear and angular speeds should match the max of those set in drive subsystem.
+Make it the drive subsystem's default command:
 
 ```java
 drive.setDefaultCommand(
-    new DriveWithJoysticksCommand(
-        drive, // type: DriveTemplate
-        leftJoystick, // type: CommandJoystick
-        righJoystick, // type: CommandJoystick
-         maxLinearSpeed, // type: double (m/s)
-         maxAngularSpeed, // type: double (rad/s)
-         joystickDeadband // type: double
-    )
-);
+    new DriveWithJoysticks(
+        drive,
+        leftJoystick, // CommandJoystick: moves the robot
+        rightJoystick, // CommandJoystick: turns the robot
+        MetersPerSecond.of(4.0), // maximum speed
+        RadiansPerSecond.of(Math.PI), // maximum turning speed
+        0.1, // deadband, from 0 to 1
+        2.0)); // exponent
 ```
 
-***Note:*** If joysticks behave with too much sensitivity (barely tapping causes movement) increase the deadband, maybe 0.05 -> 0.1
+The numbers are examples. The maximum speeds shouldn't be higher than what your drivetrain can do.
+
+If you don't use `CommandJoystick`, another constructor takes three `Supplier<Double>` values: X, Y and rotation.
+
+## Tuning
+
+| Problem | Try |
+| --- | --- |
+| The robot moves when nobody touches the joysticks | Raise the deadband, such as from 0.05 to 0.1 |
+| Slow movements are hard to control | Raise the exponent. At 2.0, half joystick gives a quarter of full speed |
+| The robot doesn't move at all | Check that `setGoalSpeeds` sends the speeds to the modules |
+
+To change the top speed while driving, such as from a button, call `setMaxSpeeds` on the command.

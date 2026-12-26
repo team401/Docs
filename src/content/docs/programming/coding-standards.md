@@ -1,53 +1,39 @@
 ---
 title: "Team 401 Code Standards"
+description: How we format, name and review robot code.
 ---
 
-Code standards are a set of guidelines and rules that software teams adhere to when writing code. This ensures consistency throught all codebases. These standards make it easier for developers to collaborate, maintain, and understand code, ultimately improving the quality and reliability of software.
+Code standards keep all of our code looking the same, so anyone on the team can read and change it.
 
-The [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html) serves as a reference for developers working on Google projects. We will be using it as our baseline so by default, follow its rules. Any deviations or additions will be detailed here, but follow their document when in doubt.
+We start from the [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html). This page lists what matters most and where we differ. If this page doesn't cover something, follow Google's guide.
 
-**Right now, this document is incomplete and unconfirmed. Its word is not law.**
+## Formatting is automatic
 
-## Style Standards
+You don't have to format code by hand. Our robot projects use [Spotless](https://github.com/diffplug/spotless), which formats every Java file **each time you build**.
 
-### Spacing
+- **To format without building:** run `./gradlew spotlessApply` in the terminal.
+- **To format one file in VS Code:** press `Ctrl+Shift+P` and run **Format Document**. This needs the Spotless Gradle extension, which has the ID `richardwillis.vscode-spotless-gradle`.
 
-We indent with 4 spaces.
+Build before you commit, so formatting changes don't show up later in someone else's pull request.
 
-### Symbol Naming
+Indentation depends on the repository. The 2026 robot code uses 2 spaces, and coppercore uses 4. Let Spotless decide, and don't change its settings in the middle of a season.
 
-We do not use Hungarian prefixes/suffixes (eg: `m_RobotContainer`).  Instead, we follow cammel case convention (eg: `fluffyDog`). If you copy code from WPI's examples, rename the variables.
+## Names
 
-Try to name your variables as clearly as possible. Include exactly what they represent and what units they are in. Variable names should be relatively brief: instead of `distanceToTravelInMeters`, try `travelDistanceMeters`.
+- Use `camelCase` for variables and methods, such as `fluffyDog`. Use `PascalCase` for classes.
+- Don't use prefixes such as `m_robotContainer`. If you copy code from a WPILib example, rename the variables.
+- Say what a value is and what units it's in, but keep it short. Use `travelDistanceMeters`, not `distance` or `distanceToTravelInMeters`.
+- Name commands after what they do. If a command is only for auto, start its name with `Auto`, such as `AutoIntake`, or put it in an `auto` folder.
 
-### Some Emphasized Items
+## Writing code
 
-* No single-line if/else blocks. (eg: No: `if (true) { completeAction() }`)
-* One statement per line. (eg: No: `first(); second();`)
-* One variable per declaration (Multi-declarations mess up the Gradle LSP). (eg: No: `int a, b = 5;`)
-* Separate reserved words and brackets (`()`) or curly brackets (`{}`) with a space. (eg: No: `else{...}`, Yes: `else {...}`)
-* When necessary, use parentheses to group complex math expressions. Do not assume people know Java's precise order of operations.
+- Always use braces with `if` and `else`, on more than one line. Don't write `if (true) { completeAction(); }`.
+- Write one statement on each line. Don't write `first(); second();`.
+- Declare one variable on each line. Don't write `int a, b = 5;`.
+- Add parentheses to long math expressions. Don't expect readers to remember Java's order of operations.
 
-## FRC-specific guidelines
+## Code review
 
-Commands can be named after nouns or verbs, but should not be confusing. A command that handles intaking in auto, but is not used in teleop or elsewhere, should be either named `AutoIntake`, or placed under folder marked for auto.
+Reviewers will comment on style and readability, and they may ask for changes that seem small. They aren't criticizing your skills. We need all of our code to **look the same**.
 
-## Code Review
-
-Expect reviewers to comment on your code style and readability. They may request seemingly meaningless changes to variable names and file formatting. You should follow these requests in stride; keep in mind that reviewers are not critisizing your your programming skills. We just need all our code to **look the same**.
-
-## Installing a Formatter
-
-Don't worry, you won't have to style everything yourself. Formatters are scripts that automatically format your code to conform with the given guidelines. They can be installed in different layers of the development stack.
-
-### VS Code
-
-In order to automatically format a file, you can run `Format Document` in the command palette. The settings in `.vscode/settings.json` should match our specifications, but we can't guarantee this feature will cover everthing. Its primary use is in formatting code you copied from elsewhere, or large sections of code that looks *wonky*.
-
-### Gradle
-
-*TODO:* Steps will be added on how to attach the formatter to `build.gradle`. Essentially, the formatter will run whenever the robot code is built.
-
-### GitHub Actions
-
-*TODO:* The GitHub repository will have an action to automatically format all code that is pushed to main. This does not mean that formatting should be disregarded on the individual's side though.
+See [Software Development Workflow](/programming/software-workflow/#code-review) for how reviews work.

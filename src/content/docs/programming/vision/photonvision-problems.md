@@ -8,12 +8,26 @@ Assuming you waited a few seconds before trying to change settings, this is most
 
 ## I can't ping my coprocessor
 
-Ping (or ssh)`photonvision.local` instead of the device's actual IP. It seems like the PhotonVision daemon somehow disrupts standard Ubuntu Server networking configs.
+Ping (or ssh) the hostname, such as `photonvision.local`, instead of the IP address. PhotonVision can manage the network settings itself, so the address may not be the one you set in Ubuntu.
+
+If that doesn't work, make sure your laptop is on the robot's network. PhotonVision needs a radio or router. It doesn't work with a cable straight from the laptop to the coprocessor.
 
 ## I get a 'Something Nasty' error message when I try to ssh into the coprocessor
 
-This means you connected to a different device on the same address (probably another PhotonVision coprocessor). Run `ssh-keygen photonvision.local` and the issue should be resolved.
+This means you connected to a different device on the same address (probably another PhotonVision coprocessor). Remove the saved key, then connect again:
 
-## If all else fails, RTFM
+```bash
+ssh-keygen -R photonvision.local
+```
 
-If your problem is not one of those covered above, try looking at the [troubleshooting section of PhotonVision docs](https://docs.photonvision.org/en/latest/docs/troubleshooting/common-errors.html).
+If you connected by IP address, use that address instead. To stop this from happening, give each coprocessor its own hostname.
+
+## I don't get any data in the robot code
+
+- Check that PhotonVision and PhotonLib are the same version.
+- Check that the team number in PhotonVision's settings is `401`.
+- Check that the camera name in the code matches the name in PhotonVision exactly.
+
+## Something else is wrong
+
+Look at the [troubleshooting section of PhotonVision docs](https://docs.photonvision.org/en/latest/docs/troubleshooting/common-errors.html).

@@ -18,14 +18,14 @@ The benefit of an interface is that it's a contract. The interface defines a set
 
 When writing robot code, we tend to prefer interfaces to super classes when:
 
-- We're trying to isolate IO from subsystem logic, eg: `private ArmIO io;` -- there's no 'true' `ArmIO`, only different implementations. We don't have to start out with a default class that implements all of the arm's behavior, and then pave over it with subclasses. See the [AdvantageKit documentation](https://github.com/Mechanical-Advantage/AdvantageKit/blob/main/docs/RECORDING-INPUTS.md) for more details.
+- We're trying to isolate IO from subsystem logic, eg: `private ArmIO io;` -- there's no 'true' `ArmIO`, only different implementations. We don't have to start out with a default class that implements all of the arm's behavior, and then pave over it with subclasses. See the [AdvantageKit documentation](https://docs.advantagekit.org/data-flow/recording-inputs/io-interfaces/) for more details.
 - We're trying to describe an optional property/behavior a subsystem can have, eg: in 2024 we defined the `Tunable` interface, which provided utility methods to tune the mechanisms of a subsystem.
 
 ## Generics
 
 _See: [Geeks For Geeks](https://www.geeksforgeeks.org/generics-in-java/), [Oracle](https://docs.oracle.com/javase/tutorial/java/generics/types.html)_
 
-Generics allow the programmer to write a class that interacts with _some_ type. They're useful for list data structures and container classes. In the context of a robot program, you're likely to encounter them in library features more often than you write them. However, if we continue to develop an in-house utility library, they will prove invaluable.
+Generics allow the programmer to write a class that interacts with _some_ type. They're useful for list data structures and container classes. In the context of a robot program, you're likely to encounter them in library features more often than you write them. You will also see them in [coppercore](/programming/getting-started/#understand-our-library-coppercore), our own library.
 
 ## Enums
 
@@ -37,7 +37,7 @@ Enums are useful for defining a fixed number of states or conditions without rel
 
 _See: [W3 Schools](https://www.w3schools.com/java/java_lambda.asp), [Oracle](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html), [Baeldung](https://www.baeldung.com/java-8-lambda-expressions-tips)_
 
-Explaining functional programming lies mostly beyond my abilities. I will venture to clear up some confusion I've seen regarding lambda expressions.
+A lambda is a short way to write a method and pass it to other code. We use them all the time in command-based code, such as when a button runs a method. This example shows what works and what doesn't:
 
 ```java
 class Main {

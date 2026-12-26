@@ -22,7 +22,7 @@ overlayroot=""
 overlayroot="tmpfs:swap=1,recurse=0"
 ```
 
-...which enables overlayroot with desirable settings. The details about these settings aren't relevant in this context, but can be googled easily ([this](https://spin.atomicobject.com/protecting-ubuntu-root-filesystem/) is a good article).
+...which enables overlayroot with desirable settings. The details about these settings aren't relevant in this context, but are easy to look up ([this](https://spin.atomicobject.com/protecting-ubuntu-root-filesystem/) is a good article).
 
 We would recommend arranging this file like so:
 
@@ -38,7 +38,7 @@ overlayroot="tmpfs:swap=1,recurse=0"
 
 ## Enabling/Disabling Overlayroot
 
-The process of enabling overlayroot when it is disabled should be fairly obvious: edit the config file using `sudo vim` or `sudo nano`, and reboot the device.
+To enable overlayroot when it is disabled, edit the config file using `sudo vim` or `sudo nano`, and reboot the device.
 
 Disabling overlayroot when it is enabled is more complicated. If the config file is edited and the device rebooted, the config file will revert, and overlayroot will remain enabled! In order to make persistent file changes when overlayroot is enabled, run `sudo overlayroot-chroot`. Now the config file can be edited, and the filesystem will be mutable after a reboot.
 
@@ -51,6 +51,6 @@ In conclusion, to enable overlayroot:
 To disable overlayroot:
 
  1. Run `sudo overlayroot-chroot`
- 2. Run `nano /etc/overlayroot-chroot`
+ 2. Run `nano /etc/overlayroot.conf`
  3. Edit the file so that the uncommented section reads `overlayroot=""`
  4. Save, `exit` and reboot

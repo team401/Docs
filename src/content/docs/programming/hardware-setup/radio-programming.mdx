@@ -1,0 +1,170 @@
+---
+title: "Radio Programming"
+description: How to update and configure a VH-109 radio for a robot or for shop testing.
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Team 401 uses the [VH-109 radio from Vivid-Hosting](https://frc-radio.vivid-hosting.net/). This page covers our setup. Vivid-Hosting's docs cover everything else.
+
+:::caution[DIP switch 3 no longer turns on Wi-Fi]
+Firmware 2.0.0 (January 2026) removed it. You now turn on 2.4 GHz Wi-Fi with a checkbox on the radio's configuration page.
+:::
+
+## How we connect to a robot
+
+The radio on the robot is always in **Robot Radio Mode**. In that mode it doesn't make its own 6 GHz network. It looks for an access point to join, like the one on a competition field. In the shop, a second VH-109 is that access point.
+
+| Way to connect | When to use it |
+| --- | --- |
+| Second VH-109 as an access point | Driving and normal testing. It's the closest to a real field |
+| Ethernet cable to the robot radio's `DS` port | Pit work, and any time the robot stays still |
+| The robot radio's own 2.4 GHz Wi-Fi | Only when you have no access point. It's slow and drops out in crowded places such as schools |
+
+With an access point, plug the Driver Station laptop into it with an Ethernet cable. A laptop with Wi-Fi 6E can also join it directly.
+
+## Before you start
+
+You need:
+
+- The radio, and a label for it
+- A Windows laptop with an Ethernet port or adapter
+- An Ethernet cable
+- Power for the radio: a robot, a Vivid-Hosting PoE wall adapter, or a 12 V, 2 A power supply
+
+Download these ahead of time:
+
+<Steps>
+
+1. The [Network Assistant Tool](https://frc-radio.vivid-hosting.net/overview/programming-your-radio-at-home/network-assistant-tool). Extract the ZIP file.
+
+2. The latest [radio firmware](https://frc-radio.vivid-hosting.net/overview/firmware-releases). There are two files: one for radios already on 1.2.0 or newer, and one for older radios. Get both if you don't know what you have.
+
+   Keep that page open. You need the SHA-256 checksum next to the file.
+
+</Steps>
+
+## Connect to the radio
+
+<Steps>
+
+1. Turn off Wi-Fi on the laptop so it doesn't use the wrong network.
+
+2. Power the radio. Wait for the **PWR** light to be solid and the **SYS** light to be solid or blinking once a second.
+
+3. Plug the laptop into the radio's **DS** port.
+
+4. Right-click `vh_network_assistant.exe` and choose **Run as administrator**. Pick the Ethernet adapter that's plugged into the radio, then click **Configure**.
+
+5. Click **OK** until it offers to open the configuration page, then click **Yes**. You can also go to `http://192.168.69.1/`.
+
+</Steps>
+
+On a Mac or Linux computer, set the Ethernet address yourself instead: IP `192.168.69.2`, subnet mask `255.255.255.0`, and no gateway. Set it back to automatic (DHCP) when you finish.
+
+## Update the firmware
+
+Do this at the start of each season and whenever Vivid-Hosting posts a new version.
+
+<Steps>
+
+1. Go to `http://192.168.69.1/status` and find the firmware version near the bottom. If it's the latest, skip to [Configure the radio](#configure-the-radio).
+
+2. Go back to the configuration page and select the firmware file. Use the "1.2.x or newer" file if the radio is on 1.2.0 or later. Otherwise, use the "prior to 1.2.0" file. The wrong one won't load.
+
+3. Copy the checksum for that file from the firmware page and paste it in.
+
+4. Click **Upload** and wait two to three minutes. The **SYS** light blinks very fast during the update.
+
+5. The update is done when **PWR** is solid and **SYS** blinks once a second.
+
+</Steps>
+
+:::danger
+Don't turn off the radio or unplug it during an update. That can ruin it.
+:::
+
+Radios needed at least 2.0.0 for 2026 events. Check the firmware page for the 2027 minimum.
+
+## Configure the radio
+
+<Tabs>
+<TabItem label="Robot radio">
+
+| Setting | Value |
+| --- | --- |
+| Mode | **Robot Radio Mode** |
+| Enable 2.4 GHz Wi-Fi | Off, unless you have no access point |
+| Enable QoS BW Limit | On. It limits the radio to 7 Mbps, the same as a field |
+| Enable SystemCore Mode | On for Systemcore, off for a roboRIO |
+| Team Number | `401` |
+| SSID Suffix | The season year and a number, such as `2027-1` |
+| WPA Key for 6 GHz | The same key as the shop access point |
+| WPA Key for 2.4 GHz | A password you choose. You only use it if 2.4 GHz is on |
+
+</TabItem>
+<TabItem label="Shop access point">
+
+| Setting | Value |
+| --- | --- |
+| Mode | **Access Point Mode** |
+| Enable 2.4 GHz Wi-Fi | On only if a laptop needs it |
+| Enable SystemCore Mode | On for Systemcore, off for a roboRIO |
+| Team Number | `401` |
+| SSID Suffix | The same suffix as the robot radio |
+| WPA Key for 6 GHz | The same key as the robot radio |
+| Wi-Fi Channel | Leave the default unless another access point is using it |
+
+</TabItem>
+</Tabs>
+
+Click **Configure** and wait for the radio to restart. Then label it with its suffix and mode.
+
+:::danger[Never run an access point from a battery]
+FCC rules only allow a VH-109 access point indoors on wall power. If it detects a battery, it turns off Wi-Fi and blinks every light. Use a PoE wall adapter or a 12 V power supply, and add a heatsink because it has no cooling of its own.
+:::
+
+## Check that it works
+
+<Steps>
+
+1. Unplug the laptop from the robot radio. If you set a static address, change it back to automatic.
+
+2. Power the robot and the access point. The robot radio's **SYS** light turns solid when it connects.
+
+3. Connect the laptop to the access point and open the Driver Station. It should show robot communication.
+
+</Steps>
+
+If it doesn't connect, check these addresses in a browser or with `ping`:
+
+| Device | Address |
+| --- | --- |
+| Robot radio | `10.4.1.1` |
+| Systemcore or roboRIO | `10.4.1.2` |
+| Access point | `10.4.1.4` |
+| Systemcore by name | `robot.local` |
+| roboRIO by name | `roboRIO-401-FRC.local` |
+
+| Problem | What to check |
+| --- | --- |
+| **SYS** keeps blinking once a second | The robot radio can't reach the access point. The team number, suffix and 6 GHz key must match on both |
+| The radio responds but the robot doesn't | Check the cable to the **RIO** port, and check **Enable SystemCore Mode** |
+| The configuration page looks broken or won't load | Run the Network Assistant Tool again. It needs to run each time you plug in a radio |
+| Every light blinks fast | An access point is running from a battery |
+
+## Set up several radios
+
+Configure the laptop and download both firmware files once. Then, for each radio, repeat the steps from [Connect to the radio](#connect-to-the-radio). Run the Network Assistant Tool every time, even if it worked for the last radio. Label each radio before you unplug it.
+
+## At competitions
+
+Every radio is programmed at the event's **Radio Kiosk**, which also updates old firmware. It gives the radio a new key for that event, so the radio won't connect to our shop access point afterward. Configure it again when you get home.
+
+## Wiring
+
+Follow Vivid-Hosting's [wiring](https://frc-radio.vivid-hosting.net/overview/wiring-your-radio) and [mounting](https://frc-radio.vivid-hosting.net/overview/mounting-your-radio) guides. Mount the radio high and away from motors and large pieces of metal.
+
+:::danger[Keep DIP switches 1 and 2 off]
+They send battery voltage out of the `AUX1` and `AUX2` ports. That can destroy a vision coprocessor or camera that isn't built for it.
+:::

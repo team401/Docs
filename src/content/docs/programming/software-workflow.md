@@ -6,7 +6,7 @@ This document outlines the process to follow when working on software projects o
 
 ## GitHub Issues
 
-Github Issues are the way we track the software work we are doing. If you are assigned to an already written issue, you can skip ahead to the [Start Work](#start-work) section.
+GitHub Issues are the way we track the software work we are doing. If you are assigned to an already written issue, you can skip ahead to the [Start Work](#start-work) section.
 
 ### Create an Issue
 
@@ -48,7 +48,7 @@ Then create a new branch off of `main` with:
 git checkout -b new-branch-name
 ```
 
-> **Note:** Work on only one github issue per branch. This helps avoid merge conflicts and other confusion when working on projects with other people.
+> **Note:** Work on only one GitHub issue per branch. This helps avoid merge conflicts and other confusion when working on projects with other people.
 
 ## Write Code
 
@@ -78,7 +78,13 @@ Then make a commit. Commits should have useful messages and it is helpful if the
 git commit -m "#issue-number: a helpful and concise message that details the work done in this commit"
 ```
 
-Finally, push the code to GitHub:
+Finally, push the code to GitHub. The first time you push a new branch, use:
+
+```bash
+git push -u origin new-branch-name
+```
+
+After that, you only need:
 
 ```bash
 git push
@@ -95,7 +101,15 @@ When developing code, the working branch should be kept up to date with the most
 
 There are many ways to keep the branch updated. We will use rebase because it maintains linear history.
 
-TODO: Put a diagram explaining how rebase works
+This is what a rebase does. Your commits (A and B) move to the end of the updated `main`:
+
+```text
+Before                          After
+
+main:  1 - 2 - 3 - 4            main:  1 - 2 - 3 - 4
+            \                                       \
+yours:       A - B              yours:               A - B
+```
 
 First, make sure `main` is updated:
 
@@ -118,21 +132,19 @@ git add .
 git rebase --continue
 ```
 
-After a successful rebase, whenever you want to push the code to GitHub you will need to do so with force. It is best practice to do the following:
+A rebase rewrites your commits, so the next push has to replace what's on GitHub:
 
 ```bash
 git push --force-with-lease
 ```
 
-However, if you know that nobody else is working on your branch you can do
+Always use `--force-with-lease` instead of `-f`. It stops if someone else pushed to your branch, so you can't erase their work by accident. Never force push to `main`.
 
-```bash
-git push -f
-```
+If a rebase goes wrong, `git rebase --abort` puts your branch back to how it was.
 
 ## Make a Pull Request
 
-Once you believe your code is ready to merge into the `main` branch, make a pull request (PR) on GitHub. The first time you push a branch in Git bash (or any command line interface), git will give you a link to create a PR. You can do this even if the code is ready (see [Draft Pull Requests](#draft-pull-requests)), but if you didn't use the link you can create a PR using the following steps
+Once you believe your code is ready to merge into the `main` branch, make a pull request (PR) on GitHub. The first time you push a branch in Git bash (or any command line interface), git will give you a link to create a PR. You can do this even if the code isn't ready (see [Draft Pull Requests](#draft-pull-requests)), but if you didn't use the link you can create a PR using the following steps
 
 1. Navigate to the repository on GitHub
 2. Click on the Branches button:
@@ -140,7 +152,7 @@ Once you believe your code is ready to merge into the `main` branch, make a pull
 3. Look for your branch. Click the "New Pull Request" button:
 ![New pull request button](./images/pullRequestNewPR.png)
 
-If the "New Pull Request" button isn't available, then a PR already exists for the branch. You should be able to see that for your branch.
+    If the "New Pull Request" button isn't available, then a PR already exists for the branch. You should be able to see that for your branch.
 4. Name the pull request something descriptive and fill out the description with a bulleted list of changes you made.
 5. Click "Create pull request" (or hit the down arrow and click "Create draft pull request" if it isn't ready for review).
 6. If creating a PR for review (not a draft), then assign someone on the programming team to review it.

@@ -1,191 +1,184 @@
 ---
 title: "Setting up a Coprocessor"
+description: Install Ubuntu Server and PhotonVision on a mini PC.
 ---
 
-## Installing Ubuntu
+The coprocessor is a mini PC on the robot that runs PhotonVision. New ones usually come with Windows, so we replace it with Ubuntu Server.
 
-When getting a new coprocessor, it will likely have Windows or some other undesirable operating system installed. We use Ubuntu Server for our coprocessors.
-
-You will need:
+## What you need
 
 - The coprocessor and its power supply
-- A Thumbdrive (4GB minimum)
-- A USB mouse and keyboard to use the installer
-- A monitor. For the trigkey mini-PCs we adopted in fall of 2025, using HDMI cable for data and a USB-C for power will allow you to use the touchscreen monitor we normally use for SnakeScreen.
+- A USB drive, 4 GB or larger. Everything on it will be erased
+- A USB keyboard
+- A monitor. The TrigKey mini PCs we started using in fall 2025 work with our SnakeScreen touchscreen monitor. Use HDMI for the picture and USB-C for power
+- A Wi-Fi network with internet access
 
-With your resources assembled,
+## Install Ubuntu Server
 
-- [x] Navigate to [ubuntu.com](https://ubuntu.com/). In the navigation bar at the top, go to `Products > Ubuntu Server`. Download the latest image.
+1. Download Ubuntu Server from [ubuntu.com/download/server](https://ubuntu.com/download/server). Use the same version as our other coprocessors, which run 24.04 LTS.
 
-- [x] Copy the image to your thumbdrive with a tool like [Balena Etcher](https://etcher.balena.io/).
+2. Copy it to the USB drive with [Rufus](https://rufus.ie/) on Windows or [balenaEtcher](https://etcher.balena.io/) on a Mac.
 
-- [x] Plug the thumbdrive into the coprocessor, reboot it, and look for a message telling you what key to press to enter the bootloader. This is `Del` for our trigkey mini-PCs. Boot from the thumbdrive to run the installer.
+3. Plug the USB drive into the coprocessor and restart it. Press the key for the boot menu, which is `Del` on a TrigKey, and boot from the USB drive.
 
-- [x] Advance through the install wizard using default settings except for the following:
+4. Go through the installer with the default settings, except for these:
 
-    - Use `minimal install` rather than the standard install.
+    - Choose the **minimized** install.
+    - Set up Wi-Fi if the installer offers it. If you do, you can skip [Connect to Wi-Fi](#connect-to-wi-fi).
+    - Install the **OpenSSH server**.
+    - Set the hostname to match our others, such as `team401-photonvision1` or `team401-photonvision2`. Use `team401` as the username, and ask a lead or mentor for the password.
 
-    - If there is an option to set up networking, you can try to do so here. This will provide a GUI.
-      If you skip setting up the network here, you will need to specify the network configuration manually below, which is what we did.
+5. Put a label with the hostname and username on the coprocessor. Don't write the password on it.
 
-    - Install OpenSSH server when prompted.
+## Connect to Wi-Fi
 
-    - Make sure you set a hostname, username, and password that is consistent with other coprocessors and consult other members and mentors of the subteam. Label the machine physically with the correct hostname and username, and potentially also the password.  For instance, we set `team401-photonvision1` or `team401-photonvision2` as the hostname, and `team401` as the username.
+You need internet to install PhotonVision. Do this on the coprocessor with the keyboard and monitor.
 
-- [x] Once you've made it to a terminal, you'll have to set up networking. However, since you've used a minimal install, it's a bit more challenging than normal:
+1. Open a root shell. **Be careful**, because commands here can change anything without asking first.
 
-    - Many of the next steps will require administrator permissions.
+   ```bash
+   sudo su -
+   ```
 
-    Enter a root shell with:
+2. Find the name of the Wi-Fi interface. It starts with `wl`, such as `wlp88s0`. Names that start with `en` are wired Ethernet.
 
-    ```sh
-    sudo su - 
-    ```
+   ```bash
+   ip link
+   ```
 
-    Now that you have elevated permissions, **be very careful** as many confirmations will be skipped.
+3. The minimized install has no text editor, so create the settings file with `cat`:
 
-    - First, check what interfaces you have with:
+   ```bash
+   cat > /etc/netplan/20-wifi.yaml
+   ```
 
-    ```sh
-    ip link
-    ```
+   Type these lines, then press `Ctrl+D` on a new line. Replace `wlp88s0`, the network name and the password with yours, and keep the quotes.
 
-    You should see something like `wlp88s0`. Look for one that starts with `wl` for a wireless interface.
-    Also look for one that starts with `en`, such as `enp89s0`. This will be your wired Ethernet interface.
+   ```yaml
+   network:
+     version: 2
+     wifis:
+       wlp88s0:
+         optional: true
+         access-points:
+           "network name":
+             password: "network password"
+         dhcp4: true
+         dhcp6: false
+   ```
 
-- [x] Set up netplan. To that end, create yaml files in
-    `/etc/netplan/` to configure interfaces on startup. You
-    can find docs on the YAML format on the [netplan
-    docs](https://netplan.readthedocs.io/en/stable/netplan-yaml/).
+4. Protect the file, because it has the password in it, then apply it:
 
-    To that end, you need to create two files in `/etc/netplan`.
-    Since you don't have an editor, you need to write these files with cat.
-    To set up Wi-Fi, create a file such as `20-wifi-chromebook.yaml` in `/etc/netplan` with this content:
+   ```bash
+   chmod 600 /etc/netplan/20-wifi.yaml
+   netplan apply
+   ```
 
-```yaml
-# cat > /etc/netplan/20-wifi-chromebook.yaml
-network:
-  version: 2
-  wifis:
-    wlp88s0:
-      optional: true
-      access-points:
-        "access point name SSID":
-          password: "xxxxxx"
-      dhcp4: true
-      dhcp6: false
-^D  <- just type Control-D here
-```
+5. Find the coprocessor's IP address. Look for `inet` under the Wi-Fi interface, such as `10.90.161.58`.
 
-    Replace `wlp88s0` with the name of the WiFi interface you learned earlier.
-    Replace `access point name SSID` with the SSID of your access point, and enter the WiFi password.
-    Make sure to keep the double quotes.
-    Finally, run (from a root shell),
+   ```bash
+   ip addr
+   ```
 
-```bash
-chmod go-r /etc/netplan/20-wifi-chromebook.yaml
-netplan apply
-```
+The [netplan docs](https://netplan.readthedocs.io/en/stable/netplan-yaml/) explain the other settings.
 
-    This will render (=apply) this network configuration.
+## Finish setting up Ubuntu
 
-- [x] Test network connectivity.
-
-    - If your WiFi provides Internet connectivity, you should now be able
-      to update packages with `apt update` and `apt upgrade`.
-
-    - If you need to know your assigned IP address, run `ip addr`. Look for
-      a section that corresponds to the `wlp88s0` interface:
-
-```text
-3: wlp88s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
-    inet 10.90.161.58/16 brd 10.90.255.255 scope global dynamic noprefixroute wlp88s0
-       valid_lft 34652sec preferred_lft 34652sec
-```
-
-    In this example, `10.90.161.58` is the IP address assigned.
-
-    - Since openssh is enabled, you should be able to `ssh team401@10.90.161.58` from any
-      laptop connected to the same subnet as the robot.  Do this so you can copy and paste the
-      following commands.
-
-    - Install `ping` with `apt install iputils-ping`.
-
-    - Install a text editor like Vim (`apt install vim`).
-
-    - Add the IP address to the login prompt.  To that end, change `/etc/issue` to read
-
-```text
-Ubuntu 24.04.3 LTS \n \l
-IP: \4
-```
-
-    This should allow us to learn which IP address the box acquired without needing to
-    attach a keyboard to it.
-
-    - Reboot the machine with `shutdown -r now`.
-
-    - The machine should boot up without delay and connect to the network.
-    The netplan configuration should be permanent.
-
-## Installing Photonvision.
-
-- [x] To install Photonvision, we are following the instructions for [Other Debian-Based Co-Processor Installation](https://docs.photonvision.org/en/latest/docs/advanced-installation/sw_install/other-coprocessors.html).
-
-   Currently, these are:
+From here you can work from a laptop on the same network, so you can copy and paste. Use the address you just found:
 
 ```bash
-$ wget https://git.io/JJrEP -O install.sh
-$ sudo chmod +x install.sh
-$ sudo ./install.sh
-$ sudo reboot now
+ssh team401@10.90.161.58
 ```
 
-   This will install the latest version of PhotonVision.
+1. Update everything, and install `ping` and a text editor:
 
-   The install script will run through a number of prompts. Choose the default settings.
-   One of the prompt will be asking whether PhotonVision should manage the machine's
-   networking settings.
+   ```bash
+   sudo apt update
+   sudo apt upgrade
+   sudo apt install iputils-ping nano vim
+   ```
 
-   Although we may revisit this decision in the future, on our current coprocessors,
-   we have this flag activated, that is, we let PhotonVision manage networking.
-   PhotonVision will activate `NetworkManager` as the default renderer for `netplan`,
-   and use `nmcli` to create configurations.
+2. Show the IP address on the login screen, so you can find it later without signing in. Run `sudo nano /etc/issue` and change it to:
 
-   This means that the static IP configuration will have to be done through
-   the web UI as follows:
-   after Photonvision is installed and running, visit the URL of the machine
-   using port 5800; for instance, `http://10.90.161.58:5800/` where you need to replace `10.90.161.58`
-   with the IP reported by `ip a`.  Note that your laptop must be connected to the
-   same network (typically, WiFi network) as the MiniPC.
+   ```text
+   Ubuntu 24.04 LTS \n \l
+   IP: \4
+   ```
 
-   Go to network settings, enter the team number (401) and select 10.4.1.11 as the
-   IP address.  You'll get an error if the coprocessor is not connected to the robot
-   network, but it should work.
+3. Restart with `sudo reboot`. It should start quickly and connect to the network without help.
 
-### Upgrading PhotonVision
+## Install PhotonVision
 
-PhotonVision releases are [available here](https://github.com/PhotonVision/photonvision/releases).
-Updates involve downloading the latest .jar file for `linuxx64`, (say `photonvision-v2026.2.2-linuxx64.jar`),
-and then replacing `/opt/photonvision/photonvision.jar` with it.
+These are PhotonVision's [steps for Debian-based computers](https://docs.photonvision.org/en/latest/docs/advanced-installation/sw_install/other-coprocessors.html). They install the latest version, so check that it [matches the robot code](#update-photonvision).
 
-### Debugging the Coprocessor Later
+```bash
+wget https://git.io/JJrEP -O install.sh
+chmod +x install.sh
+sudo ./install.sh
+sudo reboot now
+```
 
-If it it's not reachable on the network, attach keyboard and monitor via HDMI.
-You may have to hit Enter to get a login prompt (or reboot).
+Choose the default answers. When it asks whether PhotonVision should manage the network settings, say **yes**.
 
-## Changing BIOS settings
+## Set the robot address
 
-- [x] To make sure the coprocessor turns on when power is provided, you must change
-a BIOS setting.  For the TrigKey PC, this is a bit obscured:
+The coprocessor needs an address that never changes when it's on the robot. PhotonVision manages the network, so set this in PhotonVision and not in netplan.
 
-    - Hold down the DEL key when booting.
-    - Look for Chipset settings.
-    - Look for PCH-IO Configuration
-    - Look for "State after G3" -- set this to S0 (not S5).
+1. Plug the coprocessor into the robot's radio or network switch with an Ethernet cable, and turn on the robot.
 
-To help improve performance, we've made the following changes to the BIOS:
+2. Connect your laptop to the robot and open `http://photonvision.local:5800`. If that doesn't load, use the coprocessor's IP address instead.
 
-- Advanced -> Power & Performance -> CPU - Power Management Control -> View/Configure Turbo Options:
-    - Energy-efficient Turbo - OFF - Hopefully prevents a little bit of opportunistic throttling of turbo frequency
-- Boot -> Fast Boot - ON (boot faster??)
+3. In **Settings**, set the team number to `401`.
+
+4. Change the IP setting to **Static**, and enter `10.4.1.11`. If the robot has a second coprocessor, give it a different address from `10.4.1.6` to `10.4.1.19`.
+
+5. Give each coprocessor a different hostname, then save and restart the robot.
+
+:::danger
+Keep [DIP switches 1 and 2](/programming/hardware-setup/radio-programming/#wiring) off on the radio. They send power out of its Ethernet ports, which can destroy the coprocessor.
+:::
+
+## Change the BIOS settings
+
+The coprocessor has to turn on by itself when the robot does. On a TrigKey:
+
+1. Hold `Del` while it starts.
+2. Open **Chipset**, then **PCH-IO Configuration**.
+3. Set **State After G3** to **S0**, not S5.
+
+We also change these for better performance:
+
+- **Advanced > Power & Performance > CPU - Power Management Control > View/Configure Turbo Options:** turn **Energy Efficient Turbo** off.
+- **Boot:** turn **Fast Boot** on.
+
+Test it by unplugging the power and plugging it back in. It should start without anyone pressing the power button.
+
+When everything works, [turn on overlayroot](/programming/vision/overlayroot/).
+
+## Update PhotonVision
+
+Use the version that matches PhotonLib in the robot code. For a 2026 robot, the last release is `v2026.3.4`.
+
+1. If [overlayroot](/programming/vision/overlayroot/) is on, turn it off first. Otherwise, the update disappears when you restart.
+
+2. Download the `.jar` file that ends in `linuxx64` from the [releases page](https://github.com/PhotonVision/photonvision/releases).
+
+3. Copy it to the coprocessor. Put your version in place of `VERSION`:
+
+   ```bash
+   scp photonvision-VERSION-linuxx64.jar team401@10.4.1.11:~/
+   ```
+
+4. Sign in to the coprocessor, replace the old file and restart PhotonVision:
+
+   ```bash
+   ssh team401@10.4.1.11
+   sudo mv photonvision-VERSION-linuxx64.jar /opt/photonvision/photonvision.jar
+   sudo systemctl restart photonvision.service
+   ```
+
+5. Check the version in PhotonVision's settings, then turn overlayroot back on.
+
+## If you can't reach it
+
+Connect a keyboard and a monitor. Press `Enter` to see the login screen, which shows the IP address. If nothing appears, restart it with the monitor connected. For more, see [Common PhotonVision Problems](/programming/vision/photonvision-problems/).
