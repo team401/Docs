@@ -53,9 +53,6 @@ The settings are in the Cloudflare dashboard, under the `team401-docs` Worker > 
 
 The site is live at docs.team401.org. Merging to `main` deploys it. The address is a Worker route in `wrangler.jsonc`, and the site has no other address.
 
-Still to do:
-
-1. Redirect `team401.org/Docs/*` to `docs.team401.org/*` so old links work again.
-2. Turn off GitHub Pages and delete the `gh-pages` branch, which still holds a copy of the old site.
+Still to do: turn off GitHub Pages and delete the `gh-pages` branch, which still holds a copy of the old site.
 
 The sign-in cookie is signed with the Worker's `SESSION_SECRET`, which is already set. To replace it, run `openssl rand -base64 48 | npx wrangler secret put SESSION_SECRET`. That signs everyone out.
