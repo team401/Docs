@@ -11,18 +11,19 @@ const page = { accept: 'text/html' };
 const secret = 'test-secret-that-is-long-enough-to-use';
 let mf, options, reply, sent;
 
-const get = (path, headers = page) => mf.dispatchFetch(site + path, { headers, redirect: 'manual' });
+const get = (path, headers = page, from = site) =>
+  mf.dispatchFetch(from + path, { headers, redirect: 'manual' });
 const cookies = (response) =>
   Object.fromEntries(response.headers.getSetCookie().map((c) => c.split(';')[0].split(/=(.*)/su)));
 
-async function signIn(next) {
-  const start = await get(next);
+async function signIn(next, from = site) {
+  const start = await get(next, page, from);
   const flow = cookies(start)['__Host-team401_docs_flow'];
   const authorize = new URL(start.headers.get('location'));
   const back = await get(`/auth/callback?code=abc&state=${authorize.searchParams.get('state')}`, {
     ...page,
     cookie: `__Host-team401_docs_flow=${flow}`,
-  });
+  }, from);
   return { authorize, back, session: cookies(back)['__Host-team401_docs_session'] };
 }
 
@@ -122,7 +123,7 @@ test('a changed, expired or wrongly signed cookie is refused', async () => {
   const { session } = await signIn('/');
   const [expires, id, signature] = session.split('.');
   const sign = (payload, key) =>
-    `${payload}.${createHmac('sha256', key).update(`__Host-team401_docs_session:${payload}`).digest('base64url')}`;
+    `${payload}.${createHmac('sha256', key).update(`__Host-team401_docs_session:docs.team401.org:${payload}`).digest('base64url')}`;
   const status = async (value) =>
     (await get('/', { ...page, cookie: `__Host-team401_docs_session=${value}` })).status;
 
@@ -134,6 +135,21 @@ test('a changed, expired or wrongly signed cookie is refused', async () => {
   assert.equal(await status(sign(`${expires}.${id}`, 'some-other-secret-that-is-long-enough')), 303);
   assert.equal(await status(sign(`1000000000.${id}`, secret)), 303);
   assert.ok(Number(expires) * 1000 - Date.now() <= 4 * 60 * 60_000);
+});
+
+test('a preview uses staging sign-in, and its session only works there', async () => {
+  reply = member;
+  const preview = 'https://my-branch-team401-docs.team-401-resources.workers.dev';
+  const { authorize, back, session } = await signIn('/fabrication/', preview);
+  assert.equal(authorize.origin, 'https://auth-staging.team401.org');
+  assert.equal(authorize.searchParams.get('redirect_uri'), `${preview}/auth/callback`);
+  assert.equal(sent.url, 'https://auth-staging.team401.org/api/exchange');
+  assert.equal(back.headers.get('location'), `${preview}/fabrication/`);
+  const signedIn = { ...page, cookie: `__Host-team401_docs_session=${session}` };
+  assert.equal((await get('/', signedIn, preview)).status, 200);
+  assert.equal((await get('/', signedIn)).status, 303);
+  assert.equal((await get('/', page, preview)).status, 303);
+  assert.equal((await get('/_astro/x.webp', { accept: '*/*' }, preview)).status, 401);
 });
 
 test('without the secret, the site shows an error and not the docs', async () => {

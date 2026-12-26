@@ -88,13 +88,15 @@ async function signingKey(secret: string | undefined) {
   );
 }
 
-const signedText = (payload: string) => new TextEncoder().encode(`${SESSION_COOKIE}:${payload}`);
+/** The host is part of the signature, so a preview's cookie never works on the live site. */
+const signedText = (host: string, payload: string) =>
+  new TextEncoder().encode(`${SESSION_COOKIE}:${host}:${payload}`);
 
 /** The cookie is `<expiry>.<member>.<signature>`. */
-async function createSession(memberId: string, secret: string | undefined) {
+async function createSession(host: string, memberId: string, secret: string | undefined) {
   const expires = Math.floor(Date.now() / 1000) + SESSION_SECONDS;
   const payload = `${expires}.${base64url(new TextEncoder().encode(memberId))}`;
-  const signature = await crypto.subtle.sign('HMAC', await signingKey(secret), signedText(payload));
+  const signature = await crypto.subtle.sign('HMAC', await signingKey(secret), signedText(host, payload));
   return `${payload}.${base64url(new Uint8Array(signature))}`;
 }
 
@@ -107,7 +109,7 @@ export async function isSignedIn(request: Request, secret: string | undefined) {
     atob(parts[3].replaceAll('-', '+').replaceAll('_', '/')),
     (character) => character.charCodeAt(0),
   );
-  return crypto.subtle.verify('HMAC', key, signature, signedText(parts[1]));
+  return crypto.subtle.verify('HMAC', key, signature, signedText(new URL(request.url).host, parts[1]));
 }
 
 export async function startSignIn(request: Request, next: string) {
@@ -204,6 +206,6 @@ export async function finishSignIn(request: Request, secret: string | undefined)
 
   return redirect(new URL(safeNextPath(flow.next), url).toString(), [
     cookie(FLOW_COOKIE, '', 0),
-    cookie(SESSION_COOKIE, await createSession(identity.memberId, secret), SESSION_SECONDS),
+    cookie(SESSION_COOKIE, await createSession(url.host, identity.memberId, secret), SESSION_SECONDS),
   ]);
 }
