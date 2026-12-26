@@ -1,8 +1,11 @@
 {
+    "MD007": { "indent": 4 },
     "MD013": false,
+    "MD014": false,
+    "MD026": false,
     "MD033": false,
-    "MD059": false,
-    "MD046": false,
+    "MD034": false,
     "MD042": false,
-    "MD034": false
+    "MD046": false,
+    "MD059": false
 }

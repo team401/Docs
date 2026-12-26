@@ -1,0 +1,3 @@
+# These docs are for the team, so keep them out of search engines.
+User-agent: *
+Disallow: /

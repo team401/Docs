@@ -1,0 +1,9 @@
+---
+/** A button that opens an Onshape document in a new tab. */
+interface Props {
+  url: string;
+}
+const { url } = Astro.props;
+---
+
+<a class="t401-button" href={url} target="_blank" rel="noopener">Onshape</a>

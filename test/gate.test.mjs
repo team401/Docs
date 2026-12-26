@@ -1,0 +1,141 @@
+// Runs the built Worker with a pretend auth service, and checks that nothing
+// is readable without signing in.
+import assert from 'node:assert/strict';
+import { createHash, createHmac } from 'node:crypto';
+import { after, before, test } from 'node:test';
+import { build } from 'esbuild';
+import { convertV4MiniflareOptions, Miniflare, Response } from 'miniflare';
+
+const site = 'https://docs.team401.org';
+const page = { accept: 'text/html' };
+const secret = 'test-secret-that-is-long-enough-to-use';
+let mf, options, reply, sent;
+
+const get = (path, headers = page) => mf.dispatchFetch(site + path, { headers, redirect: 'manual' });
+const cookies = (response) =>
+  Object.fromEntries(response.headers.getSetCookie().map((c) => c.split(';')[0].split(/=(.*)/su)));
+
+async function signIn(next) {
+  const start = await get(next);
+  const flow = cookies(start)['__Host-team401_docs_flow'];
+  const authorize = new URL(start.headers.get('location'));
+  const back = await get(`/auth/callback?code=abc&state=${authorize.searchParams.get('state')}`, {
+    ...page,
+    cookie: `__Host-team401_docs_flow=${flow}`,
+  });
+  return { authorize, back, session: cookies(back)['__Host-team401_docs_session'] };
+}
+
+before(async () => {
+  const { outputFiles } = await build({
+    entryPoints: ['worker/index.ts'],
+    bundle: true,
+    format: 'esm',
+    write: false,
+  });
+  options = {
+    modules: true,
+    script: outputFiles[0].text,
+    compatibilityDate: '2026-11-28',
+    bindings: { SESSION_SECRET: secret },
+    serviceBindings: { ASSETS: (request) => new Response(`asset ${new URL(request.url).pathname}`) },
+    outboundService: async (request) => {
+      sent = { url: request.url, body: await request.json() };
+      return reply();
+    },
+  };
+  mf = new Miniflare(convertV4MiniflareOptions(options));
+});
+after(() => mf.dispose());
+
+const member = () => Response.json({ memberId: 'm1' });
+
+test('signed out: pages go to sign-in, everything else is refused', async () => {
+  const response = await get('/fabrication/');
+  assert.equal(response.status, 303);
+  assert.match(response.headers.get('location'), /^https:\/\/auth\.team401\.org\/authorize\?application=docs&/u);
+  for (const path of ['/pagefind/pagefind.js', '/_astro/x.webp', '/fabrication/', '/404.html'])
+    assert.equal((await get(path, { accept: '*/*' })).status, 401, path);
+  assert.equal((await get('/', { ...page, cookie: '__Host-team401_docs_session=made-up' })).status, 303);
+});
+
+test('signing in returns to the page and opens the docs', async () => {
+  reply = member;
+  const { authorize, back, session } = await signIn('/fabrication/?a=1');
+  assert.equal(back.status, 303);
+  assert.equal(back.headers.get('location'), `${site}/fabrication/?a=1`);
+  assert.equal(sent.url, 'https://auth.team401.org/api/exchange');
+  assert.equal(sent.body.redirectUri, `${site}/auth/callback`);
+  assert.equal(
+    createHash('sha256').update(sent.body.codeVerifier).digest('base64url'),
+    authorize.searchParams.get('code_challenge'),
+  );
+  const signedIn = { ...page, cookie: `__Host-team401_docs_session=${session}` };
+  const response = await get('/fabrication/', signedIn);
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), 'asset /fabrication/');
+  assert.equal(response.headers.get('cache-control'), 'private, no-cache');
+  const old = await get('/Docs/design/?x=1', signedIn);
+  assert.equal(old.headers.get('location'), `${site}/design/?x=1`);
+  const sneaky = await get('/docs//evil.example/', signedIn);
+  assert.equal(new URL(sneaky.headers.get('location')).origin, site);
+});
+
+test('a refused, forged or broken sign-in gives no session', async () => {
+  reply = () => Response.json({ error: 'access_denied' }, { status: 403 });
+  let result = await signIn('/');
+  assert.equal(result.back.status, 403);
+  assert.equal(result.session, undefined);
+  reply = () => new Response('oops', { status: 500 });
+  result = await signIn('/');
+  assert.equal(result.back.status, 400);
+  assert.equal(result.session, undefined);
+  assert.equal((await get('/auth/callback?code=abc&state=forged')).status, 400);
+});
+
+test('sign-in never sends people to another site', async () => {
+  reply = member;
+  for (const next of ['https://evil.example', '//evil.example', '/\\evil.example', '/auth/start']) {
+    const { back } = await signIn(`/auth/start?next=${encodeURIComponent(next)}`);
+    assert.equal(back.headers.get('location'), `${site}/`, next);
+  }
+  reply = () =>
+    Response.json({ error: 'onboarding_required', onboardingUrl: 'https://evil.example/' }, { status: 403 });
+  assert.equal((await signIn('/')).back.status, 403);
+  reply = () =>
+    Response.json(
+      { error: 'password_change_required', changeUrl: 'https://auth.team401.org/change-password.html' },
+      { status: 403 },
+    );
+  const { back } = await signIn('/');
+  assert.match(back.headers.get('location'), /^https:\/\/auth\.team401\.org\/change-password\.html\?return_to=/u);
+});
+
+test('a changed, expired or wrongly signed cookie is refused', async () => {
+  reply = member;
+  const { session } = await signIn('/');
+  const [expires, id, signature] = session.split('.');
+  const sign = (payload, key) =>
+    `${payload}.${createHmac('sha256', key).update(`__Host-team401_docs_session:${payload}`).digest('base64url')}`;
+  const status = async (value) =>
+    (await get('/', { ...page, cookie: `__Host-team401_docs_session=${value}` })).status;
+
+  assert.equal(sign(`${expires}.${id}`, secret), session);
+  assert.equal(await status(session), 200);
+  assert.equal(await status(`${Number(expires) + 9999}.${id}.${signature}`), 303);
+  assert.equal(await status(`${expires}.${id}x.${signature}`), 303);
+  assert.equal(await status(`${expires}.${id}.${'A'.repeat(43)}`), 303);
+  assert.equal(await status(sign(`${expires}.${id}`, 'some-other-secret-that-is-long-enough')), 303);
+  assert.equal(await status(sign(`1000000000.${id}`, secret)), 303);
+  assert.ok(Number(expires) * 1000 - Date.now() <= 4 * 60 * 60_000);
+});
+
+test('without the secret, the site shows an error and not the docs', async () => {
+  const broken = new Miniflare(convertV4MiniflareOptions({ ...options, bindings: {} }));
+  for (const headers of [page, { ...page, cookie: '__Host-team401_docs_session=x' }]) {
+    const response = await broken.dispatchFetch(`${site}/`, { headers, redirect: 'manual' });
+    assert.equal(response.status, 503);
+    assert.doesNotMatch(await response.text(), /asset/u);
+  }
+  await broken.dispose();
+});

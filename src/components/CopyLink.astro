@@ -1,0 +1,29 @@
+---
+/** A button that copies a link, for pasting into Onshape. */
+interface Props {
+  url: string;
+}
+const { url } = Astro.props;
+---
+
+<copy-link>
+  <button class="t401-button t401-button--primary" type="button" data-url={url}>Copy link</button>
+</copy-link>
+
+<script>
+  class CopyLink extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button');
+      button?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.url ?? '');
+          button.textContent = 'Copied';
+        } catch {
+          button.textContent = 'Copy failed';
+        }
+        setTimeout(() => (button.textContent = 'Copy link'), 1500);
+      });
+    }
+  }
+  customElements.define('copy-link', CopyLink);
+</script>

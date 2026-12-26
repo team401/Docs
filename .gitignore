@@ -1,7 +1,8 @@
-
-_site/
-site/
-.venv/
-.python-version
-.vscode/
-.cache/
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env*
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
