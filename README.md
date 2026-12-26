@@ -25,6 +25,7 @@ Pages are in `src/content/docs/`. See the [contributing guide](src/content/docs/
 | `npm run lint` | Check Markdown style. `npm run lint:fix` fixes what it can |
 | `npm run typecheck` | Check the Astro and TypeScript files |
 | `npm test` | Check that the site can't be read without signing in |
+| `npm run check` | Run every check above, the same as Cloudflare does |
 | `npm run deploy` | Build and deploy to Cloudflare |
 
 ## Sign-in
@@ -39,15 +40,24 @@ The `@team401/auth-worker` package isn't used here because it needs a D1 databas
 
 ## Deployment
 
-Nothing is published yet, and merging does not deploy. Run the **Deploy** workflow by hand from the Actions tab. It needs the `CLOUDFLARE_API_TOKEN` secret, with permission to edit Workers.
+[Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) checks and deploys this site. Nothing runs in GitHub Actions, so it uses none of the team's Actions minutes.
+
+| When | What happens |
+| --- | --- |
+| Push to any branch | `npm run check`. The result shows on the pull request |
+| Merge to `main` | `npm run check`, then `npx wrangler deploy` |
+
+The settings are in the Cloudflare dashboard, under the `team401-docs` Worker > **Settings > Build**. The Worker's own settings are in `wrangler.jsonc`.
 
 ### Going live
 
-1. Register `docs` in the [auth repo](https://github.com/team401/auth) with a migration, like `0017_calibration_application.sql`. Use the `active_member` policy, the origin `https://docs.team401.org` and the callback `https://docs.team401.org/auth/callback`. Without this, auth.team401.org refuses the sign-in.
-2. Set the cookie secret with `openssl rand -base64 48 | npx wrangler secret put SESSION_SECRET`. Changing it later signs everyone out.
-3. Remove the current redirect on `docs.team401.org`.
-4. Uncomment `routes` in `wrangler.jsonc` and run the **Deploy** workflow.
-5. Open the site in a private browser window. It should ask you to sign in.
-6. Redirect `team401.org/Docs/*` to `docs.team401.org/*` so old links keep working.
-7. Add `push: branches: [main]` to `.github/workflows/deploy.yml` so merges deploy.
-8. Turn off GitHub Pages and delete the `gh-pages` branch, which still holds a copy of the old site.
+Merging deploys the site, but it has no web address until step 3.
+
+1. Merge and deploy the `docs` registration in the [auth repo](https://github.com/team401/auth), all the way to production. Without it, auth.team401.org refuses the sign-in.
+2. Remove the current redirect on `docs.team401.org`.
+3. Uncomment `routes` in `wrangler.jsonc` and merge that to `main`.
+4. Open the site in a private browser window. It should ask you to sign in.
+5. Redirect `team401.org/Docs/*` to `docs.team401.org/*` so old links keep working.
+6. Turn off GitHub Pages and delete the `gh-pages` branch, which still holds a copy of the old site.
+
+The sign-in cookie is signed with the Worker's `SESSION_SECRET`, which is already set. To replace it, run `openssl rand -base64 48 | npx wrangler secret put SESSION_SECRET`. That signs everyone out.
