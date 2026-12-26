@@ -6,11 +6,11 @@ AprilTags are a vital part of the modern FRC control system. They allow a robot 
 
 ## PhotonVision
 
-Team 401 uses a piece of open-source software called [PhotonVision](https://photonvision.org) to run our vision pipeline. We recommend reading their [docs](https://docs.photonvision.org/en/latest) to learn how to set it up for your year. Also feel free to read [Common PhotonVision Problems](/programming/vision/photonvision-problems/).
+Team 401 uses a piece of open-source software called [PhotonVision](https://photonvision.org) to run our vision pipeline. We recommend reading their [docs](https://docs.photonvision.org/en/latest) to learn how to set it up for your year. If something isn't working, read [Common PhotonVision Problems](/programming/vision/photonvision-problems/).
 
 ## Overlayroot
 
-If you're using a Beelink or other mini-PC running Ubuntu Server, we recommend setting up `overlayroot` to ensure the operating system survives a sudden power loss. If the PC shuts of suddenly without overlayroot enabled, you risk breaking the OS installation, and you will have to reinstall. See [Using Overlayroot](/programming/vision/overlayroot/) for more details.
+If you're using a TrigKey, Beelink or other mini-PC running Ubuntu Server, we recommend setting up `overlayroot` to ensure the operating system survives a sudden power loss. If the PC shuts off suddenly without overlayroot enabled, you risk breaking the OS installation, and you will have to reinstall. See [Using Overlayroot](/programming/vision/overlayroot/) for more details.
 
 ## Kalman Filter
 

@@ -1,69 +1,121 @@
 ---
-title: "Featurescripts"
+title: "FeatureScripts"
+description: Install the custom Onshape features that Team 401 uses for design.
 ---
 
-import CopyLink from '~/components/CopyLink.astro';
-import OnshapeLink from '~/components/OnshapeLink.astro';
+import { Steps } from '@astrojs/starlight/components';
 
-Onshape has its own scripting language to create custom features to automate aspects of design called [Featurescript](https://www.onshape.com/features/custom-features "Onshape Featurescript Page"). There are a lot of featurescripts (what we call the custom features) that make designing for FRC much easier.
+FeatureScripts are custom tools that people have written for Onshape. They turn slow jobs, such as making a tube, a belt or a gusset plate, into one feature. Onshape's menus call them **custom features**.
 
-## How To Install Featurescripts
+Every FeatureScript we use is in one Onshape document called **Team 401 Featurescripts**. You don't need links from anywhere else.
 
-1. Open any Onshape document and go inside of a part studio
-2. Click the rightmost button on the toolbar that looks like this: ![add custom feature button](./images/addCustomFeatures.webp)
-    - **Note:** If you have previously added any Featurescripts one of those may show up as the right most icon. In that case click the dropdown to show the add button.
-3. Paste the link of the document with the featurescript(s) in it into the search bar
-    - **Note:** Some of the below featurescripts exist in the same document, so you can add multiple from the same link.
+## Install them
 
-4. Select the featurescript(s) you want to add to your profile, then exit the box. They will be accessible in all documents from then on in the same drop-down in the toolbar where you added the feature.
+You only do this once. The tools then show up in every document you open.
 
-:::note[Adding Featurescripts while in an Onshape Document]
-When viewing a tab in a document that uses custom features, you can click a button near the top left that says 'custom features'. From here you can add custom features used in the document to your profile.
+You need to be a member of the **FRC Team 401** team in Onshape. If you don't see it in step 3, ask a design lead to add you.
+
+<Steps>
+
+1. Open any Onshape document and go to a **Part Studio** tab.
+
+2. Click **Add custom features** at the right end of the toolbar. If you already have some custom features, open the dropdown at the right end to find it.
+
+   ![The Add custom features button](./images/addCustomFeatures.webp)
+
+3. Click **Other documents**, open **FRC Team 401**, then click **Team 401 Featurescripts**.
+
+   ![The Add custom features window, showing the Team 401 Featurescripts document](./images/featurescript-documents.webp)
+
+4. Click the **name of a section**, such as **1. Design Constants**. This adds every tool in that section at once.
+
+   ![The nine numbered sections in the Team 401 Featurescripts document](./images/featurescript-sections.webp)
+
+5. Do the same for sections 1 through 7. Sections 8 and 9 are marked **[Optional]**, so add them only if you need them.
+
+6. Close the window. The new tools are in your toolbar.
+
+</Steps>
+
+:::tip[Click the name, not the arrow]
+The arrow only opens a section to show what's in it. You don't need to add the tools inside one at a time.
+
+![Sections 1 and 2 opened to show the tools inside them](./images/featurescript-expanded.webp)
 :::
 
-## Required Featurescripts
+## What's in each section
 
-These featurescripts are required for all Team 401 design students to install and are extensively used as we design robots.
+| Section | Add it? | Tools |
+| --- | --- | --- |
+| 1. Design Constants | Yes | Design Constants |
+| 2. Tube Scripts | Yes | Part Lighten, Extrude Individual, Motor Mounting, Robot spacer, Tube Converter |
+| 3. Belt Scripts | Yes | Belt & Chain Gen, Spur gear, Fillet All Edges, Robot pulley, Robot belt |
+| 4. Material Scripts | Yes | Set Materials, Surface Text, Part Name, 3D Printed |
+| 5. Shaft | Yes | Robot shaft |
+| 6. Plate Scripts | Yes | Plate, Gusset |
+| 7. Laser Scripts | Yes | Corner Overcut, T-Slot Joint, Auto Layout, Laser Joint |
+| 8. Electrical | Optional | ElectricalChannel, Electronic Mounting, Electrical Cable |
+| 9. Advanced | Optional | CheeseIt!, Part Name, Delete sketch, PatchIt!, Simplify, ThreadLab |
 
-To install each featurescript:
+### What each tool does
 
-1. Click the coresponding 'Copy to Clipboard' button
-2. Click 'Add Custom Feature' in your Onshape window
-3. Paste the copied URL
-4. Select the custom feature you need - not all of the features in the Document
+| Tool | Section | What it does |
+| --- | --- | --- |
+| Design Constants | 1 | Gives you standard belt, gear and bolt distances |
+| Extrude Individual | 2 | Makes several tubes from one sketch |
+| Tube Converter | 2 | Turns a plain extrude into a tube |
+| Motor Mounting | 2 | Adds the mounting holes for FRC motors |
+| Robot spacer | 2 | Makes spacers to connect plates |
+| Part Lighten | 2 | Removes weight from a part and leaves ribs |
+| Robot belt and Robot pulley | 3 | Make belts and the pulleys that fit them |
+| Belt & Chain Gen | 3 | Makes belts and chains, including double-sided belts |
+| Spur gear | 3 | Makes a gear |
+| Fillet All Edges | 3 | Rounds every edge on a part |
+| Set Materials | 4 | Sets the material and appearance of several parts at once |
+| Surface Text | 4 | Puts text on the face of a part |
+| Part Name | 4, 9 | Sets the name of a part |
+| 3D Printed | 4 | Gives 3D printed parts an accurate mass |
+| Robot shaft | 5 | Makes shafts for power transmission |
+| Plate | 6 | Makes detailed plates quickly |
+| Gusset | 6 | Makes plates that connect tubes |
+| Corner Overcut | 7 | Clears out inside corners so tabs fit into slots |
+| T-Slot Joint | 7 | Makes T-slot joints for laser or waterjet parts |
+| Laser Joint | 7 | Makes finger joints for laser-cut parts |
+| Auto Layout | 7 | Lays out flat parts for the laser or waterjet |
+| ElectricalChannel | 8 | Makes a channel that wires run through |
+| Electronic Mounting | 8 | Adds the mounting holes for electronics |
+| Electrical Cable | 8 | Models a cable, so you can plan where wires go |
+| CheeseIt! | 9 | Removes weight from a part with a pattern, such as hexagons |
+| PatchIt! | 9 | Fills in pockets that you choose |
+| Delete sketch | 9 | Deletes sketches you no longer need |
+| Simplify | 9 | Removes small details from a part, so big assemblies load faster |
+| ThreadLab | 9 | Makes threads in or on 3D printed parts |
 
-| Featurescript | Description | Copy to Clipboard | Onshape Link |
-| -- | -- | -- | -- |
-| Design Constants | Belt, gear, bolt distances | <CopyLink url="https://cad.onshape.com/documents/780aac08a335649a61c44aaa/w/0b2ae0d562d2207807fb7b74/e/eea661b52c72a077238a2695" /> | <OnshapeLink url="https://cad.onshape.com/documents/780aac08a335649a61c44aaa/w/0b2ae0d562d2207807fb7b74/e/eea661b52c72a077238a2695" /> |
-| Extrude Individual | Use one sketch to make multiple tubes | <CopyLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/eea16175f5a62f4905e19ca1/e/f59ee8c28530122eb7fa9f5c" /> | <OnshapeLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/eea16175f5a62f4905e19ca1/e/f59ee8c28530122eb7fa9f5c" /> |
-| Tube Converter | Convert Extrudes to Tubes | <CopyLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/3780fb78ddb5f9478d41aeeb/e/7f62400703032fab9a7a3320" /> | <OnshapeLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/3780fb78ddb5f9478d41aeeb/e/7f62400703032fab9a7a3320" /> |
-| Spacer | Generate spacers to connect plates | <CopyLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/3780fb78ddb5f9478d41aeeb/e/9d38ab00b89aa97b6c65b7b0" /> | <OnshapeLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/3780fb78ddb5f9478d41aeeb/e/9d38ab00b89aa97b6c65b7b0" /> |
-| Shaft | Generate shafts for power transmission | <CopyLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/3780fb78ddb5f9478d41aeeb/e/8db1f48368bdac821997185f" /> | <OnshapeLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/3780fb78ddb5f9478d41aeeb/e/8db1f48368bdac821997185f" /> |
-| Gusset | Generate plates to connect tubes | <CopyLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/3780fb78ddb5f9478d41aeeb/e/80b86b695b75c4dcf2be5a7f" /> | <OnshapeLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/3780fb78ddb5f9478d41aeeb/e/80b86b695b75c4dcf2be5a7f" /> |
-| Fillet All Edges | Fillets all edges on a part | <CopyLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/3780fb78ddb5f9478d41aeeb/e/be51a7d601bee5eb80c431ad?jumpToIndex=436" /> | <OnshapeLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/3780fb78ddb5f9478d41aeeb/e/be51a7d601bee5eb80c431ad?jumpToIndex=436" /> |
-| Part Lighten | Lighten parts with ribs and perimeters | <CopyLink url="https://cad.onshape.com/documents/028ca8fb10baf53e1f6fce96/v/821c8b51ed0953526b51926e/e/a8b9e45297aac9f5688c871d" /> | <OnshapeLink url="https://cad.onshape.com/documents/028ca8fb10baf53e1f6fce96/v/821c8b51ed0953526b51926e/e/a8b9e45297aac9f5688c871d" /> |
-| CheeseIt | Lighten parts with patterns | <CopyLink url="https://cad.onshape.com/documents/f46510f08cc311a34733cac2/v/f7f3a1c996c58466f6b88a37/e/af18ea948d73d8e6aafa0767" /> | <OnshapeLink url="https://cad.onshape.com/documents/f46510f08cc311a34733cac2/v/f7f3a1c996c58466f6b88a37/e/af18ea948d73d8e6aafa0767" /> |
-| Threads | Create threads in / on 3DP parts | <CopyLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/3780fb78ddb5f9478d41aeeb/e/5e303420d66f4911c362508e" /> | <OnshapeLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/3780fb78ddb5f9478d41aeeb/e/5e303420d66f4911c362508e" /> |
-| 3D Printing | Set accurate masses for 3DP parts | <CopyLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/3780fb78ddb5f9478d41aeeb/e/4490f033b69821f5722cc71d" /> | <OnshapeLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/3780fb78ddb5f9478d41aeeb/e/4490f033b69821f5722cc71d" /> |
-| Motor Mounting | Mounting holes for FRC motors | <CopyLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/3780fb78ddb5f9478d41aeeb/e/f7d2fd67eee8b713d4a91fb3" /> | <OnshapeLink url="https://cad.onshape.com/documents/95c00401c440b44ad8799ef5/v/3780fb78ddb5f9478d41aeeb/e/f7d2fd67eee8b713d4a91fb3" /> |
-| Robot Belt | Generate Belts and Pulleys | <CopyLink url="https://cad.onshape.com/documents/9cffa92db8b62219498f89af/v/05dd06c5cc9ae655a39e5c5d/e/99672d1e329b38e647d90146" /> | <OnshapeLink url="https://cad.onshape.com/documents/9cffa92db8b62219498f89af/v/05dd06c5cc9ae655a39e5c5d/e/99672d1e329b38e647d90146" /> |
-| Belt and Chain Gen | Generate Double Sided Belts | <CopyLink url="https://cad.onshape.com/documents/53c0b14cad92676c14e04e97/v/ba3d3c1c31ed90eb4540d8b5/e/7394c4a86d8d6c35c9a12041" /> | <OnshapeLink url="https://cad.onshape.com/documents/53c0b14cad92676c14e04e97/v/ba3d3c1c31ed90eb4540d8b5/e/7394c4a86d8d6c35c9a12041" /> |
+## If you installed the old ones
 
-## Optional Featurescripts
+This page used to list a separate link for each FeatureScript. Those copies won't get our updates, and they look the same as the new ones in your toolbar. To replace them:
 
-These featurescripts are not mandatory but make things quicker and are useful to have.
+1. Right-click each old icon in your toolbar and choose **Remove**.
+2. Follow the [steps above](#install-them).
 
-| Featurescript | Description | Copy to Clipboard | Onshape Link |
-| -- | -- | -- | -- |
-| Corner Overcut | Corners for tab and slot construction | <CopyLink url="https://cad.onshape.com/documents/b99915c0b73924ca981bc57f/w/fe0bd1c034e61bbcdb3e68eb/e/14458d1263a98640a0cf663c" /> | <OnshapeLink url="https://cad.onshape.com/documents/b99915c0b73924ca981bc57f/w/fe0bd1c034e61bbcdb3e68eb/e/14458d1263a98640a0cf663c" /> |
-| Auto Layout | Layout Parts for Laser or Waterjet | <CopyLink url="https://cad.onshape.com/documents/576e01dbe4b0cc2e7f46a55d/v/f697250aa149b6846173f4b1/e/887d6e2324589bfd2058c3e1" /> | <OnshapeLink url="https://cad.onshape.com/documents/576e01dbe4b0cc2e7f46a55d/v/f697250aa149b6846173f4b1/e/887d6e2324589bfd2058c3e1" /> |
-| T Slot Joint | Create T Slots for Laser or Waterjet | <CopyLink url="https://cad.onshape.com/documents/5791a167e4b03c2aa6af3b35/v/f4f0540312c744f12681a624/e/acc455ae2adcf11a571ba510" /> | <OnshapeLink url="https://cad.onshape.com/documents/5791a167e4b03c2aa6af3b35/v/f4f0540312c744f12681a624/e/acc455ae2adcf11a571ba510" /> |
-| Laser Joint | Finger joint for Laser Cutter | <CopyLink url="https://cad.onshape.com/documents/578830e4e4b0e65410f9c34e/v/4a3153e5b4fb5385bd22a9b8/e/7af109b2f1cead90850525ae" /> | <OnshapeLink url="https://cad.onshape.com/documents/578830e4e4b0e65410f9c34e/v/4a3153e5b4fb5385bd22a9b8/e/7af109b2f1cead90850525ae" /> |
-| Plate | Creating detailed FRC plates quickly | <CopyLink url="https://cad.onshape.com/documents/9cffa92db8b62219498f89af/v/4d631c107644bbf1a650d6fc/e/f202d95d12d16b67322f5465?jumpToIndex=2672" /> | <OnshapeLink url="https://cad.onshape.com/documents/9cffa92db8b62219498f89af/v/4d631c107644bbf1a650d6fc/e/f202d95d12d16b67322f5465?jumpToIndex=2672" /> |
+Parts you already made keep working.
 
-## Troubleshooting and Updating Featurescripts
+## Update them
 
-If a featurescript is not working as expected, the current version might be broken. You might have to update the featurescript. If it needs updating, the feature will show a blue icon to the right of it that, when hovered over, will say "change version of linked document."
+When we improve a FeatureScript, we make a new version of the document. You update in two places.
 
-1. The first way to update it is by individually by right clicking the feature you want updated in the feature list and clicking "Update linked document..."
-2. The second, and slightly more permanent way (until the maintainer of the custom feature creates a new version), is by right clicking any of the featurescript icons in your toolbar or in the custom features dropdown and clicking "Update..." or "Update all..." From there, you can see the current versions of the custom features you have added to your profile and update selected ones to use the current latest version when you use a featurescript.
+**Your toolbar**, so new features use the latest version: right-click any custom feature icon and choose **Update**.
+
+**A document you already made**, so its existing features use the latest version:
+
+1. Look for a blue icon next to a feature in the feature list. It means a newer version is available.
+2. Click it, or right-click the feature and choose **Update linked document**.
+3. Click **Update all**, or use **Selective update** to pick one.
+
+Check the model afterward. An update can change parts that already exist, so don't update someone else's design without asking.
+
+## If something goes wrong
+
+- **A tool gives an error:** Update it first. If it still fails, send a design lead a link to the document and the name of the feature.
+- **A teammate has a tool that you don't:** Add its section again. It may have been added after you installed.
+- **You want to add a new FeatureScript for the team:** Ask a design lead to put it in the central document, so everyone gets the same version.

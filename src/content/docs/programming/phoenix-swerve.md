@@ -1,31 +1,33 @@
 ---
 title: "Using Phoenix Swerve"
+description: Generate swerve constants with Phoenix Tuner X, and fix common problems.
 ---
 
-## Introduction
+In a swerve drive, each wheel can turn on its own, so the robot can move in any direction while facing any direction. For how it works, see [Team 6624's swerve page](https://compendium.readthedocs.io/en/latest/tasks/drivetrains/swerve.html).
 
-Swerve Drive is a unique type of drivetrain used in robotics. It allows a robot to move in any direction while maintaining any orientation (often referred to as holonomic drive). This is achieved by having each wheel on a separate swivel, allowing it to rotate independently. The wheels are typically driven by individual motors, providing precise control over the robot's movement. This makes Swerve Drive particularly useful in situations where agility and maneuverability are key. For more information on what swerve is, visit [6624's Swerve Docs](https://compendium.readthedocs.io/en/latest/tasks/drivetrains/swerve.html).
+## Generate the code
 
-## Generating Swerve Code
+We use the [Swerve Project Generator](https://v6.docs.ctr-electronics.com/en/latest/docs/tuner/tuner-swerve/index.html) in CTRE's Phoenix Tuner X. It checks each module, finds the encoder offsets and writes a `TunerConstants` file.
 
-401 uses [CTRE's Phoenix Pro Swerve Generator](https://pro.docs.ctr-electronics.com/en/latest/docs/tuner/tuner-swerve/index.html) for our swerve code. This lets us write less code and enables us to utilize Phoenix Pro's various benefits.
+1. Install [Phoenix Tuner X](/programming/getting-started/optional-software/#vendor-tools) and connect to the robot.
+2. Put the robot on blocks so the wheels are off the floor.
+3. Open **Mechanisms**, then **Swerve Project Generator**, and follow the steps.
 
-Follow the tutorial on the generator site to create a new project.
+The Phoenix 6 library in the robot project has to be from the same year as the robot's firmware.
 
-## Common Errors and Tips
+## Tips
 
-- When [verifying steer](https://pro.docs.ctr-electronics.com/en/latest/docs/tuner/tuner-swerve/validating-drivetrain.html#verify-steer), you might encounter a problem where the "Start" and "Stop" buttons are missing, they are simply underneath the toolbar. Hide it and the buttons should appear!
-- The variable `kSlipCurrentA` in `TunerConstants` should be the current at which the wheels start to slip **per individual motor**.
-- When controlling the drivetrain with `setControl(...)`, make sure to include `.withDriveRequestType(DriveRequestType.Velocity)` inside the method. This will allow you to utilize the feedforward and feedback values you tuned earlier in `TunerConstants`. For example:
+- If the **Start** and **Stop** buttons are missing when you [verify steer](https://v6.docs.ctr-electronics.com/en/latest/docs/tuner/tuner-swerve/validating-drivetrain.html#verify-steer), they're hidden under the toolbar. Hide the toolbar to see them.
+- `kSlipCurrent` in `TunerConstants` is the current where the wheels start to slip, **for one motor**. It isn't the total for the drivetrain.
+- When you control the drivetrain with `setControl(...)`, add `.withDriveRequestType(DriveRequestType.Velocity)`. Without it, the drivetrain ignores the feedforward and feedback values you tuned.
 
 ```java
 setControl(
-    new new SwerveRequest.FieldCentric()
+    new SwerveRequest.FieldCentric()
         .withVelocityX(vx)
         .withVelocityY(vy)
         .withRotationalRate(omega)
         .withDeadband(0.0)
         .withRotationalDeadband(0.0)
-        .withDriveRequestType(DriveRequestType.Velocity)
-);
+        .withDriveRequestType(DriveRequestType.Velocity));
 ```

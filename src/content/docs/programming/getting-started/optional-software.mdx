@@ -1,0 +1,65 @@
+---
+title: "Optional Software"
+description: Extra tools for driving, tuning and debugging the robot, and who needs them.
+---
+
+You can write and simulate robot code with only [Git](/programming/getting-started/installing-git/) and [WPILib](/programming/getting-started/installing-wpilib/). Install the tools on this page when a job calls for them.
+
+:::note[Lead Programmer]
+You keep the Driver Station laptop up to date. It needs everything in the first table, and the versions have to match the robot. Don't update anything during an event unless you have to.
+:::
+
+## What to install
+
+| Tool | Use it to | Where to get it |
+| --- | --- | --- |
+| Driver Station | Enable and drive a real robot | [See below](#driver-station) |
+| Elastic | Watch robot status and pick an auto during matches | Comes with WPILib |
+| AdvantageScope | Read logs, graph data and see the robot in 3D | Comes with WPILib |
+| Phoenix Tuner X | Set up and update CTRE devices: Kraken motors, CANcoders, Pigeon 2 and CANivore | [CTRE docs](https://v6.docs.ctr-electronics.com/en/latest/docs/tuner/index.html) |
+| REV Hardware Client 2 | Set up and update REV devices: SPARK motor controllers and the Power Distribution Hub | [REV docs](https://docs.revrobotics.com/rev-hardware-client-2) |
+
+You may also want these:
+
+| Tool | Use it to | Where to get it |
+| --- | --- | --- |
+| PathPlanner | Draw and edit auto paths | [pathplanner.dev](https://pathplanner.dev/) |
+| Limelight Hardware Manager | Recover a Systemcore that won't update from its web page | [Systemcore testing page](https://github.com/wpilibsuite/SystemcoreTesting#tooling) |
+| Network Assistant Tool | Connect a Windows computer to a radio to set it up | [Radio Programming](/programming/hardware-setup/radio-programming/) |
+
+## Driver Station
+
+The Driver Station reads the joysticks and enables the robot. A robot can't be enabled without it, and only one can control a robot at a time.
+
+There are now two different programs. Install the one that matches the robot.
+
+| Robot | Program | Runs on |
+| --- | --- | --- |
+| Systemcore (2027) | [FIRST Driver Station](https://github.com/wpilibsuite/FirstDriverStation-Public/releases) | Windows, macOS and Linux |
+| roboRIO (2026 and older) | [FRC Game Tools](https://docs.wpilib.org/en/2026/docs/zero-to-robot/step-2/frc-game-tools.html) from NI | Windows only |
+
+- The FIRST Driver Station version has to match WPILib and the Systemcore image. WPILib `2027.1` needs Driver Station `2027.1` and a `2027.1` image. The [compatibility table](https://github.com/wpilibsuite/SystemcoreTesting#software-compatibility) lists every match.
+- On a Mac, the FIRST Driver Station asks for Input Monitoring and Local Network access. Allow both, or it can't see the joysticks or the robot. You have to open it again after the first prompt.
+- FRC Game Tools also has the roboRIO Imaging Tool. Older pages call this download the "FRC Update Suite".
+
+## Dashboards
+
+**Elastic** is the drive team's dashboard. Its layouts are saved in the robot project, in the `elastic_layouts` folder of the [2026 code](https://github.com/team401/2026-Robot-Code/tree/main/elastic_layouts).
+
+**AdvantageScope** is for programmers. Use it to look at live data or open a log after a match. The [AdvantageScope docs](https://docs.advantagescope.org/) explain each tab.
+
+SmartDashboard and Shuffleboard were removed from WPILib in 2027. Don't use them for anything new.
+
+## Vendor tools
+
+- **Phoenix Tuner X:** On Windows, install it from the Microsoft Store. It also runs on Android, iPhone and Apple silicon Macs. After a firmware update, make sure the robot project uses the matching Phoenix 6 library.
+- **REV Hardware Client 2:** This replaced the first REV Hardware Client, which REV no longer supports. Devices on 2025 firmware or older show up as **Outdated REV Device**. Follow [REV's recovery steps](https://docs.revrobotics.com/rev-hardware-client-2) to update them.
+
+## Team 401 websites
+
+These run in your browser, so there's nothing to install. Sign in with your Team 401 account.
+
+| Site | Use it to |
+| --- | --- |
+| [logs.team401.org](https://logs.team401.org) | Find and open robot logs from matches and practice |
+| [cal.team401.org](https://cal.team401.org) | Focus and calibrate a camera for PhotonVision. Use Chrome or Edge on a computer |
