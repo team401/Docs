@@ -12,10 +12,10 @@ title: "Main screen"
 | 4 | Run buttons | Green is Cycle Start, orange is Feed Hold, red is Stop |
 | 5 | Toolpath | A picture of the program. **REGEN** redraws it and **TABLE LIMITS** shows whether it fits |
 | 6 | Probing and jogging | **PROBE Z** runs the touch plate. **PROBE CORNER** finds the front-left outside corner. **PROBING PAGE** opens the rest |
-| 7 | REF | Homes each axis. **REFERENCE ALL** homes every axis, Z first |
+| 7 | REF | Homes each axis. **REFERENCE ALL** homes every axis, Z first. They switch to millimeters while homing, then back |
 | 8 | ZERO | Makes the current spot zero for that axis |
 | 9 | Location | Where the tool is, measured from your zero |
-| 10 | Go to and machine position | **GO TO XYZ 0** moves to your zero, **including Z**. **MACHINE COORDINATES** shows the position from home instead |
+| 10 | Go to and machine position | **GO TO XY 0** lifts Z to the top, then moves to X and Y zero. It never lowers Z. **MACHINE COORDINATES** shows the position from home instead |
 | 11 | Limits | The size of the loaded program. **SOFT LIMITS** stops moves past the end of travel. Keep it on |
 | 12 | Feed | The real feed, the commanded feed and the override. The arrows change it by percent |
 | 13 | Tool | Tool number and size. **COOLANT** turns the mist on and off. **M1 BREAK** pauses at every `M1` in the program |
@@ -23,8 +23,8 @@ title: "Main screen"
 | 15 | Move | Jog buttons for X, Y and Z |
 | 16 | RESET / STOP! | Stops everything |
 
-:::danger[Be careful with GO TO XYZ 0]
-With the zero on the board, it drives the cutter down through your stock. Raise Z and type `G0 X0 Y0` in MDI instead.
+:::danger[The old WCP screens are different]
+Their button says **GO TO XYZ 0** and moves Z too. With the zero on the board, that drives the cutter down through your stock.
 :::
 
 ## Jogging

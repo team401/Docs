@@ -36,9 +36,15 @@ Use a Mach3 screen editor, such as Screen4, on a **copy** of the `.set` file. Ev
 
 A button can do one of three things:
 
-- Press a built-in Mach3 button, by its number. For example, 1017 is GO TO XYZ 0, and 114 is mist.
-- Run a line of G-code, such as `m941` or `G54`.
+- Press a built-in Mach3 button, by its number. For example, 114 is mist.
+- Run a line of G-code, such as `m967` or `G54`.
 - Run a short script.
+
+## Home buttons
+
+Another team found that Omio's Mach3 plugin backs off the home switch by too little in inch mode. Home can then land in a slightly different place each time. Our X, Y, Z and REFERENCE ALL buttons switch to millimeters, home, wait 3 seconds after the last move, and switch back to inches.
+
+Change them in `tools/set_home_buttons.py`, not in a screen editor. Then run it, and run `tools/simulate_homing.py`.
 
 ## Numbers our Probing page uses
 
