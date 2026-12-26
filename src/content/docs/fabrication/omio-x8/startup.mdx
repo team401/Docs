@@ -19,7 +19,7 @@ import NeedsUpgrade from '~/components/NeedsUpgrade.astro';
 
 4. **Release the E-stop**, then click **RESET / STOP!** on the screen. It should stop flashing.
 
-5. **Home the machine.** Take out any long tool, keep clear, and click **REFERENCE ALL**. Z goes up first.
+5. **Home the machine.** Take out any long tool, keep clear, and click **REFERENCE ALL**. Z goes up first. Wait until Mach3 says **Homed** before you do anything else.
 
 6. **Check the position.** Turn on **MACHINE COORDINATES** for a moment. X, Y and Z should read close to 0. Turn it off again.
 
@@ -36,6 +36,15 @@ Home again after you turn the machine on, after an E-stop, and after any crash. 
 ### Pair the pendant
 
 If the wireless remote does nothing, plug in its USB receiver and press **RESET** on the remote. Its left light comes on when it connects. If Mach3's RESET is still flashing, press RESET on the remote again.
+
+The remote talks straight to Mach3, so our changes to the screen buttons don't apply to it.
+
+| Remote button | Use it? |
+| --- | --- |
+| Jog, step size, Stop, Cycle Start | Yes |
+| **Go to Zero** | **No.** It can still move Z down to zero, through your stock. Use **GO TO XY 0** on the screen |
+| **Home Machine** | Use **REFERENCE ALL** on the screen instead. It should land in the same place more reliably |
+| **Auto Z Set** | Use **TOUCH PLATE Z** on the screen, until someone has tested what this does with our macros |
 
 ## Shut down
 
