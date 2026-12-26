@@ -101,7 +101,7 @@ For a closer zero, use an edge finder. Touch an edge, move over by half the edge
 
 ## Two ways to crash
 
-![GO TO XYZ 0 drives the cutter through the stock. An old ZTOP program cuts a full stock thickness too deep](./images/zero-crash.svg)
+![G0 Z0 drives the cutter through the stock. An old ZTOP program cuts a full stock thickness too deep](./images/zero-crash.svg)
 
-- **GO TO XYZ 0** takes the cutter to Z 0 too. With the zero on the board, that's straight through your stock. Move X and Y by typing `G0 X0 Y0` in MDI instead, with Z raised.
+- **Typing `G0 Z0`.** With the zero on the board, that's straight through your stock. To get back to your zero, press **GO TO XY 0**. It lifts Z to the top, then moves only X and Y.
 - **The wrong zero for the file.** Match the plate's position to `ZBOARD` or `ZTOP` every time.

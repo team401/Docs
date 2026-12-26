@@ -21,6 +21,7 @@ A macro is a small script that Mach3 runs when it reads an M-code. Ours are in `
 | `M962`, `M963` | Slot centers | X, Y |
 | `M965` | EDGE ANGLE | Measures only |
 | `M966` | MEASURE Z | Measures only |
+| `M967` | GO TO XY 0 | Lifts Z to the top, then goes to X and Y zero |
 | `M6Start`, `M6End` | none | Run by themselves at a tool change |
 
 ## Probing
@@ -39,6 +40,10 @@ If the machine moves further than it was told, the macro stops. That catches dis
 ## Touch plate
 
 `M930` touches the plate twice. If the two readings match within 0.010 in, it sets Z to the plate's thickness, so zero is the surface under the plate. Then it lifts 1/4 in clear. It works the same on the board or on the stock.
+
+## Go to X and Y zero
+
+`M967` checks that X, Y and Z are homed, lifts Z to the top and checks that it got there. Then it moves X and Y. If either check fails, it stops and tells you why.
 
 ## Tool change
 
@@ -62,7 +67,7 @@ python tools/simulate_probing.py
 python tools/simulate_tool_change.py
 ```
 
-The two simulators run the macros against a pretend machine, including broken probes and missed edges. Edit `M930`, `M6Start` and `M6End` directly. Then test on the router in the air, and in foam.
+The two simulators run the macros against a pretend machine, including broken probes and missed edges. Edit `M930`, `M967`, `M6Start` and `M6End` directly. Then test on the router in the air, and in foam.
 
 ### Things we learned
 
