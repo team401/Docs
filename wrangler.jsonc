@@ -14,8 +14,8 @@
   },
   // Signs the sign-in cookie. Set it with `npx wrangler secret put SESSION_SECRET`.
   "secrets": { "required": ["SESSION_SECRET"] },
-  // The site only answers at docs.team401.org once the route below is added.
-  // "routes": [{ "pattern": "docs.team401.org", "custom_domain": true }],
+  // The site only answers here. A route keeps the existing DNS record in place.
+  "routes": [{ "pattern": "docs.team401.org/*", "zone_name": "team401.org" }],
   "workers_dev": false,
   "preview_urls": false,
   "observability": { "enabled": true }
