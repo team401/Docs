@@ -10,6 +10,11 @@ async function handle(request: Request, env: Env): Promise<Response> {
 
   if (request.method !== 'GET' && request.method !== 'HEAD')
     return new Response('Method not allowed', { status: 405 });
+  // Sign-in cookies need https, so move a plain http visit over first.
+  if (url.protocol === 'http:' && url.hostname === 'docs.team401.org') {
+    url.protocol = 'https:';
+    return Response.redirect(url.toString(), 301);
+  }
   if (url.pathname === '/robots.txt') return env.ASSETS.fetch(request);
   if (url.pathname === '/auth/start') return startSignIn(request, url.searchParams.get('next') ?? '/');
   if (url.pathname === '/auth/callback') return finishSignIn(request, env.SESSION_SECRET);

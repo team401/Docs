@@ -49,15 +49,13 @@ The `@team401/auth-worker` package isn't used here because it needs a D1 databas
 
 The settings are in the Cloudflare dashboard, under the `team401-docs` Worker > **Settings > Build**. The Worker's own settings are in `wrangler.jsonc`.
 
-### Going live
+### Where it runs
 
-Merging deploys the site, but it has no web address until step 3.
+The site is live at docs.team401.org. Merging to `main` deploys it. The address is a Worker route in `wrangler.jsonc`, and the site has no other address.
 
-1. Merge and deploy the `docs` registration in the [auth repo](https://github.com/team401/auth), all the way to production. Without it, auth.team401.org refuses the sign-in.
-2. Remove the current redirect on `docs.team401.org`.
-3. Uncomment `routes` in `wrangler.jsonc` and merge that to `main`.
-4. Open the site in a private browser window. It should ask you to sign in.
-5. Redirect `team401.org/Docs/*` to `docs.team401.org/*` so old links keep working.
-6. Turn off GitHub Pages and delete the `gh-pages` branch, which still holds a copy of the old site.
+Still to do:
+
+1. Redirect `team401.org/Docs/*` to `docs.team401.org/*` so old links work again.
+2. Turn off GitHub Pages and delete the `gh-pages` branch, which still holds a copy of the old site.
 
 The sign-in cookie is signed with the Worker's `SESSION_SECRET`, which is already set. To replace it, run `openssl rand -base64 48 | npx wrangler secret put SESSION_SECRET`. That signs everyone out.

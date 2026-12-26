@@ -59,6 +59,12 @@ test('signed out: pages go to sign-in, everything else is refused', async () => 
   assert.equal((await get('/', { ...page, cookie: '__Host-team401_docs_session=made-up' })).status, 303);
 });
 
+test('a plain http visit moves to https before sign-in', async () => {
+  const response = await mf.dispatchFetch('http://docs.team401.org/fabrication/?a=1', { headers: page, redirect: 'manual' });
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get('location'), `${site}/fabrication/?a=1`);
+});
+
 test('signing in returns to the page and opens the docs', async () => {
   reply = member;
   const { authorize, back, session } = await signIn('/fabrication/?a=1');
