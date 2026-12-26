@@ -1,0 +1,85 @@
+---
+title: "Probing page"
+---
+
+![The Probing page with numbered areas](../images/probing-screen.png)
+
+| | Area | What it's for |
+| --- | --- | --- |
+| 1 | Settings | Distances and speeds, in inches. Type a number, or use - and + |
+| 2 | Load and save | **LOAD DEFAULTS** fills in safe starting values. **SAVE SETTINGS** keeps yours |
+| 3 | TEST PROBE | Unlocks the probing buttons. Run it once each time Mach3 starts |
+| 4 | Lights | **AUTO ZERO** on means that a button sets the zero. Off means that it only measures. **PROBE ACTIVE** lights when the probe is touching something |
+| 5 | Outside | Edges, corners and centers of a block or tube |
+| 6 | Inside | Walls, corners and centers of a hole or pocket |
+| 7 | TOUCH PLATE Z | Sets Z with the touch plate and the real cutter |
+| 8 | MEASURE Z | Measures a surface's height with the probe. Never changes the zero |
+| 9 | EDGE ANGLE | Measures how crooked the stock is. Never changes the zero |
+| 10 | Work offset | Picks G54 to G59. We use G54 |
+| 11 | Results | What the last button found |
+| 12 | Location | The same as on the main page |
+
+:::caution
+**TEST PROBE** can't notice if the probe loses power later. Look for its green light every time.
+:::
+
+## Outside
+
+![The outside buttons](../images/probing-outside.png)
+
+Start with the ball **just above** the part, about 1/8 in inside the edge or corner. For a center, start near the middle and fill in **SIZE X** and **SIZE Y** roughly.
+
+![The path of the probe when it finds an outside edge](../images/probe-outside.svg)
+
+**TUBE X CENTER** and **TUBE Y CENTER** touch both sides of a tube and find the middle.
+
+## Inside
+
+![The inside buttons](../images/probing-inside.png)
+
+Start with the ball **already down** in the hole or pocket, clear of the floor. For a corner, stay clear of the round part.
+
+![How the probe finds the middle of a hole](../images/probe-inside.svg)
+
+**SLOT X CENTER** and **SLOT Y CENTER** touch two walls and find the middle.
+
+## Z and work offset
+
+![The Z buttons and work offsets](../images/probing-z.png)
+
+**TOUCH PLATE Z** is for the cutter. **MEASURE Z** is for the probe. To measure how thick your stock is, use **MEASURE Z** on the board, then on the stock, and subtract.
+
+For **EDGE ANGLE**, start above the part near the left end of its front edge.
+
+## Settings
+
+![The settings panel](../images/probing-settings.png)
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| BALL DIA | none | Diameter of the ball on the probe. Measure it |
+| SEARCH DIST | 0.5 | How far past the expected spot it looks before it gives up |
+| CLEARANCE | 0.4 | How far outside an edge it goes before it drops |
+| Z DROP | 0.15 | How far it drops beside the part, from where you started |
+| CORNER INSET | 0.5 | How far along each edge from the corner it touches |
+| BACK OFF | 0.08 | How far it backs away between the fast and slow touch |
+| SIZE X, SIZE Y | none | Rough size of the hole, block or tube. Only for centers |
+| FAST FEED, SLOW FEED | 10, 3 | Speed of the first and second touch, in/min |
+| PLATE HEIGHT | none | Thickness of the touch plate. Measure it |
+| PLATE SEARCH | 0.65 | How far down it looks for the plate. Needs at least 0.6 |
+
+**On thin plate,** Z DROP counts from where you start. If you start 0.05 in above 1/8 in plate, a drop of 0.15 puts the bottom of the ball 0.10 in below the top. Keep it short of the board.
+
+## Messages
+
+| Message | Usual cause |
+| --- | --- |
+| Press TEST PROBE first | It has to pass once each time Mach3 starts |
+| The probe input is already on | The stylus is touching something, or there's a wiring fault |
+| Turn off MACHINE COORDINATES first | Click that button on the main page |
+| The probe touched something during a positioning move | You started too far inside the edge, or CLEARANCE is too small |
+| No contact | You started too far away, or SIZE X or SIZE Y is wrong |
+| The position moved further than commanded | The displays are locked to setup units. Untick that in **Config > General Config** |
+| The probe is still triggered after backing off | Stuck stylus or a wiring fault |
+
+A routine that stops never changes your zero. Jog clear by hand, slowly, because jogging doesn't watch the probe.

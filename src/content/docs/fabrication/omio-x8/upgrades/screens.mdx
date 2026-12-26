@@ -1,0 +1,28 @@
+---
+title: "3. Mach3 screens"
+---
+
+**Goal:** the Team 401 screens, the Probing page and its macros are installed.
+
+The files are in the [omio-401 repo](https://github.com/team401/omio-401). Its `mach3` folder is laid out like `C:\Mach3`.
+
+## Install
+
+- [ ] Close Mach3, and check that you have the backup from [Baseline](/fabrication/omio-x8/upgrades/baseline/).
+- [ ] Copy everything in `mach3` into `C:\Mach3`, **except** `M6Start.m1s` and `M6End.m1s`. Those wait for [Tool changes](/fabrication/omio-x8/upgrades/tool-changes/).
+- [ ] If your Mach3 profile isn't called `Mach3Mill`, put the macros in the `macros` folder with your profile's name.
+- [ ] Start Mach3 and choose **View > Load Screens > Team401_v1.1.set**.
+- [ ] In **Config > General Config**, tick **Hi-Res Screens**, and check that the Initialization String contains `G80 G20`.
+- [ ] Restart Mach3 and click through all four pages.
+
+## Set up and test
+
+- [ ] On the Probing page, press **LOAD DEFAULTS**, enter **PLATE HEIGHT**, and press **SAVE SETTINGS**.
+- [ ] Restart Mach3. Were the settings kept? If not, press LOAD DEFAULTS and enter your numbers at the start of each session.
+- [ ] Test **TOUCH PLATE Z** with the cutter high up. While it moves down, touch the plate to the cutter by hand. It should stop.
+
+## Go back
+
+Load `WCP_v1.0.set`. It's saved with its pictures in `reference/wcp-v1.0` in the repo.
+
+**Done when** all four pages load and TOUCH PLATE Z sets a correct zero.

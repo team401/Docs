@@ -1,0 +1,89 @@
+---
+title: "Run a job"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import NeedsUpgrade from '~/components/NeedsUpgrade.astro';
+
+Before this page, you need a [program](/fabrication/omio-x8/cam/), a [started and homed machine](/fabrication/omio-x8/startup/) and [stock that can't move](/fabrication/omio-x8/workholding/).
+
+## Set up
+
+<Steps>
+
+1. **Set the zero** for X, Y and Z. See [Set the zero](/fabrication/omio-x8/zeroing/).
+
+2. **Load the file** with the folder button on the main page.
+
+3. **Look at the picture** of the toolpath. Is it the right part, the right way around, and inside the table limits?
+
+4. **Check that the plate, clip and probe are gone.**
+
+</Steps>
+
+## Run it in the air
+
+Do this for every new program and every new setup.
+
+<Steps>
+
+1. Raise the zero. Jog Z to 1 in **above** the top of your stock, then press **Z ZERO**.
+
+2. Close the enclosure and put on glasses. Put one hand on the E-stop.
+
+3. Press **Cycle Start** (the green button). Watch that it traces the part, and that nothing heads for a clamp.
+
+4. When it's done, **set the real Z zero again** with the touch plate.
+
+</Steps>
+
+## Cut
+
+<Steps>
+
+1. Check that water is moving.
+
+2. Turn the feed down to 50% for the first cut.
+
+3. Press **Cycle Start**, with your hand on the E-stop.
+
+4. Listen. If it sounds smooth after the first pass, bring the feed back up to 100%.
+
+5. Stay with it until the end.
+
+</Steps>
+
+| Button | What it does |
+| --- | --- |
+| Green | Cycle Start: run, or carry on after a pause |
+| Orange | Feed Hold: stops moving, but **the spindle keeps turning** |
+| Red square | Stop: ends the program |
+| RESET / STOP! | Stops everything |
+
+## Mist
+
+A program turns the mist on with `M7` or `M8` and off with `M9`. The **COOLANT** button on the main page does the same by hand. You should see a fine fog at the cutter, not drips.
+
+<NeedsUpgrade id="mister">Until then, open and close the air to the mister by hand.</NeedsUpgrade>
+
+Don't use mist on wood or MDF.
+
+## Stop right away if
+
+- it squeals, chatters or changes pitch
+- chips stick to the cutter
+- the stock moves at all
+- you smell burning
+- water stops moving, or the spindle feels hot
+
+## Start again partway through
+
+It's safest to run the whole program again. If you have to start in the middle, get a mentor. The arrow button runs from the line you've picked, but it can skip the lines that set the speed, offset and height.
+
+## When it's done
+
+1. Wait for the spindle to stop.
+2. Raise Z and move the spindle out of the way.
+3. Vacuum the chips before you touch the part.
+4. Break the tabs, then file them flat. Edges are sharp.
+5. **Measure the part** before you take the stock off the board.

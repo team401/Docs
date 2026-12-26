@@ -1,0 +1,58 @@
+---
+title: "Change tools"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import NeedsUpgrade from '~/components/NeedsUpgrade.astro';
+
+## Fit a cutter
+
+![Snap the collet into the nut, push the cutter into the collet, then tighten with two wrenches](./images/collet.svg)
+
+<Steps>
+
+1. Wait for the spindle to stop, and make sure that nobody else is at the controls.
+
+2. Loosen the nut with two wrenches and take out the old tool.
+
+3. Wipe the collet, the nut and the taper inside the spindle. One chip makes the cutter wobble.
+
+4. Snap the right size collet into the nut at an angle.
+
+5. Slide the cutter in. Leave the flutes outside the nut, and stick it out only as far as the job needs.
+
+6. Screw the nut on by hand, then tighten with both wrenches.
+
+7. Turn the spindle by hand. The cutter should spin without wobbling.
+
+</Steps>
+
+Match the collet to the shank exactly. A 1/4 in collet and a 6 mm collet are **not** the same, and the wrong one lets the cutter slip.
+
+## In the middle of a program
+
+<NeedsUpgrade id="tool-changes">Until then, make one program for each tool. Set Z again before each one.</NeedsUpgrade>
+
+When the program asks for a new tool, the router stops the spindle and mist, lifts to the top and parks where you can reach it.
+
+![Lift, park, swap the tool, set Z on the plate, then press Cycle Start](./images/tool-change.svg)
+
+<Steps>
+
+1. Wait for the spindle to stop completely.
+
+2. Read the message on the screen and fit that tool.
+
+3. Jog over the touch plate and set Z. Put the plate on the **same surface** as for the first tool.
+
+4. Take off the clip and the plate.
+
+5. Press **Cycle Start**. Z lifts to the top first, then the program carries on.
+
+</Steps>
+
+:::caution[Never skip step 3]
+Every tool sticks out a different amount. The machine can't tell, so without a new Z zero it will cut too deep or not at all.
+:::
+
+If a message says that the machine isn't homed, it won't move by itself. Jog Z up, change the tool where it is, and set Z.

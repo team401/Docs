@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="Inter, Arial, Helvetica, sans-serif" role="img"><title>Which tool sets which zero</title><defs><marker id="a24292f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24292f"/></marker><marker id="ad35401" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d35401"/></marker><marker id="a861f41" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#861f41"/></marker><marker id="a2476b5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2476b5"/></marker><marker id="ac62828" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="a2e7d32" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker><marker id="a8b949e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker></defs><rect width="960" height="430" rx="12" fill="#fff"/><text x="240" y="40" font-size="22" fill="#861f41" text-anchor="middle" font-weight="700">1. 3D probe sets X and Y</text>
+<rect x="50" y="330" width="380" height="40" rx="8" fill="#ead9c3" stroke="#24292f" stroke-width="2"/>
+<rect x="130" y="270" width="220" height="60" rx="8" fill="#c9d1d8" stroke="#24292f" stroke-width="2"/>
+<rect x="102" y="150" width="20" height="40" rx="2" fill="#c3cad1" stroke="#24292f" stroke-width="2"/>
+<rect x="82" y="188" width="60" height="48" rx="6" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<circle cx="128" cy="202" r="5" fill="#4caf50" stroke="#fff" stroke-width="1"/>
+<path d="M112 236 L112 292" fill="none" stroke="#8b949e" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="112" cy="297" r="9" fill="#d35401" stroke="#24292f" stroke-width="2"/>
+<path d="M80 297 L100 297" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round"/>
+<path d="M60 200 L60 297 L96 297" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<text x="250" y="310" font-size="18" fill="#24292f" text-anchor="middle">stock</text>
+<text x="240" y="405" font-size="18" fill="#c62828" text-anchor="middle" font-weight="700">Then take the probe out.</text>
+<path d="M480 60 L480 400" fill="none" stroke="#8b949e" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 8"/>
+<text x="720" y="40" font-size="22" fill="#861f41" text-anchor="middle" font-weight="700">2. Touch plate sets Z</text>
+<rect x="530" y="330" width="380" height="40" rx="8" fill="#ead9c3" stroke="#24292f" stroke-width="2"/>
+<rect x="690" y="270" width="200" height="60" rx="8" fill="#c9d1d8" stroke="#24292f" stroke-width="2"/>
+<rect x="560" y="306" width="90" height="24" rx="8" fill="#e0a46a" stroke="#24292f" stroke-width="2"/>
+<rect x="559" y="130" width="92" height="50" rx="4" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<polygon points="571,180 639,180 625,230 585,230" fill="#c3cad1" stroke="#24292f" stroke-width="2" stroke-linejoin="round"/>
+<rect x="594.0" y="230" width="22" height="50" rx="1" fill="#e4e8ec" stroke="#24292f" stroke-width="2"/>
+<path d="M594.0 276 L616.0 264" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M594.0 258 L616.0 246" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M655 170 L655 262" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<text x="605" y="352" font-size="17" fill="#24292f" text-anchor="middle">plate</text>
+<text x="790" y="310" font-size="18" fill="#24292f" text-anchor="middle">stock</text>
+<text x="720" y="405" font-size="18" fill="#24292f" text-anchor="middle" font-weight="700">With the real cutter fitted.</text></svg>

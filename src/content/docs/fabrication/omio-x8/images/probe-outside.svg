@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="Inter, Arial, Helvetica, sans-serif" role="img"><title>How an outside edge is probed</title><defs><marker id="a24292f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24292f"/></marker><marker id="ad35401" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d35401"/></marker><marker id="a861f41" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#861f41"/></marker><marker id="a2476b5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2476b5"/></marker><marker id="ac62828" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="a2e7d32" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker><marker id="a8b949e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker></defs><rect width="960" height="480" rx="12" fill="#fff"/><rect x="420" y="300" width="500" height="90" rx="8" fill="#c9d1d8" stroke="#24292f" stroke-width="2"/>
+<rect x="40" y="390" width="880" height="40" rx="8" fill="#ead9c3" stroke="#24292f" stroke-width="2"/>
+<text x="700" y="352" font-size="20" fill="#24292f" text-anchor="middle">part</text>
+<rect x="470" y="124" width="20" height="40" rx="2" fill="#c3cad1" stroke="#24292f" stroke-width="2"/>
+<rect x="450" y="162" width="60" height="48" rx="6" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<circle cx="496" cy="176" r="5" fill="#4caf50" stroke="#fff" stroke-width="1"/>
+<path d="M480 210 L480 266" fill="none" stroke="#8b949e" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="480" cy="271" r="9" fill="#d35401" stroke="#24292f" stroke-width="2"/>
+<circle cx="480" cy="60" r="17" fill="#861f41" stroke="#fff" stroke-width="2"/>
+<text x="480" y="67" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">1</text>
+<text x="505" y="68" font-size="18" fill="#24292f" text-anchor="start" font-weight="700">Start here</text>
+<path d="M462 271 L232 271" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#ad35401)"/>
+<circle cx="340" cy="240" r="17" fill="#861f41" stroke="#fff" stroke-width="2"/>
+<text x="340" y="247" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+<path d="M215 285 L215 335" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#ad35401)"/>
+<circle cx="180" cy="310" r="17" fill="#861f41" stroke="#fff" stroke-width="2"/>
+<text x="180" y="317" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+<circle cx="215" cy="271" r="9" fill="#fbe3d5" stroke="#d35401" stroke-width="2"/>
+<circle cx="215" cy="352" r="9" fill="#d35401" stroke="#24292f" stroke-width="2"/>
+<path d="M232 352 L404 352" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<circle cx="320" cy="325" r="17" fill="#861f41" stroke="#fff" stroke-width="2"/>
+<text x="320" y="332" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">4</text>
+<path d="M480 290 L480 298" fill="none" stroke="#8b949e" stroke-width="2" stroke-linejoin="round"/>
+<path d="M420 232 L480 232" fill="none" stroke="#d35401" stroke-width="2" stroke-linejoin="round" marker-end="url(#ad35401)" marker-start="url(#ad35401)"/>
+<text x="450.0" y="232" font-size="17" fill="#d35401" text-anchor="middle" font-weight="700"></text>
+<text x="410" y="238" font-size="17" fill="#d35401" text-anchor="end" font-weight="700">1/8 in</text>
+<path d="M420 222 L420 300" fill="none" stroke="#8b949e" stroke-width="2" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M215 452 L420 452" fill="none" stroke="#d35401" stroke-width="2" stroke-linejoin="round" marker-end="url(#ad35401)" marker-start="url(#ad35401)"/>
+<text x="317.5" y="452" font-size="17" fill="#d35401" text-anchor="middle" font-weight="700"></text>
+<text x="432" y="458" font-size="17" fill="#d35401" text-anchor="start" font-weight="700">CLEARANCE</text>
+<path d="M110 280 L110 361" fill="none" stroke="#d35401" stroke-width="2" stroke-linejoin="round" marker-end="url(#ad35401)" marker-start="url(#ad35401)"/>
+<text x="58.0" y="326" font-size="17" fill="#d35401" text-anchor="middle" font-weight="700">Z DROP</text>
+<path d="M100 280 L205 280" fill="none" stroke="#8b949e" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M100 361 L205 361" fill="none" stroke="#8b949e" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="740" y="458" font-size="17" fill="#24292f" text-anchor="middle">Touches fast, then slowly, then returns.</text></svg>

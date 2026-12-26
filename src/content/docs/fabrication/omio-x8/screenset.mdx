@@ -1,0 +1,60 @@
+---
+title: "Edit the screens"
+---
+
+The screens are one file, `Team401_v1.1.set`, and a folder of pictures, `Bitmaps/401-UI`. Mach3 draws the picture first. Then it puts invisible buttons, lights and numbers on top.
+
+## What's in the folder
+
+| File | What it is |
+| --- | --- |
+| `mach3/Team401_v1.1.set` | Every button, light and number on every page |
+| `mach3/Bitmaps/401-UI/401 UI-21.png` | Main page background |
+| `mach3/Bitmaps/401-UI/401 UI-20.png` | Probing page background |
+| `mach3/Bitmaps/401-UI/Clear.png` | A see-through picture used by invisible buttons |
+| `mach3/Bitmaps/splash*.bmp` | Pictures shown while Mach3 starts |
+| `reference/wcp-v1.0` | The original screens, for going back |
+
+## Change a picture
+
+You can change how a page looks without touching the `.set` file.
+
+1. Copy the page's `.png` somewhere safe.
+2. Edit it, keeping the **same size and file name**. Don't move the buttons, because the clickable areas won't move with them.
+3. Copy it into `C:\Mach3\Bitmaps\401-UI` and restart Mach3.
+
+## Move or add a button
+
+Use a Mach3 screen editor, such as Screen4, on a **copy** of the `.set` file. Every item has a page number and a rectangle in pixels.
+
+| Page | Number |
+| --- | --- |
+| Main | 1 |
+| Diagnostics | 7 |
+| G-code | 8 |
+| Probing | 13 |
+
+A button can do one of three things:
+
+- Press a built-in Mach3 button, by its number. For example, 1017 is GO TO XYZ 0, and 114 is mist.
+- Run a line of G-code, such as `m941` or `G54`.
+- Run a short script.
+
+## Numbers our Probing page uses
+
+| Setting | Number | Setting | Number |
+| --- | --- | --- | --- |
+| FAST FEED | 1821 | BALL DIA | 1829 |
+| SLOW FEED | 1822 | Z DROP | 1830 |
+| PLATE SEARCH | 1823 | SEARCH DIST | 1831 |
+| BACK OFF | 1825 | CORNER INSET | 1832 |
+| CLEARANCE | 1826 | SIZE X | 1833 |
+| PLATE HEIGHT | 1828 | SIZE Y | 1834 |
+
+The AUTO ZERO light is 1871, and PROBE TESTED is 2010.
+
+## Before you use a new version
+
+1. Give it a new version number, and keep the old file.
+2. Load it on a PC that isn't connected to the router, and click every button.
+3. On the router, test with no tool and a hand on the E-stop.

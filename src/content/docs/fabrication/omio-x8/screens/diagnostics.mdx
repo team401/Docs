@@ -1,0 +1,26 @@
+---
+title: "Diagnostics page"
+---
+
+Look here when something doesn't work. The lights show what Mach3 sees from the machine, live.
+
+![The Diagnostics page with numbered areas](../images/diagnostics-screen.png)
+
+| | Area | What it's for |
+| --- | --- | --- |
+| 1 | Position and speed | Where each axis is and how fast it's moving |
+| 2 | REF | The bar is green once an axis has been homed |
+| 3 | Ports | The state of every input and output pin |
+| 4 | Status | Whether Mach3 is ready, running or paused |
+| 5 | PROBE IN | On while the probe or touch plate is touching |
+| 6 | E-STOP | On while the E-stop is pressed |
+| 7 | Axis switches | Limit and home switches for each axis |
+| 8 | Outputs | On while Mach3 is sending a signal, such as the mister relay |
+| 9 | Spindle, coolant, mist | "Broche" is the spindle and "Coolent" is the coolant |
+
+## Quick tests
+
+- **Touch plate:** touch the clip to the plate. **PROBE IN** should come on.
+- **3D probe:** push the stylus gently. **PROBE IN** should come on, then go off when you let go.
+- **E-stop:** press it. **E-STOP** should come on.
+- **Mister:** type `M7` in MDI, and watch an output come on. Type `M9`, and it should go off.

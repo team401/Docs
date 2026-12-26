@@ -1,0 +1,58 @@
+---
+title: "Start up and shut down"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import NeedsUpgrade from '~/components/NeedsUpgrade.astro';
+
+## Start up
+
+<Steps>
+
+1. **Look it over.** The table is clear, nothing is left in the machine, and the E-stop is pressed in.
+
+2. **Turn on the cooler.** Check that water is moving and the level is good.
+
+   <NeedsUpgrade id="cooling">Until then, plug in the pump in the bucket. Check that it's fully under water and that water is coming back.</NeedsUpgrade>
+
+3. **Turn on the control box**, then start Mach3 on the PC.
+
+4. **Release the E-stop**, then click **RESET / STOP!** on the screen. It should stop flashing.
+
+5. **Home the machine.** Take out any long tool, keep clear, and click **REFERENCE ALL**. Z goes up first.
+
+6. **Check the position.** Turn on **MACHINE COORDINATES** for a moment. X, Y and Z should read close to 0. Turn it off again.
+
+7. **Check the settings** on the Probing page. If they look wrong or blank, press **LOAD DEFAULTS**, then enter **BALL DIA** and **PLATE HEIGHT**.
+
+   <NeedsUpgrade id="screens">Until then, the original WCP screens have no settings page.</NeedsUpgrade>
+
+</Steps>
+
+:::caution[Home every time]
+Home again after you turn the machine on, after an E-stop, and after any crash. Until it's homed, the machine doesn't know where it is, and soft limits can't protect it.
+:::
+
+### Pair the pendant
+
+If the wireless remote does nothing, plug in its USB receiver and press **RESET** on the remote. Its left light comes on when it connects. If Mach3's RESET is still flashing, press RESET on the remote again.
+
+## Shut down
+
+<Steps>
+
+1. Check that the spindle is stopped and the mist is off.
+
+2. Raise Z to the top. Take out the cutter or probe and put it away.
+
+3. Leave the water running for a few minutes so the spindle cools.
+
+4. Brush and vacuum chips off the table, rails and cooler filter.
+
+5. Close Mach3, press the E-stop, and turn off the control box.
+
+6. Turn off the cooler and the compressor.
+
+</Steps>
+
+If the machine will sit for more than a week, Omio says to drain the water and blow out the lines.

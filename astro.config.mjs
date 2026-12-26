@@ -3,6 +3,25 @@ import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import starlightImageZoom from 'starlight-image-zoom';
 import starlightLinksValidator from 'starlight-links-validator';
+import machines from './src/data/machines.json' with { type: 'json' };
+
+/**
+ * Turns the short page names in machines.json into full page addresses.
+ * @param {string} base
+ * @param {any} item
+ * @returns {any}
+ */
+function machineItem(base, item) {
+  if (typeof item === 'string') return `${base}/${item}`;
+  if (item.items) return { ...item, collapsed: true, items: item.items.map((/** @type {any} */ i) => machineItem(base, i)) };
+  return { ...item, slug: item.slug ? `${base}/${item.slug}` : base };
+}
+
+const machineMenus = machines.map((machine) => ({
+  label: machine.name,
+  collapsed: true,
+  items: machine.sidebar.map((item) => machineItem(`fabrication/${machine.slug}`, item)),
+}));
 
 export default defineConfig({
   site: 'https://docs.team401.org',
@@ -31,7 +50,8 @@ export default defineConfig({
           items: ['design', 'design/featurescripts', 'design/team-designs'],
         },
         { label: 'Electrical', items: ['electrical/fritzing'] },
-        { label: 'Fabrication', items: ['fabrication'] },
+        // Machines come from src/data/machines.json.
+        { label: 'Fabrication', items: [{ slug: 'fabrication', label: 'Machines' }, ...machineMenus] },
         {
           label: 'Programming',
           items: [
@@ -71,7 +91,7 @@ export default defineConfig({
             },
           ],
         },
-        { label: 'Contributing', items: ['contributing'] },
+        { label: 'Contributing', items: ['contributing', 'contributing/machine-docs'] },
       ],
     }),
   ],

@@ -1,0 +1,36 @@
+---
+title: "Main screen"
+---
+
+![The main screen with numbered areas](../images/main-screen.png)
+
+| | Area | What it's for |
+| --- | --- | --- |
+| 1 | Program | The G-code that's loaded. The highlighted line runs next |
+| 2 | MDI | Type one command and press Enter |
+| 3 | File buttons | Open, recent files, edit, close, rewind to the start, run from the picked line. **SINGLE LINE** runs one line for each press of Cycle Start |
+| 4 | Run buttons | Green is Cycle Start, orange is Feed Hold, red is Stop |
+| 5 | Toolpath | A picture of the program. **REGEN** redraws it and **TABLE LIMITS** shows whether it fits |
+| 6 | Probing and jogging | **PROBE Z** runs the touch plate. **PROBE CORNER** finds the front-left outside corner. **PROBING PAGE** opens the rest |
+| 7 | REF | Homes each axis. **REFERENCE ALL** homes every axis, Z first |
+| 8 | ZERO | Makes the current spot zero for that axis |
+| 9 | Location | Where the tool is, measured from your zero |
+| 10 | Go to and machine position | **GO TO XYZ 0** moves to your zero, **including Z**. **MACHINE COORDINATES** shows the position from home instead |
+| 11 | Limits | The size of the loaded program. **SOFT LIMITS** stops moves past the end of travel. Keep it on |
+| 12 | Feed | The real feed, the commanded feed and the override. The arrows change it by percent |
+| 13 | Tool | Tool number and size. **COOLANT** turns the mist on and off. **M1 BREAK** pauses at every `M1` in the program |
+| 14 | Spindle | Starts and stops the spindle, and changes its speed |
+| 15 | Move | Jog buttons for X, Y and Z |
+| 16 | RESET / STOP! | Stops everything |
+
+:::danger[Be careful with GO TO XYZ 0]
+With the zero on the board, it drives the cutter down through your stock. Raise Z and type `G0 X0 Y0` in MDI instead.
+:::
+
+## Jogging
+
+- **MODE** switches between **CONT**, which moves while you hold the button, and **INCR**, which moves one step for each press.
+- **JOG INCREMENTS** changes the step size. The box beside it shows the current step.
+- **JOG SPEED %** sets how fast it moves. Turn it down when you're near the part.
+
+Look at the tool while you jog, not the screen.

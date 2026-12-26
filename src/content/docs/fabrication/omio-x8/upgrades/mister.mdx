@@ -1,0 +1,46 @@
+---
+title: "6. Automatic mister"
+---
+
+**Goal:** `M7` or `M8` turns the mist on and `M9` turns it off, so the program controls it.
+
+**Waiting on:** a photo of the control board from [Baseline](/fabrication/omio-x8/upgrades/baseline/), to find a free output.
+
+## Air
+
+![Compressor, regulator, valve, mister, nozzle](../images/mister-air.svg)
+
+- [ ] Connect compressor > regulator (100 PSI or less) > valve > mister. Match the valve's IN and OUT marks.
+- [ ] Use a **2-way, normally closed** valve. It plugs the line when the power is off. A 3-way or 5-way valve would vent the air instead.
+- [ ] With the valve off, listen for leaks. Only the short hose after the valve should empty.
+- [ ] If liquid keeps dripping when the air stops, lower the bottle or add a valve to the liquid line.
+
+## Wiring
+
+![The supply feeds the relay through a fuse. The control board switches the relay, and the relay switches the valve](../images/mister-wiring.svg)
+
+| From | To |
+| --- | --- |
+| 12 V supply + | 2 A fuse, then relay DC+ and relay COM |
+| Relay NO | Valve wire 1 |
+| Valve wire 2 | 12 V supply - |
+| 12 V supply - | Relay DC- and the control board's output common |
+| Control board's free output | Relay IN |
+| Diode | Across the valve's wires, stripe toward relay NO |
+
+- [ ] Take the fuse that came with the holder out, and fit a **2 A** fuse.
+- [ ] Test the relay and valve on the bench first.
+- [ ] Set the relay's jumper to **LOW** trigger if the board's output pulls to ground. Check the marks on the board.
+- [ ] Unplug the control box and wait 10 minutes, then connect the output. A mentor does this.
+
+The diode absorbs the spike when the valve turns off, which would wear out the relay. The fuse keeps a short in the mister from stopping the water pump. Everything together should draw about 4 A or less from the 10 A supply.
+
+## Mach3
+
+- [ ] In **Config > Ports and Pins > Output Signals**, enable a spare Output # with the right port and pin. Don't touch outputs that are already used.
+- [ ] In **Spindle Setup**, untick **Disable Flood/Mist relays**. Enter that Output # for both Mist M7 and Flood M8.
+- [ ] In MDI, test `M7`, `M9`, `M8`, `M9`.
+- [ ] Test the **COOLANT** button on the main page.
+- [ ] Set your tools to Mist or Flood in CAM.
+
+**Done when** a program turns the mist on and off by itself.

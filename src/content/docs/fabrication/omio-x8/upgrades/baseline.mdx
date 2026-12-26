@@ -1,0 +1,41 @@
+---
+title: "1. Baseline"
+---
+
+**Goal:** a way back if something goes wrong, and every unknown number written down.
+
+- [ ] Copy the whole `C:\Mach3` folder to a USB drive or another PC.
+- [ ] Home the machine. Write down which way each axis moves, and the machine coordinates at the corners.
+- [ ] Check that machine Z 0 is the **top** of travel.
+- [ ] Touch the touch plate to its clip, and check that **Probe In** comes on in Diagnostics.
+- [ ] Fill in the table.
+
+## Measurements
+
+| Measurement | Value | Used for |
+| --- | --- | --- |
+| Voltage between the two Probe port contacts, with the machine on and nothing plugged in | V | 3D probe |
+| Which Probe port contact is positive | | 3D probe |
+| Spindle hose, outside and inside diameter | mm | Cooling |
+| Control box input rating | A | Cooling |
+| Touch plate thickness | in | Screens |
+| 3D probe ball diameter | in | 3D probe |
+| 3D probe shank diameter | mm | 3D probe |
+| Control board model, with a photo of its terminals | | Mister |
+| Machine X and Y where a tool is easy to reach | mm | Tool changes |
+| Table slot direction, slot width and spacing | mm | Spoilboard |
+| Table size, and the distance from the edge to the first slot | mm | Spoilboard |
+
+### Find the hose size
+
+Look for printing on the hose first, such as `5*8`. If there isn't any, measure the outside:
+
+| Outside | Probably inside |
+| --- | --- |
+| 8 mm | 5 mm, sometimes 6 mm |
+| 9 to 10 mm | 6 mm |
+| 12 mm | 8 mm |
+
+To be sure, unplug the pump, pull the hose off and slide in the shank of a 5 mm drill bit. It just fits in 5 mm hose and is loose in 6 mm.
+
+**Done when** the backup exists and the table is full.

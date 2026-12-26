@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Inter, Arial, Helvetica, sans-serif" role="img"><title>Relay and valve wiring</title><defs><marker id="a24292f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24292f"/></marker><marker id="ad35401" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d35401"/></marker><marker id="a861f41" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#861f41"/></marker><marker id="a2476b5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2476b5"/></marker><marker id="ac62828" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="a2e7d32" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker><marker id="a8b949e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker></defs><rect width="960" height="560" rx="12" fill="#fff"/><rect x="30" y="60" width="170" height="90" rx="8" fill="#fdeaea" stroke="#c62828" stroke-width="2"/>
+<text x="115.0" y="112" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">12 V supply +</text>
+<rect x="30" y="430" width="170" height="90" rx="8" fill="#eef1f4" stroke="#24292f" stroke-width="2"/>
+<text x="115.0" y="482" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">12 V supply -</text>
+<rect x="275" y="60" width="130" height="90" rx="8" fill="#eef1f4" stroke="#24292f" stroke-width="2"/>
+<text x="340.0" y="112" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">2 A fuse</text>
+<rect x="480" y="50" width="230" height="330" rx="8" fill="#f4f6f8" stroke="#24292f" stroke-width="2"/>
+<text x="595" y="82" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Relay module</text>
+<circle cx="480" cy="120" r="9" fill="#d35401" stroke="#24292f" stroke-width="2"/>
+<text x="498" y="126" font-size="17" fill="#24292f" text-anchor="start">DC+</text>
+<circle cx="480" cy="170" r="9" fill="#d35401" stroke="#24292f" stroke-width="2"/>
+<text x="498" y="176" font-size="17" fill="#24292f" text-anchor="start">DC-</text>
+<circle cx="480" cy="220" r="9" fill="#d35401" stroke="#24292f" stroke-width="2"/>
+<text x="498" y="226" font-size="17" fill="#24292f" text-anchor="start">IN</text>
+<circle cx="710" cy="150" r="9" fill="#d35401" stroke="#24292f" stroke-width="2"/>
+<text x="692" y="156" font-size="17" fill="#24292f" text-anchor="end">COM</text>
+<circle cx="710" cy="260" r="9" fill="#d35401" stroke="#24292f" stroke-width="2"/>
+<text x="692" y="266" font-size="17" fill="#24292f" text-anchor="end">NO</text>
+<path d="M200 105 L275 105" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round"/>
+<path d="M405 105 L440 105 L440 120 L471 120" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round"/>
+<path d="M440 105 L440 30 L750 30 L750 150 L719 150" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="440" cy="105" r="6" fill="#c62828" stroke="#c62828" stroke-width="2"/>
+<path d="M115 430 L115 170 L471 170" fill="none" stroke="#24292f" stroke-width="5" stroke-linejoin="round"/>
+<rect x="230" y="330" width="170" height="90" rx="8" fill="#e9f3ea" stroke="#2e7d32" stroke-width="2"/>
+<text x="315.0" y="371" font-size="18" fill="#24292f" text-anchor="middle" font-weight="700">Control board</text>
+<text x="315.0" y="391" font-size="16" fill="#24292f" text-anchor="middle">free output</text>
+<path d="M315 330 L315 220 L471 220" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linejoin="round"/>
+<text x="385" y="210" font-size="16" fill="#2e7d32" text-anchor="middle">signal</text>
+<path d="M315 420 L315 475" fill="none" stroke="#24292f" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="315" cy="475" r="6" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<text x="327" y="452" font-size="16" fill="#24292f" text-anchor="start">output common</text>
+<rect x="790" y="230" width="140" height="150" rx="8" fill="#fbe7ec" stroke="#861f41" stroke-width="2"/>
+<text x="860.0" y="300" font-size="18" fill="#24292f" text-anchor="middle" font-weight="700">Air valve</text>
+<text x="860.0" y="322" font-size="18" fill="#24292f" text-anchor="middle" font-weight="700">(solenoid)</text>
+<path d="M719 260 L790 260" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round"/>
+<path d="M200 475 L860 475 L860 380" fill="none" stroke="#24292f" stroke-width="5" stroke-linejoin="round"/>
+<path d="M750 260 L750 310" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<path d="M750 346 L750 475" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="738,346 762,346 750,316" fill="#24292f" stroke="#24292f" stroke-width="2" stroke-linejoin="round"/>
+<path d="M736 313 L764 313" fill="none" stroke="#24292f" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="750" cy="475" r="6" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<circle cx="750" cy="260" r="6" fill="#c62828" stroke="#c62828" stroke-width="2"/>
+<text x="735" y="425" font-size="16" fill="#24292f" text-anchor="end">diode, stripe toward NO</text></svg>

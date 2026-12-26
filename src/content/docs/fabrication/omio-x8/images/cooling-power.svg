@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Inter, Arial, Helvetica, sans-serif" role="img"><title>12 volt wiring for the pump, fans and mister</title><defs><marker id="a24292f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24292f"/></marker><marker id="ad35401" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d35401"/></marker><marker id="a861f41" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#861f41"/></marker><marker id="a2476b5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2476b5"/></marker><marker id="ac62828" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="a2e7d32" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker><marker id="a8b949e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker></defs><rect width="960" height="560" rx="12" fill="#fff"/><rect x="30" y="210" width="180" height="120" rx="8" fill="#eef1f4" stroke="#24292f" stroke-width="2"/>
+<text x="120.0" y="256" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">12 V supply</text>
+<text x="120.0" y="280" font-size="16" fill="#24292f" text-anchor="middle">10 A, round</text>
+<text x="120.0" y="300" font-size="16" fill="#24292f" text-anchor="middle">plug cut off</text>
+<path d="M210 240 L300 240 L300 90 L390 90" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round"/>
+<path d="M210 300 L330 300 L330 120 L390 120" fill="none" stroke="#24292f" stroke-width="5" stroke-linejoin="round"/>
+<path d="M300 240 L300 255 L390 255" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round"/>
+<path d="M330 300 L330 285 L390 285" fill="none" stroke="#24292f" stroke-width="5" stroke-linejoin="round"/>
+<path d="M300 240 L300 450 L390 450" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round"/>
+<path d="M330 300 L330 480 L390 480" fill="none" stroke="#24292f" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="300" cy="240" r="7" fill="#c62828" stroke="#c62828" stroke-width="2"/>
+<circle cx="330" cy="300" r="7" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<rect x="390" y="60" width="200" height="90" rx="8" fill="#eef1f4" stroke="#24292f" stroke-width="2"/>
+<text x="490.0" y="102" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Molex splitter</text>
+<text x="490.0" y="124" font-size="16" fill="#24292f" text-anchor="middle">yellow +, black -</text>
+<rect x="390" y="225" width="200" height="90" rx="8" fill="#eef1f4" stroke="#24292f" stroke-width="2"/>
+<text x="490.0" y="266" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Fan splitter A</text>
+<text x="490.0" y="290" font-size="16" fill="#24292f" text-anchor="middle">input end cut off</text>
+<rect x="390" y="420" width="200" height="90" rx="8" fill="#fff" stroke="#8b949e" stroke-width="2"/>
+<text x="490.0" y="462" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">2 A fuse</text>
+<text x="490.0" y="484" font-size="16" fill="#24292f" text-anchor="middle">to the mister</text>
+<path d="M590 105 L720 105" fill="none" stroke="#24292f" stroke-width="4" stroke-linejoin="round" marker-end="url(#a24292f)"/>
+<rect x="724" y="65" width="200" height="80" rx="8" fill="#dcebf7" stroke="#2476b5" stroke-width="2"/>
+<text x="824.0" y="112" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Pump</text>
+<path d="M590 250 L720 215" fill="none" stroke="#24292f" stroke-width="4" stroke-linejoin="round" marker-end="url(#a24292f)"/>
+<rect x="724" y="180" width="200" height="60" rx="8" fill="#dcebf7" stroke="#2476b5" stroke-width="2"/>
+<text x="824.0" y="216" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Fan 1</text>
+<path d="M570 315 L590 346" fill="none" stroke="#24292f" stroke-width="4" stroke-linejoin="round" marker-end="url(#a24292f)"/>
+<rect x="530" y="350" width="130" height="60" rx="8" fill="#eef1f4" stroke="#24292f" stroke-width="2"/>
+<text x="595.0" y="386" font-size="18" fill="#24292f" text-anchor="middle" font-weight="700">Splitter B</text>
+<path d="M660 370 L720 300" fill="none" stroke="#24292f" stroke-width="4" stroke-linejoin="round" marker-end="url(#a24292f)"/>
+<path d="M660 385 L720 385" fill="none" stroke="#24292f" stroke-width="4" stroke-linejoin="round" marker-end="url(#a24292f)"/>
+<rect x="724" y="265" width="200" height="60" rx="8" fill="#dcebf7" stroke="#2476b5" stroke-width="2"/>
+<text x="824.0" y="302" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Fan 2</text>
+<rect x="724" y="355" width="200" height="60" rx="8" fill="#dcebf7" stroke="#2476b5" stroke-width="2"/>
+<text x="824.0" y="392" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Fan 3</text>
+<text x="150" y="390" font-size="18" fill="#24292f" text-anchor="middle">Red is +12 V</text>
+<text x="150" y="412" font-size="18" fill="#24292f" text-anchor="middle">Black is ground</text>
+<text x="770" y="472" font-size="17" fill="#8b949e" text-anchor="middle">See the mister page</text>
+<text x="770" y="493" font-size="17" fill="#8b949e" text-anchor="middle">for the rest</text></svg>

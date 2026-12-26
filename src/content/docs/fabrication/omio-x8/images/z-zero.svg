@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="Inter, Arial, Helvetica, sans-serif" role="img"><title>Z zero on the board compared with the stock top</title><defs><marker id="a24292f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24292f"/></marker><marker id="ad35401" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d35401"/></marker><marker id="a861f41" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#861f41"/></marker><marker id="a2476b5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2476b5"/></marker><marker id="ac62828" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="a2e7d32" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker><marker id="a8b949e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker></defs><rect width="960" height="480" rx="12" fill="#fff"/><text x="245" y="42" font-size="22" fill="#2e7d32" text-anchor="middle" font-weight="700">ZBOARD: zero on the board</text>
+<rect x="40" y="330" width="410" height="60" rx="2" fill="#ead9c3" stroke="#24292f" stroke-width="2"/>
+<rect x="130" y="240" width="230" height="90" rx="2" fill="#c9d1d8" stroke="#24292f" stroke-width="2"/>
+<path d="M40 330 L450 330" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<text x="80" y="320" font-size="20" fill="#c62828" text-anchor="middle" font-weight="700">Z 0</text>
+<rect x="233.0" y="172" width="24" height="60" rx="1" fill="#e4e8ec" stroke="#24292f" stroke-width="2"/>
+<path d="M233.0 228 L257.0 216" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M233.0 210 L257.0 198" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M233.0 192 L257.0 180" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<text x="715" y="42" font-size="22" fill="#861f41" text-anchor="middle" font-weight="700">ZTOP: zero on the stock</text>
+<rect x="510" y="330" width="410" height="60" rx="2" fill="#ead9c3" stroke="#24292f" stroke-width="2"/>
+<rect x="600" y="240" width="230" height="90" rx="2" fill="#c9d1d8" stroke="#24292f" stroke-width="2"/>
+<path d="M510 240 L920 240" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<text x="550" y="230" font-size="20" fill="#c62828" text-anchor="middle" font-weight="700">Z 0</text>
+<rect x="703.0" y="172" width="24" height="60" rx="1" fill="#e4e8ec" stroke="#24292f" stroke-width="2"/>
+<path d="M703.0 228 L727.0 216" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M703.0 210 L727.0 198" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M703.0 192 L727.0 180" fill="none" stroke="#8b949e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M382 240 L382 330" fill="none" stroke="#d35401" stroke-width="2" stroke-linejoin="round" marker-end="url(#ad35401)" marker-start="url(#ad35401)"/>
+<text x="390.0" y="281" font-size="17" fill="#d35401" text-anchor="start" font-weight="700">stock</text>
+<text x="390.0" y="302" font-size="17" fill="#d35401" text-anchor="start" font-weight="700">thickness</text>
+<text x="245" y="425" font-size="17" fill="#24292f" text-anchor="middle">Through cuts always stop at the board,</text>
+<text x="245" y="446" font-size="17" fill="#24292f" text-anchor="middle">even if the stock is a little thick or thin.</text>
+<text x="715" y="425" font-size="17" fill="#24292f" text-anchor="middle">Pocket depth from the top is exact.</text>
+<text x="715" y="446" font-size="17" fill="#24292f" text-anchor="middle">Best for engraving and pockets.</text></svg>

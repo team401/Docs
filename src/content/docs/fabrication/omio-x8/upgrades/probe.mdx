@@ -1,0 +1,32 @@
+---
+title: "4. 3D probe"
+---
+
+**Goal:** find edges, corners and centers with one button.
+
+Our probe is a 3-wire, NPN, normally open type. When it touches something, it connects its signal wire to ground, just like the touch plate does.
+
+## Wire it
+
+![Red goes only to the supply. Yellow goes to the Probe port signal. Black goes to both grounds](../images/probe-wiring.svg)
+
+| Probe wire | Goes to |
+| --- | --- |
+| Red (VCC) | Supply **+** only. **Never** to the Probe port |
+| Yellow (OUT) | The Probe port's signal (positive) contact |
+| Black (GND) | Supply **-** and the Probe port's ground contact |
+
+- [ ] Use a supply that matches the Probe port voltage from [Baseline](/fabrication/omio-x8/upgrades/baseline/).
+- [ ] Check that the probe's light is green.
+- [ ] Push the stylus. **Probe In** should come on in Diagnostics, then go off.
+- [ ] If the touch plate already works, leave Mach3's input settings alone. Both trigger the same way.
+
+## Prove it
+
+- [ ] Fit the probe in the right ER20 collet, and make sure that the spindle can't start.
+- [ ] Measure the ball and enter **BALL DIA**.
+- [ ] Raise the probe clear of everything and press **TEST PROBE**. It has to pass both parts.
+- [ ] Try **OUTSIDE** left edge on a block of foam, with a hand on the E-stop. Then try a front edge, a hole and a block center.
+- [ ] Probe a corner, then go to X0 Y0. The ball should be centered over the corner.
+
+**Done when** the same corner probed five times repeats within 0.002 in.

@@ -74,3 +74,9 @@
 mobile-starlight-toc nav {
   --sl-color-bg-nav: var(--sl-color-bg);
 }
+
+/* Checklists: show the box without a bullet in front of it. */
+.sl-markdown-content .contains-task-list {
+  list-style: none;
+  padding-inline-start: 0.25rem;
+}

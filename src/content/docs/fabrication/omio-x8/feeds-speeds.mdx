@@ -1,0 +1,51 @@
+---
+title: "Speeds and feeds"
+---
+
+These are starting points. Begin at the low end, listen, and work up.
+
+## Aluminum, full-width slots
+
+For single-flute end mills with mist or air to clear the chips.
+
+| End mill | RPM | Chip load per tooth | Feed (in/min) | Depth per pass |
+| --- | --- | --- | --- | --- |
+| 4 mm | 24,000 | 0.002 to 0.004 in | 50 to 100 | 0.060 in |
+| 5 mm | 20,000 to 24,000 | 0.003 to 0.005 in | 60 to 120 | 0.090 in |
+| 6 mm | 20,000 to 24,000 | 0.003 to 0.006 in | 60 to 140 | 0.125 in |
+
+## Every material
+
+These match the table on the [G-code page](/fabrication/omio-x8/screens/g-code/) in Mach3.
+
+| Material | RPM | Chip load, 4 mm | Chip load, 5 and 6 mm | Depth per pass |
+| --- | --- | --- | --- | --- |
+| Aluminum | 20,000 to 24,000 | 0.002 to 0.004 in | 0.003 to 0.006 in | 0.060 to 0.125 in |
+| Plywood | 20,000 to 24,000 | 0.004 to 0.010 in | 0.006 to 0.010 in | 0.125 to 0.250 in |
+| Polycarbonate, Delrin | 20,000 to 24,000 | 0.004 to 0.010 in | 0.006 to 0.010 in | 0.090 to 0.188 in |
+
+If plastic melts, lower the RPM before you slow the feed. Another router guide starts polycarbonate at 12,000 to 16,000 RPM.
+
+## Work out a feed
+
+Feed = RPM x number of flutes x chip load
+
+A single-flute 4 mm cutter at 24,000 RPM with a 0.003 in chip load:
+
+24,000 x 1 x 0.003 = **72 in/min**
+
+A two-flute cutter with the same chip load needs twice the feed. The router can't go faster than 157 in/min.
+
+## Fix it by ear
+
+| What happens | Try |
+| --- | --- |
+| Squealing or chatter | Less depth per pass. Check the clamping and how far the tool sticks out |
+| Dust instead of chips | More feed. The cutter is rubbing |
+| Aluminum sticks to the cutter | Mist on, more feed, or less RPM |
+| Plastic melts | Less RPM or more feed |
+| The motor groans or the cut is off size | Less depth, then less feed |
+
+## Surfacing the spoilboard
+
+A 1-1/2 in surfacing bit is much bigger than an end mill. Check the maximum RPM marked on it and stay well below. Take about 0.02 in per pass.

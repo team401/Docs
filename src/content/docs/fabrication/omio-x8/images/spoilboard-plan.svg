@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Inter, Arial, Helvetica, sans-serif" role="img"><title>Spoilboard layout from above</title><defs><marker id="a24292f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24292f"/></marker><marker id="ad35401" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d35401"/></marker><marker id="a861f41" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#861f41"/></marker><marker id="a2476b5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2476b5"/></marker><marker id="ac62828" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="a2e7d32" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker><marker id="a8b949e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker></defs><rect width="960" height="620" rx="12" fill="#fff"/><rect x="48" y="38" width="644" height="494" rx="8" fill="#dfe4e9" stroke="#24292f" stroke-width="2"/>
+<rect x="70" y="60" width="600" height="450" rx="3" fill="#ead9c3" stroke="#24292f" stroke-width="2"/>
+<circle cx="105.0" cy="95.0" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="105.0" cy="95.0" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="105.0" cy="221.6" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="105.0" cy="221.6" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="105.0" cy="348.2" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="105.0" cy="348.2" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="105.0" cy="474.79999999999995" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="105.0" cy="474.79999999999995" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="237.5" cy="95.0" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="237.5" cy="95.0" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="237.5" cy="221.6" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="237.5" cy="221.6" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="237.5" cy="348.2" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="237.5" cy="348.2" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="237.5" cy="474.79999999999995" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="237.5" cy="474.79999999999995" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="370.0" cy="95.0" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="370.0" cy="95.0" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="370.0" cy="221.6" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="370.0" cy="221.6" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="370.0" cy="348.2" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="370.0" cy="348.2" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="370.0" cy="474.79999999999995" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="370.0" cy="474.79999999999995" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="502.5" cy="95.0" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="502.5" cy="95.0" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="502.5" cy="221.6" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="502.5" cy="221.6" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="502.5" cy="348.2" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="502.5" cy="348.2" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="502.5" cy="474.79999999999995" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="502.5" cy="474.79999999999995" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="635.0" cy="95.0" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="635.0" cy="95.0" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="635.0" cy="221.6" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="635.0" cy="221.6" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="635.0" cy="348.2" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="635.0" cy="348.2" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="635.0" cy="474.79999999999995" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="635.0" cy="474.79999999999995" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<circle cx="171.0" cy="158.0" r="5" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<circle cx="171.0" cy="284.6" r="5" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<circle cx="171.0" cy="411.2" r="5" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<circle cx="303.5" cy="158.0" r="5" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<circle cx="303.5" cy="284.6" r="5" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<circle cx="303.5" cy="411.2" r="5" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<circle cx="436.0" cy="158.0" r="5" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<circle cx="436.0" cy="284.6" r="5" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<circle cx="436.0" cy="411.2" r="5" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<circle cx="568.5" cy="158.0" r="5" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<circle cx="568.5" cy="284.6" r="5" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<circle cx="568.5" cy="411.2" r="5" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<rect x="142" y="448" width="58" height="58" rx="3" fill="#fff" stroke="#2e7d32" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M70 555 L670 555" fill="none" stroke="#d35401" stroke-width="2" stroke-linejoin="round" marker-end="url(#ad35401)" marker-start="url(#ad35401)"/>
+<text x="370.0" y="583" font-size="17" fill="#d35401" text-anchor="middle" font-weight="700">about 31-1/4 in (Y)</text>
+<path d="M715 60 L715 510" fill="none" stroke="#d35401" stroke-width="2" stroke-linejoin="round" marker-end="url(#ad35401)" marker-start="url(#ad35401)"/>
+<text x="727.0" y="277" font-size="17" fill="#d35401" text-anchor="start" font-weight="700">about</text>
+<text x="727.0" y="298" font-size="17" fill="#d35401" text-anchor="start" font-weight="700">23-1/4 in (X)</text>
+<circle cx="755" cy="375" r="13" fill="#fff" stroke="#861f41" stroke-width="3"/>
+<circle cx="755" cy="375" r="5" fill="#861f41" stroke="#861f41" stroke-width="2"/>
+<text x="780" y="382" font-size="17" fill="#24292f" text-anchor="start">Table screw</text>
+<circle cx="755" cy="420" r="5" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<text x="780" y="426" font-size="17" fill="#24292f" text-anchor="start">Pin hole, 1/4 in</text>
+<rect x="741" y="448" width="28" height="28" rx="3" fill="#fff" stroke="#2e7d32" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="780" y="468" font-size="17" fill="#24292f" text-anchor="start">Z spot, keep bare</text>
+<text x="480" y="605" font-size="16" fill="#8b949e" text-anchor="middle">Turned sideways: the front of the machine is on the left. Move the screws onto your slot centers.</text></svg>

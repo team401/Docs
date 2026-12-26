@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" font-family="Inter, Arial, Helvetica, sans-serif" role="img"><title>Path of a tool change</title><defs><marker id="a24292f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24292f"/></marker><marker id="ad35401" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d35401"/></marker><marker id="a861f41" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#861f41"/></marker><marker id="a2476b5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2476b5"/></marker><marker id="ac62828" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="a2e7d32" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker><marker id="a8b949e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker></defs><rect width="960" height="450" rx="12" fill="#fff"/><rect x="40" y="350" width="880" height="40" rx="8" fill="#ead9c3" stroke="#24292f" stroke-width="2"/>
+<rect x="100" y="300" width="250" height="50" rx="8" fill="#c9d1d8" stroke="#24292f" stroke-width="2"/>
+<text x="225" y="332" font-size="18" fill="#24292f" text-anchor="middle">stock</text>
+<path d="M225 290 L225 110" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<circle cx="195" cy="200" r="17" fill="#861f41" stroke="#fff" stroke-width="2"/>
+<text x="195" y="207" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">1</text>
+<path d="M240 95 L708 95" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<circle cx="480" cy="70" r="17" fill="#861f41" stroke="#fff" stroke-width="2"/>
+<text x="480" y="77" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+<text x="480" y="125" font-size="18" fill="#24292f" text-anchor="middle">park where you can reach the collet</text>
+<rect x="720" y="60" width="60" height="34" rx="8" fill="#24292f" stroke="#24292f" stroke-width="2"/>
+<polygon points="726,94 774,94 762,124 738,124" fill="#c9d1d8" stroke="#24292f" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="815" cy="90" r="17" fill="#861f41" stroke="#fff" stroke-width="2"/>
+<text x="815" y="97" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+<text x="840" y="97" font-size="18" fill="#24292f" text-anchor="start">swap tool</text>
+<rect x="560" y="326" width="90" height="24" rx="8" fill="#e0a46a" stroke="#24292f" stroke-width="2"/>
+<path d="M735 140 L735 200 L605 200 L605 318" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#ad35401)"/>
+<circle cx="640" cy="235" r="17" fill="#861f41" stroke="#fff" stroke-width="2"/>
+<text x="640" y="242" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">4</text>
+<text x="662" y="242" font-size="18" fill="#24292f" text-anchor="start">set Z on the plate</text>
+<text x="480" y="428" font-size="18" fill="#24292f" text-anchor="middle" font-weight="700">5. Take off the clip and plate, then press Cycle Start. Z lifts first, then the job goes on.</text></svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" font-family="Inter, Arial, Helvetica, sans-serif" role="img"><title>The steps of a job in order</title><defs><marker id="a24292f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#24292f"/></marker><marker id="ad35401" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d35401"/></marker><marker id="a861f41" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#861f41"/></marker><marker id="a2476b5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2476b5"/></marker><marker id="ac62828" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="a2e7d32" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker><marker id="a8b949e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker></defs><rect width="960" height="330" rx="12" fill="#fff"/><rect x="30" y="30" width="200" height="110" rx="8" fill="#fff" stroke="#861f41" stroke-width="2"/>
+<text x="130.0" y="72" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Check</text>
+<text x="130.0" y="94" font-size="16" fill="#24292f" text-anchor="middle">water, chips,</text>
+<text x="130.0" y="114" font-size="16" fill="#24292f" text-anchor="middle">guards</text>
+<circle cx="38" cy="36" r="17" fill="#861f41" stroke="#fff" stroke-width="2"/>
+<text x="38" y="43" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">1</text>
+<path d="M232 85 L258 85" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<rect x="262" y="30" width="200" height="110" rx="8" fill="#fff" stroke="#861f41" stroke-width="2"/>
+<text x="362.0" y="82" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Home</text>
+<text x="362.0" y="104" font-size="16" fill="#24292f" text-anchor="middle">all axes</text>
+<circle cx="270" cy="36" r="17" fill="#861f41" stroke="#fff" stroke-width="2"/>
+<text x="270" y="43" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+<path d="M464 85 L490 85" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<rect x="494" y="30" width="200" height="110" rx="8" fill="#fff" stroke="#861f41" stroke-width="2"/>
+<text x="594.0" y="82" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Hold</text>
+<text x="594.0" y="104" font-size="16" fill="#24292f" text-anchor="middle">clamp the stock</text>
+<circle cx="502" cy="36" r="17" fill="#861f41" stroke="#fff" stroke-width="2"/>
+<text x="502" y="43" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+<path d="M696 85 L722 85" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<rect x="726" y="30" width="200" height="110" rx="8" fill="#fff" stroke="#861f41" stroke-width="2"/>
+<text x="826.0" y="82" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">X and Y</text>
+<text x="826.0" y="104" font-size="16" fill="#24292f" text-anchor="middle">3D probe</text>
+<circle cx="734" cy="36" r="17" fill="#861f41" stroke="#fff" stroke-width="2"/>
+<text x="734" y="43" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">4</text>
+<rect x="30" y="180" width="200" height="110" rx="8" fill="#fff" stroke="#861f41" stroke-width="2"/>
+<text x="130.0" y="222" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Swap</text>
+<text x="130.0" y="244" font-size="16" fill="#24292f" text-anchor="middle">probe out,</text>
+<text x="130.0" y="264" font-size="16" fill="#24292f" text-anchor="middle">cutter in</text>
+<circle cx="38" cy="186" r="17" fill="#861f41" stroke="#fff" stroke-width="2"/>
+<text x="38" y="193" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">5</text>
+<path d="M232 235 L258 235" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<rect x="262" y="180" width="200" height="110" rx="8" fill="#fff" stroke="#861f41" stroke-width="2"/>
+<text x="362.0" y="232" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Z</text>
+<text x="362.0" y="254" font-size="16" fill="#24292f" text-anchor="middle">touch plate</text>
+<circle cx="270" cy="186" r="17" fill="#861f41" stroke="#fff" stroke-width="2"/>
+<text x="270" y="193" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">6</text>
+<path d="M464 235 L490 235" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<rect x="494" y="180" width="200" height="110" rx="8" fill="#fff" stroke="#861f41" stroke-width="2"/>
+<text x="594.0" y="222" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Air cut</text>
+<text x="594.0" y="244" font-size="16" fill="#24292f" text-anchor="middle">first run of</text>
+<text x="594.0" y="264" font-size="16" fill="#24292f" text-anchor="middle">any program</text>
+<circle cx="502" cy="186" r="17" fill="#861f41" stroke="#fff" stroke-width="2"/>
+<text x="502" y="193" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">7</text>
+<path d="M696 235 L722 235" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/>
+<rect x="726" y="180" width="200" height="110" rx="8" fill="#fbe7ec" stroke="#861f41" stroke-width="2"/>
+<text x="826.0" y="222" font-size="20" fill="#24292f" text-anchor="middle" font-weight="700">Cut</text>
+<text x="826.0" y="244" font-size="16" fill="#24292f" text-anchor="middle">hand on the</text>
+<text x="826.0" y="264" font-size="16" fill="#24292f" text-anchor="middle">E-stop</text>
+<circle cx="734" cy="186" r="17" fill="#861f41" stroke="#fff" stroke-width="2"/>
+<text x="734" y="193" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">8</text>
+<path d="M826 142 L826 160 L130 160 L130 176" fill="none" stroke="#d35401" stroke-width="4" stroke-linejoin="round" marker-end="url(#ad35401)"/></svg>
