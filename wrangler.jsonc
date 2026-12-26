@@ -14,9 +14,12 @@
   },
   // Signs the sign-in cookie. Set it with `npx wrangler secret put SESSION_SECRET`.
   "secrets": { "required": ["SESSION_SECRET"] },
-  // The site only answers here. A route keeps the existing DNS record in place.
+  // The live site only answers here. A route keeps the existing DNS record in place.
   "routes": [{ "pattern": "docs.team401.org/*", "zone_name": "team401.org" }],
   "workers_dev": false,
-  "preview_urls": false,
+  // Each pull request gets its own preview address. The sign-in check runs there too.
+  "preview_urls": true,
+  // Previews get their own SESSION_SECRET, never the live one. See the README.
+  "previews": { "observability": { "enabled": true } },
   "observability": { "enabled": true }
 }

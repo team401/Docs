@@ -14,6 +14,7 @@
     "lint:fix": "npm run lint -- --fix",
     "typecheck": "astro check && tsc -p worker",
     "deploy": "npm run build && wrangler deploy",
+    "preview:cloudflare": "wrangler preview",
     "test": "node --test",
     "check": "npm run lint && npm run typecheck && npm run build && npm test",
     "new-machine": "node scripts/new-machine.mjs"
