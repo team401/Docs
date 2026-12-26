@@ -2,10 +2,13 @@
 title: "Maintenance"
 ---
 
+import AfterUpgrade from '~/components/AfterUpgrade.astro';
+import BeforeUpgrade from '~/components/BeforeUpgrade.astro';
+
 | When | What to do |
 | --- | --- |
 | After every job | Clear chips from the table, rails and ball screws. Wipe the collet and taper |
-| Weekly | Check the water level, hoses and clamps. Clean the cooler's fan filter. Check that the spoilboard screws are tight |
+| Weekly | Check the water level, hoses and clamps. Check that the spoilboard screws are tight |
 | Monthly | Clean and lubricate the rails and ball screws. Check the cutter for wobble. Check that the motor couplers are tight |
 | Every 3 to 6 months | Change the coolant in the spindle loop. Tighten the gantry, spindle mount and table bolts |
 | Every season | Back up `C:\Mach3`. Surface or replace the spoilboard. Check that the axes are square |
@@ -14,12 +17,24 @@ Use the lubricant that Omio's manual calls for, and wipe off the extra. Oily rai
 
 ## Change the spindle coolant
 
+<BeforeUpgrade id="cooling">
+
+Ask a mentor first. Unplug the pump, empty and rinse the bucket, and refill it. Then check that water is moving before anyone uses the spindle.
+
+</BeforeUpgrade>
+
+<AfterUpgrade id="cooling">
+
+Clean the cooler's fan filter every week, too.
+
 1. Turn off the spindle and the cooler.
 2. Drain the loop into a container.
 3. Flush it with distilled water and drain it again.
 4. Fill with premixed PC coolant (Mayhems XT1). Don't add water, and never put the mister's Kool Mist in this loop.
 5. Run the pump in short bursts, topping up until the bubbles stop.
 6. Check every fitting for leaks for 30 minutes before you use the spindle.
+
+</AfterUpgrade>
 
 ## Surface the spoilboard
 

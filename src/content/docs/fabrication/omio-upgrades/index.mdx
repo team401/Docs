@@ -1,0 +1,38 @@
+---
+title: "Omio X8 upgrades"
+description: The project to overhaul the router. You don't need these pages to run it.
+---
+
+import UpgradeTable from '~/components/UpgradeTable.astro';
+
+This is the project to overhaul the [Omio X8 router](/fabrication/omio-x8/). **You don't need these pages to run it.** The router's own pages always match the machine as it is today.
+
+Work through the upgrades in order. Each one leaves the router usable, so you can stop after any of them.
+
+<UpgradeTable />
+
+![Baseline comes first, then cooling and screens. The probe, tool changes and spoilboard follow the screens, and the mister follows cooling and screens](./images/upgrade-order.svg)
+
+Cooling comes early because running the spindle without water ruins it.
+
+:::caution[The software hasn't run on the machine yet]
+The macros passed a computer simulation. They haven't been run in Mach3 or on the router, so do every test step before you trust them.
+:::
+
+## What it looks like when it's done
+
+![The PC controls the control box by USB. The control box runs the motors, spindle and mister, and reads the probe. The water cooler runs on its own](./images/system.svg)
+
+## Rules for every upgrade
+
+- A mentor does any work inside the control box. Unplug it and wait at least 10 minutes first.
+- Never run the spindle without water flowing.
+- Never start the spindle with the 3D probe fitted.
+- Run anything new in the air first, with a hand on the E-stop.
+
+## When one is finished
+
+1. Go through its **Done when** line.
+2. Set `done` to `true` for it in `src/data/omio-upgrades.json`. The router's own pages switch to the new steps by themselves.
+3. Read the router pages that changed, and check them against the machine.
+4. Show everyone who runs the router what's different.

@@ -2,6 +2,16 @@
 title: "Main screen"
 ---
 
+import BeforeUpgrade from '~/components/BeforeUpgrade.astro';
+
+<BeforeUpgrade id="screens">
+
+:::danger[Don't press GO TO XYZ 0]
+This picture shows our new screens, which aren't on the router yet. The old button in area 10 says **GO TO XYZ 0** and moves Z too, so it can drive the cutter into your stock. Raise Z and jog instead.
+:::
+
+</BeforeUpgrade>
+
 ![The main screen with numbered areas](../images/main-screen.png)
 
 | | Area | What it's for |
@@ -11,8 +21,8 @@ title: "Main screen"
 | 3 | File buttons | Open, recent files, edit, close, rewind to the start, run from the picked line. **SINGLE LINE** runs one line for each press of Cycle Start |
 | 4 | Run buttons | Green is Cycle Start, orange is Feed Hold, red is Stop |
 | 5 | Toolpath | A picture of the program. **REGEN** redraws it and **TABLE LIMITS** shows whether it fits |
-| 6 | Probing and jogging | **PROBE Z** runs the touch plate. **PROBE CORNER** finds the front-left outside corner. **PROBING PAGE** opens the rest |
-| 7 | REF | Homes each axis. **REFERENCE ALL** homes every axis, Z first. They switch to millimeters while homing, then back |
+| 6 | Probing and jogging | **PROBE Z** runs the touch plate. The other buttons need the 3D probe |
+| 7 | REF | Homes each axis. **REFERENCE ALL** homes every axis, Z first |
 | 8 | ZERO | Makes the current spot zero for that axis |
 | 9 | Location | Where the tool is, measured from your zero |
 | 10 | Go to and machine position | **GO TO XY 0** lifts Z to the top, then moves to X and Y zero. It never lowers Z. **MACHINE COORDINATES** shows the position from home instead |
@@ -22,10 +32,6 @@ title: "Main screen"
 | 14 | Spindle | Starts and stops the spindle, and changes its speed |
 | 15 | Move | Jog buttons for X, Y and Z |
 | 16 | RESET / STOP! | Stops everything |
-
-:::danger[The old WCP screens are different]
-Their button says **GO TO XYZ 0** and moves Z too. With the zero on the board, that drives the cutter down through your stock.
-:::
 
 ## Jogging
 

@@ -8,8 +8,8 @@ The files are in the [omio-401 repo](https://github.com/team401/omio-401). Its `
 
 ## Install
 
-- [ ] Close Mach3, and check that you have the backup from [Baseline](/fabrication/omio-x8/upgrades/baseline/).
-- [ ] Copy everything in `mach3` into `C:\Mach3`, **except** `M6Start.m1s` and `M6End.m1s`. Those wait for [Tool changes](/fabrication/omio-x8/upgrades/tool-changes/).
+- [ ] Close Mach3, and check that you have the backup from [Baseline](/fabrication/omio-upgrades/baseline/).
+- [ ] Copy everything in `mach3` into `C:\Mach3`, **except** `M6Start.m1s` and `M6End.m1s`. Those wait for [Tool changes](/fabrication/omio-upgrades/tool-changes/).
 - [ ] If your Mach3 profile isn't called `Mach3Mill`, put the macros in the `macros` folder with your profile's name.
 - [ ] Start Mach3 and choose **View > Load Screens > Team401_v1.1.set**.
 - [ ] In **Config > General Config**, tick **Hi-Res Screens**, and check that the Initialization String contains `G80 G20`.
@@ -23,7 +23,7 @@ The files are in the [omio-401 repo](https://github.com/team401/omio-401). Its `
 - [ ] With no tool fitted, home the machine, set X and Y zero, and press **GO TO XY 0**. Z should lift to the top first and stay there while X and Y move.
 - [ ] Press **REFERENCE ALL** with a hand on the E-stop. Each axis should touch its switch twice. About 3 seconds after the last move, it should say **Homed** and be back in inches.
 - [ ] Home five times with a dial indicator on one axis. Write down how much the reading changes.
-- [ ] Put tape over **Go to Zero** on the wireless remote. It [doesn't use our screens](/fabrication/omio-x8/startup/#pair-the-pendant).
+- [ ] Put tape over **Go to Zero** on the wireless remote. The remote talks straight to Mach3, so it doesn't use our buttons.
 
 ## Go back
 

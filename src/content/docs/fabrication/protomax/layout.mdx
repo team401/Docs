@@ -1,0 +1,49 @@
+---
+title: "Prepare the file"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+LAYOUT turns your drawing into a tool path that the machine can follow. You can do this before you go to the machine.
+
+## Export from Onshape
+
+1. Right-click the flat face of the part and choose **Export as DXF/DWG**.
+2. Choose **DXF**. Write down one dimension so you can check the size later.
+
+## Make the tool path
+
+<Steps>
+
+1. Open **LAYOUT**. Choose **File > Import from Other CAD** and pick your DXF.
+
+2. **Check the size.** Measure the dimension you wrote down. If it's 25.4 times too big or small, the units are wrong.
+
+3. **Clean the drawing.** Use the Clean tool to remove doubled lines, stray dots and gaps. Delete any text and bend lines.
+
+4. **Set the quality** of each line. Higher numbers cut slower and leave a smoother edge.
+
+   | Quality | Use it for |
+   | --- | --- |
+   | 1 | Cutting scrap apart |
+   | 3 | Most parts |
+   | 5 | The few edges that have to be very smooth. It is much slower |
+
+5. **Add the path.** Right-click **Autopath** and choose **Advanced & Configure**. Pick a start point and an end point in the scrap area.
+
+6. **Look at the order.** Holes and slots come first and the outside comes last, so the part can't move before its holes are cut.
+
+7. Click **Post**, pick the start of the path, and save the file. You get an `.OMX` file (older versions make `.ORD`).
+
+</Steps>
+
+## Before you go to the machine
+
+- [ ] The part and its clamps fit in 12 x 12 in.
+- [ ] Every cut starts in scrap, not on the edge of the part.
+- [ ] Small parts have **tabs**. Without them, a part can fall between the slats or tip up and break the nozzle.
+- [ ] Holes that need an exact fit are drawn small, so you can ream or bore them.
+- [ ] The file name says the part, the material and the thickness, such as `gusset_6061_0.125.omx`.
+- [ ] A mentor has looked at it.
+
+You don't need to allow for the width of the jet. MAKE does that with its **tool offset**.

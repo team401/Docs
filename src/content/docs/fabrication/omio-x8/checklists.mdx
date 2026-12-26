@@ -2,6 +2,8 @@
 title: "Checklists"
 ---
 
+import AfterUpgrade from '~/components/AfterUpgrade.astro';
+
 Print these and keep them at the machine.
 
 ## Before the job
@@ -12,12 +14,17 @@ Print these and keep them at the machine.
 - [ ] Stock can't move when you push it
 - [ ] Clamps and screws clear of the toolpath
 - [ ] Right cutter, tight in the right collet
-- [ ] File name read: `ZBOARD` or `ZTOP`
+- [ ] File name read, and Z zero matches it
 - [ ] X and Y zero set, G54 selected
-- [ ] Probe **out** of the spindle
 - [ ] Z zero set on the right surface
 - [ ] Touch plate and clip **off**
 - [ ] New program run in the air
+
+<AfterUpgrade id="probe">
+
+- [ ] 3D probe **out** of the spindle
+
+</AfterUpgrade>
 
 ## During the job
 
@@ -36,7 +43,7 @@ Print these and keep them at the machine.
 
 - [ ] Spindle stopped, mist off
 - [ ] Part measured before the stock comes off
-- [ ] Cutter or probe put away
+- [ ] Cutter put away
 - [ ] Water left on for a few minutes, then off
-- [ ] Chips cleared from the table, rails and filter
+- [ ] Chips cleared from the table and rails
 - [ ] Anything odd written in the [log](/fabrication/omio-x8/maintenance/#log)

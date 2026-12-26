@@ -1,0 +1,41 @@
+---
+title: "Troubleshooting"
+---
+
+Click **Pause** and wait for the jet to stop before you look at anything.
+
+## The cut is bad
+
+| What you see | Check |
+| --- | --- |
+| Doesn't cut all the way through | Is garnet flowing? Is the material and measured thickness right in MAKE? Is the nozzle too high? |
+| Rough or slanted edges | Use a higher quality. If it's still bad, the mixing tube may be worn |
+| Parts too small, holes too big | The mixing tube is wearing. Do a [kerf check](/fabrication/protomax/operation/#if-the-size-is-off) |
+| The part is out of shape | The material moved. Clamp it better |
+| Layers split or plastic cracks at the start of a cut | Start the cut farther out in the scrap, or drill a starter hole there first |
+
+## The machine won't run
+
+| What you see | Check |
+| --- | --- |
+| MAKE can't find the machine | Close MAKE. Check the power light and the USB cable, wait a minute, then open it again |
+| It asks you to home it | The power was off. Click the banner |
+| The pump won't start | Is the lid fully closed? Is the water on, and the gauge at 45 psi or more? |
+| It stopped in the middle of a cut | Read the message in MAKE. The pump stops itself for low water pressure, hot water or too much pressure |
+| Pressure is low while cutting | The water filter is probably dirty |
+
+## The nozzle is clogged
+
+The usual signs are water coming back up the garnet tube, or a cut that suddenly stops going through. Wet or dirty garnet is the most common cause.
+
+1. Click **Pause**. **Don't keep running it**, because water will reach the hopper.
+2. Get a mentor.
+3. Take the garnet tube off at both ends. Dry it out with clean compressed air.
+4. See how far the water got. If it reached the feed block or the hopper, those have to be emptied and dried too.
+5. Throw away any garnet that got wet. It clumps, even after it dries.
+6. Follow OMAX's [clog steps](https://knowledgebase.omax.com/protomax/content/401434/nozzle-clog.htm) to clear the mixing tube and orifice.
+7. [Test the nozzle](/fabrication/protomax/startup/#test-the-nozzle) with water only, then with garnet, before you cut again.
+
+:::caution
+The mixing tube is brittle. Put cardboard over the slats before you take it out, so it can't fall and break.
+:::

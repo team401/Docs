@@ -1,0 +1,11 @@
+---
+/** Shows what's inside once an Omio upgrade is finished. See BeforeUpgrade. */
+import { isDone } from '~/data/omio-upgrades';
+
+interface Props {
+  id: string;
+}
+const show = isDone(Astro.props.id);
+---
+
+{show && <slot />}

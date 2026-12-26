@@ -3,7 +3,8 @@ title: "Run a job"
 ---
 
 import { Steps } from '@astrojs/starlight/components';
-import NeedsUpgrade from '~/components/NeedsUpgrade.astro';
+import AfterUpgrade from '~/components/AfterUpgrade.astro';
+import BeforeUpgrade from '~/components/BeforeUpgrade.astro';
 
 Before this page, you need a [program](/fabrication/omio-x8/cam/), a [started and homed machine](/fabrication/omio-x8/startup/) and [stock that can't move](/fabrication/omio-x8/workholding/).
 
@@ -62,9 +63,19 @@ Do this for every new program and every new setup.
 
 ## Mist
 
-A program turns the mist on with `M7` or `M8` and off with `M9`. The **COOLANT** button on the main page does the same by hand. You should see a fine fog at the cutter, not drips.
+<BeforeUpgrade id="mister">
 
-<NeedsUpgrade id="mister">Until then, open and close the air to the mister by hand.</NeedsUpgrade>
+Open the air to the mister by hand before you cut, and close it when you finish. The program can't control it.
+
+</BeforeUpgrade>
+
+<AfterUpgrade id="mister">
+
+A program turns the mist on with `M7` or `M8` and off with `M9`. The **COOLANT** button on the main page does the same by hand.
+
+</AfterUpgrade>
+
+You should see a fine fog at the cutter, not drips.
 
 Don't use mist on wood or MDF.
 

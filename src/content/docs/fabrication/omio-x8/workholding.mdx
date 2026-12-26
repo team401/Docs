@@ -2,11 +2,16 @@
 title: "Hold the stock"
 ---
 
-import NeedsUpgrade from '~/components/NeedsUpgrade.astro';
+import AfterUpgrade from '~/components/AfterUpgrade.astro';
+import BeforeUpgrade from '~/components/BeforeUpgrade.astro';
 
 If the stock moves, the part is ruined and the cutter usually breaks. Hold it well enough that you can't move it by hand.
 
-<NeedsUpgrade id="spoilboard">Until then, check that the current MDF board is tight to the table before every job.</NeedsUpgrade>
+<BeforeUpgrade id="spoilboard">
+
+Check that the MDF board is tight to the table before every job. If the board moves, so does your stock.
+
+</BeforeUpgrade>
 
 ## Pick a method
 
@@ -53,4 +58,8 @@ Our vise and bumper jigs drop onto the spoilboard's 1/4 in pin holes, so they go
 
 - Push hard on the stock. Does it move?
 - Is every clamp and screw lower than the program's clearance height?
+<AfterUpgrade id="spoilboard">
+
 - Is the Z spot on the board still bare?
+
+</AfterUpgrade>

@@ -135,7 +135,7 @@ The coprocessor needs an address that never changes when it's on the robot. Phot
 5. Give each coprocessor a different hostname, then save and restart the robot.
 
 :::danger
-Keep [DIP switches 1 and 2](/programming/hardware-setup/radio-programming/#wiring) off on the radio. They send power out of its Ethernet ports, which can destroy the coprocessor.
+Keep [DIP switches 1 and 2](/electrical/radio-programming/#wiring) off on the radio. They send power out of its Ethernet ports, which can destroy the coprocessor.
 :::
 
 ## Change the BIOS settings

@@ -1,14 +1,11 @@
 ---
-title: "Hardware Setup"
-description: Get the robot controller and radio ready to run code.
+title: "Robot Controller Setup"
+description: Update a Systemcore or roboRIO and set its team number.
 ---
 
-Set up the controller and the radio before you deploy code to a robot.
+The controller is the computer that runs the robot code. Update it at the start of each season and whenever you wire in a new one.
 
-1. [Install the matching Driver Station](/programming/getting-started/optional-software/#driver-station).
-2. Update the controller and set its team number, as shown below.
-3. [Program the radio](/programming/hardware-setup/radio-programming/).
-4. Deploy from WPILib VS Code. Press `Ctrl+Shift+P` and run **WPILib: Deploy Robot Code**.
+When it's ready, [program the radio](/electrical/radio-programming/). Then a programmer can deploy code: in WPILib VS Code, press `Ctrl+Shift+P` and run **WPILib: Deploy Robot Code**.
 
 :::caution
 Put the robot on blocks and clear the area before you enable it for the first time.

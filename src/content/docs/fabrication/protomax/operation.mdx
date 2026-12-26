@@ -1,0 +1,90 @@
+---
+title: "Cut a part"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Before this page, you need a [tool path](/fabrication/protomax/layout/) and a [started, homed and tested machine](/fabrication/protomax/startup/).
+
+## Set up
+
+<Steps>
+
+1. **Open the file** in MAKE. Choose the material, and enter the thickness that you **measured with calipers**, not what the label says.
+
+2. **Open the lid** until it locks. Put on gloves.
+
+3. **Place the material** flat on the slats, near the middle of the tank. Cutting at the edges all the time wears through the tank's walls.
+
+4. **Clamp it** so it can't slide, tip or float. Keep every clamp out of the path. Push on it to check.
+
+5. **Set the nozzle height.** Go to the **highest** spot on the material. Hold the nozzle, loosen the knob, and lower it onto the stand-off tool, which leaves a gap of about 0.060 in. Tighten the knob and take the tool out.
+
+6. **Go to the start.** Jog the nozzle to where the path begins, and zero both **distance from path start** numbers. That makes this spot the Path Start Home.
+
+</Steps>
+
+## Do a dry run
+
+The nozzle traces the whole part with the pump off. Do it for every setup.
+
+<Steps>
+
+1. Click **Begin Machining**.
+
+2. **Right-click** the **Start** button and choose the dry run at 1/4 speed.
+
+3. Watch that the nozzle stays on the material, clears every clamp and doesn't touch anything. Click **Pause** if it's about to.
+
+4. Close the window, then click **Go Home** to return to the start of the path.
+
+</Steps>
+
+## Cut
+
+<Steps>
+
+1. Fold the splash guard's cup **down**.
+
+2. **Raise the water** until it just covers the material. Move the tank's drain up to that height, then add water. It's quieter, cleaner and splashes less.
+
+3. Check that the hopper has enough garnet for the whole cut.
+
+4. Close the lid. Glasses and hearing protection on.
+
+5. Get a mentor's OK, then click **Begin Machining** and **Start**.
+
+6. **Listen and watch the first cut.** You should hear a steady roar, and the jet should go all the way through.
+
+7. Read the water filter's gauge. If it's 25 psi or lower while cutting, the [filter needs changing](/fabrication/protomax/maintenance/).
+
+8. Stay until it's done. Don't use the laptop for anything else, because that can interrupt the cut.
+
+</Steps>
+
+## Stop right away if
+
+Click **Pause** if:
+
+- the sound changes suddenly, or you can't hear the garnet
+- the jet isn't going all the way through
+- the material or a cut piece moves, floats or tips up
+- water or bubbles come back up the garnet tube
+- a hose or fitting leaks
+
+If someone could get hurt, don't bother with Pause. Turn off the main power.
+
+## Take the part out
+
+1. Wait for the jet to stop and the nozzle to stop moving.
+2. Open the lid, raise the nozzle and fold the cup up.
+3. Lower the water below the material.
+4. Put on gloves, then take off the clamps and lift out the material.
+5. Break the tabs, file the edges, and rinse off the garnet. Grit left on a part ruins bearings.
+6. **Measure the part** before you move the material. If you need to cut again, you can.
+
+More parts to cut? Don't put the next one over old cuts. When you've finished, [flush the nozzle and shut down](/fabrication/protomax/startup/#shut-down).
+
+## If the size is off
+
+The mixing tube's hole gets wider as it wears, so parts slowly come out too small and holes too big. Cut the **kerf check** sample file that comes with MAKE, measure it, and change the **tool offset** to match. Ask a mentor before you change it.

@@ -3,18 +3,28 @@ title: "Mach3 screens"
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
-import NeedsUpgrade from '~/components/NeedsUpgrade.astro';
+import AfterUpgrade from '~/components/AfterUpgrade.astro';
+import BeforeUpgrade from '~/components/BeforeUpgrade.astro';
 
-Mach3 is the program that runs the router. We use our own set of screens, `Team401_v1.1.set`. Click the tabs along the top to switch pages.
+Mach3 is the program that runs the router. Click the tabs along the top to switch pages.
 
-<NeedsUpgrade id="screens">Until then, you'll see the original WCP screens. They look similar, but the Probing page is empty.</NeedsUpgrade>
+<BeforeUpgrade id="screens">
+
+The router still has the original WCP screens. The pictures here are of our new ones, which look similar. The Probing tab doesn't do anything yet.
+
+</BeforeUpgrade>
 
 <CardGrid>
   <LinkCard title="Main screen" description="Load, zero, run and jog" href="/fabrication/omio-x8/screens/main/" />
-  <LinkCard title="Probing" description="Find edges, corners and centers" href="/fabrication/omio-x8/screens/probing/" />
   <LinkCard title="Diagnostics" description="See every input and output" href="/fabrication/omio-x8/screens/diagnostics/" />
   <LinkCard title="G-code" description="Speeds and common codes" href="/fabrication/omio-x8/screens/g-code/" />
 </CardGrid>
+
+<AfterUpgrade id="screens">
+
+The [Probing page](/fabrication/omio-x8/screens/probing/) finds edges, corners and centers.
+
+</AfterUpgrade>
 
 ## On every page
 
@@ -23,8 +33,10 @@ Mach3 is the program that runs the router. We use our own set of screens, `Team4
 - **LOG** opens the message history, and **CLEAR** empties the message line.
 - **MDI** runs one line of G-code when you type it and press Enter. Press Esc to leave it, or your next key press may go in the box.
 
-## Splash screens
+<AfterUpgrade id="screens">
 
-Mach3 shows one of these while it starts.
+Mach3 shows one of these pictures while it starts.
 
 ![The Team 401 splash screens](../images/splash-screens.png)
+
+</AfterUpgrade>

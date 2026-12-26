@@ -1,0 +1,59 @@
+---
+title: "ProtoMAX Waterjet"
+description: What our waterjet can cut, and how a job goes from file to part.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+The ProtoMAX cuts flat parts with a thin jet of water and garnet, a sand-like abrasive, at about 30,000 psi. It cuts metal and plastic without heating them, so parts don't warp or melt.
+
+:::danger[New here?]
+Read [Safety](/fabrication/protomax/safety/) first. A trained mentor stays with you for the whole job.
+:::
+
+<CardGrid>
+  <LinkCard title="Safety" description="Read this before anything else" href="/fabrication/protomax/safety/" />
+  <LinkCard title="Prepare the file" description="Turn a DXF into a tool path in LAYOUT" href="/fabrication/protomax/layout/" />
+  <LinkCard title="Cut a part" description="Every step at the machine" href="/fabrication/protomax/operation/" />
+  <LinkCard title="Something is wrong" description="Clogs, bad cuts and pressure" href="/fabrication/protomax/troubleshooting/" />
+</CardGrid>
+
+## How a job goes
+
+1. [Make the tool path](/fabrication/protomax/layout/) on a computer.
+2. [Start the machine](/fabrication/protomax/startup/), home it, and test the nozzle.
+3. [Clamp the material, set the nozzle height, and do a dry run](/fabrication/protomax/operation/).
+4. Raise the water over the material, close the lid and cut.
+5. [Flush the nozzle, clean up and shut down](/fabrication/protomax/startup/#shut-down).
+
+## Good for
+
+- Aluminum and steel plate, such as gussets and gearbox plates
+- Polycarbonate and Delrin
+- Parts with odd shapes that are hard to clamp on the router
+
+## Not for
+
+- Pockets, engraving or countersinks. The jet always cuts all the way through
+- Anything thicker than 1 in or bigger than 12 x 12 in
+- Holes that need an exact fit, such as bearing holes. Cut them small, then ream or bore them
+
+## Specifications
+
+| | |
+| --- | --- |
+| Cutting area | 12 x 12 in (X and Y) |
+| Thickest material | 1 in |
+| Height adjustment | By hand, with a knob |
+| Pump | 5 HP, about 30,000 psi |
+| Nozzle | 0.008 in orifice, 0.030 in mixing tube |
+| Incoming water | 45 to 85 psi |
+| Software | IntelliMAX Proto: LAYOUT for files, MAKE to run the machine |
+
+## Manuals
+
+These pages are our short version. OMAX's guides have pictures of every step:
+
+- [Operation guide](https://knowledgebase.omax.com/protomax/content/401434/401434-operation-guide.htm)
+- [Maintenance guide](https://knowledgebase.omax.com/protomax/content/401440/401440-maintenance-guide.htm)
+- ProtoMAX support: 1-800-298-4036

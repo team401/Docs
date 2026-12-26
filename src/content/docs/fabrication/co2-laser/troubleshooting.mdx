@@ -1,0 +1,38 @@
+---
+title: "Troubleshooting"
+---
+
+## The cut is bad
+
+| What you see | Check, in this order |
+| --- | --- |
+| Doesn't cut through | Focus, then a dirty lens, then the settings for that thickness |
+| Cuts through in some places only | The sheet is warped, or the bed isn't level. If one corner of the bed is always worse, the mirrors need aligning |
+| Edges are burned | **Air** is off for that layer, the cut is too slow, or a line is doubled. Press `Alt+D` |
+| Marks on the back | The beam bounces off the bed. Raise the sheet, or leave the paper on |
+| Lines are wavy or doubled | Loose lens, belt or mirror. Get a mentor |
+
+## The part is wrong
+
+| What you see | Check |
+| --- | --- |
+| 25.4 times too big or small | Import units. See [Bring in the drawing](/fabrication/co2-laser/lightburn/#bring-in-the-drawing) |
+| Slightly too small, and joints are loose | Set the [kerf offset](/fabrication/co2-laser/lightburn/#make-parts-fit) |
+| Cut in the wrong place | **Start From** and **Job Origin**. Frame it again |
+| Mirrored or upside down | The origin in **Device Settings** is wrong. Ask a mentor |
+| Part of it is missing | That layer's **Output** is off, or the shape isn't closed |
+
+## The laser won't run
+
+| What you see | Check |
+| --- | --- |
+| LightBurn says **Disconnected** | Is the laser on? Check the cable, then right-click **Devices** in the Laser window |
+| It moves but doesn't cut | Is the lid closed? Is water moving? Are the laser switch and key on? Is the power at least 10%? |
+| The panel says the machine is protected | The lid or a door is open |
+| The panel shows a water error | The laser won't fire without water. Check the cooling switch and the level, then get a mentor |
+| The head won't move front to back | Turn off the **rotary axis** switch |
+| Auto Focus does nothing, or the bed won't stop | Press the E-stop. Check that the sensor is over the material and not dirty, then get a mentor |
+| "Out of bounds" or "Not enough extend space" | The job doesn't fit from that start point. Move it in from the edge, or check **Start From** |
+| The water is at 38 °C or above | Stop and let it cool with the water running. Hot water ruins the tube |
+
+If it still doesn't work, leave the panels closed and get a mentor.

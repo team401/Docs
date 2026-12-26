@@ -3,7 +3,8 @@ title: "Change tools"
 ---
 
 import { Steps } from '@astrojs/starlight/components';
-import NeedsUpgrade from '~/components/NeedsUpgrade.astro';
+import AfterUpgrade from '~/components/AfterUpgrade.astro';
+import BeforeUpgrade from '~/components/BeforeUpgrade.astro';
 
 ## Fit a cutter
 
@@ -29,9 +30,25 @@ import NeedsUpgrade from '~/components/NeedsUpgrade.astro';
 
 Match the collet to the shank exactly. A 1/4 in collet and a 6 mm collet are **not** the same, and the wrong one lets the cutter slip.
 
-## In the middle of a program
+## A job with more than one tool
 
-<NeedsUpgrade id="tool-changes">Until then, make one program for each tool. Set Z again before each one.</NeedsUpgrade>
+<BeforeUpgrade id="tool-changes">
+
+Make one program for each tool in CAM, all with the same X, Y and Z zero.
+
+1. Run the first program and wait for the spindle to stop.
+2. Raise Z and fit the next tool.
+3. **Set Z zero again** on the same surface as before. Don't touch X or Y.
+4. Take off the clip and the plate.
+5. Load the next program and run it.
+
+:::caution[Never skip step 3]
+Every tool sticks out a different amount, so without a new Z zero it will cut too deep or not at all.
+:::
+
+</BeforeUpgrade>
+
+<AfterUpgrade id="tool-changes">
 
 When the program asks for a new tool, the router stops the spindle and mist, lifts to the top and parks where you can reach it.
 
@@ -56,3 +73,5 @@ Every tool sticks out a different amount. The machine can't tell, so without a n
 :::
 
 If a message says that the machine isn't homed, it won't move by itself. Jog Z up, change the tool where it is, and set Z.
+
+</AfterUpgrade>
