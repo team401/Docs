@@ -3,9 +3,14 @@ title: "Set the zero"
 ---
 
 import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
-import NeedsUpgrade from '~/components/NeedsUpgrade.astro';
+import AfterUpgrade from '~/components/AfterUpgrade.astro';
+import BeforeUpgrade from '~/components/BeforeUpgrade.astro';
 
-The zero tells the machine where your part is. The 3D probe finds X and Y. The touch plate sets Z with the real cutter.
+The zero tells the machine where your part is. Set it in the same spot that you picked in CAM.
+
+<AfterUpgrade id="probe">
+
+The 3D probe finds X and Y. The touch plate sets Z with the real cutter.
 
 ![The 3D probe touches the side of the stock for X and Y. Then the touch plate sets Z with the cutter fitted](./images/zero-tools.svg)
 
@@ -13,12 +18,32 @@ The zero tells the machine where your part is. The 3D probe finds X and Y. The t
 The probe and the cutter are different lengths, so the probe **can't** set Z for the cutter. Always set Z after the cutter is in.
 :::
 
+</AfterUpgrade>
+
 ## X and Y
+
+<BeforeUpgrade id="probe">
+
+Good enough for plate that has extra stock all the way around.
+
+<Steps>
+
+1. Fit the cutter, with the spindle off.
+
+2. Jog until the cutter is over the spot you want as zero.
+
+3. Press **X ZERO** and **Y ZERO**.
+
+</Steps>
+
+For a closer zero, use an edge finder. Touch an edge, move over by half the edge finder's diameter, then zero that axis.
+
+</BeforeUpgrade>
+
+<AfterUpgrade id="probe">
 
 <Tabs>
 <TabItem label="3D probe">
-
-<NeedsUpgrade id="probe">Until then, use the By hand tab.</NeedsUpgrade>
 
 <Steps>
 
@@ -66,6 +91,8 @@ For a closer zero, use an edge finder. Touch an edge, move over by half the edge
 </TabItem>
 </Tabs>
 
+</AfterUpgrade>
+
 ## Z with the touch plate
 
 ![The plate sits flat with the clip on the cutter. The tool touches twice, then lifts, and Z zero is the surface under the plate](./images/touch-plate.svg)
@@ -74,7 +101,13 @@ For a closer zero, use an edge finder. Touch an edge, move over by half the edge
 
 1. Fit the cutter and tighten it.
 
-2. **Read the file name.** For `ZBOARD`, put the plate on the board's bare Z spot. For `ZTOP`, put it flat on the stock.
+2. **Read the file name**, then place the plate. For `ZTOP`, put it flat on the stock.
+
+   <AfterUpgrade id="spoilboard">
+
+   For `ZBOARD`, put it on the board's bare Z spot.
+
+   </AfterUpgrade>
 
 3. Plug in the plate and put the clip on the cutter.
 
@@ -82,7 +115,7 @@ For a closer zero, use an edge finder. Touch an edge, move over by half the edge
 
 5. Jog the cutter to about 1/2 in above the plate.
 
-6. Press **PROBE Z** on the main page, or **TOUCH PLATE Z** on the Probing page. The tool touches, lifts and touches again.
+6. Press **PROBE Z** on the main page. The tool touches, lifts and touches again.
 
 7. **Take off the clip and the plate.**
 
@@ -90,7 +123,7 @@ For a closer zero, use an edge finder. Touch an edge, move over by half the edge
 
 </Steps>
 
-**PLATE HEIGHT** has to match the real thickness of the plate. If every part comes out too deep or too shallow by the same amount, check that first.
+If every part comes out too deep or too shallow by the same amount, the plate's thickness is probably set wrong in Mach3. Tell a mentor.
 
 ### Without the plate
 
@@ -101,7 +134,22 @@ For a closer zero, use an edge finder. Touch an edge, move over by half the edge
 
 ## Two ways to crash
 
+<BeforeUpgrade id="screens">
+
+- **Pressing GO TO XYZ 0.** It moves Z down to zero as well, so the cutter hits your stock, a clamp or the plate. Raise Z and jog X and Y by hand instead.
+
+</BeforeUpgrade>
+
+<AfterUpgrade id="screens">
+
+- **Typing `G0 Z0`.** The cutter goes straight down to your zero. To get back to your zero safely, press **GO TO XY 0**. It lifts Z to the top, then moves only X and Y.
+
+</AfterUpgrade>
+
+- **The wrong zero for the file.** Match the plate's position to the file name every time.
+
+<AfterUpgrade id="spoilboard">
+
 ![G0 Z0 drives the cutter through the stock. An old ZTOP program cuts a full stock thickness too deep](./images/zero-crash.svg)
 
-- **Typing `G0 Z0`.** With the zero on the board, that's straight through your stock. To get back to your zero, press **GO TO XY 0**. It lifts Z to the top, then moves only X and Y.
-- **The wrong zero for the file.** Match the plate's position to `ZBOARD` or `ZTOP` every time.
+</AfterUpgrade>

@@ -2,6 +2,8 @@
 title: "Troubleshooting"
 ---
 
+import AfterUpgrade from '~/components/AfterUpgrade.astro';
+
 Stop the machine first, then look for the symptom.
 
 ## It won't move or connect
@@ -20,7 +22,7 @@ Stop the machine first, then look for the symptom.
 | What you see | Likely cause |
 | --- | --- |
 | Holes are oval, or one direction is off size | A motor coupler is slipping. Tighten its clamp screw |
-| Everything is too deep or too shallow by the same amount | **PLATE HEIGHT** is wrong, or the plate was on the wrong surface |
+| Everything is too deep or too shallow by the same amount | The plate was on the wrong surface, or its thickness is wrong in Mach3 |
 | Cuts through on one side only | The board isn't flat, or the stock is bowed |
 | Position drifts during the job | The stock moved, or an axis lost steps. Slow down and take less depth |
 | All in the wrong place | Wrong work offset, or X and Y were zeroed on the wrong corner |
@@ -39,21 +41,33 @@ Stop the machine first, then look for the symptom.
 
 Stop right away. Check that the pump is running and water is moving. The water should stay under 35 °C (95 °F). If it's noisy when it's cool, don't use it, and tell a mentor. The bearings may be going.
 
-## Probe and touch plate
+## Touch plate
 
 | What you see | Check |
 | --- | --- |
-| **PROBE ACTIVE** never lights | Plug, clip and wires. For the 3D probe, is its light on? |
-| **PROBE ACTIVE** is always on | Something is touching, the stylus is stuck, or a wire is shorted |
+| **PROBE ACTIVE** never lights | Plug, clip and wires |
+| **PROBE ACTIVE** is always on | Something is touching, or a wire is shorted |
 | "Failed to find Probe" | The cutter started too high. Start within 1/2 in of the plate |
 | "Probe out of tolerance" | The two touches didn't match. Clean the plate and cutter and try again |
-| "PROBING STOPPED" | See the [message list](/fabrication/omio-x8/screens/probing/#messages) |
+
+<AfterUpgrade id="screens">
+
+For "PROBING STOPPED", see the [message list](/fabrication/omio-x8/screens/probing/#messages).
+
+</AfterUpgrade>
 
 ## Mist
 
 | What you see | Check |
 | --- | --- |
 | Nothing comes out | Compressor on, regulator up, bottle full, nozzle clear |
-| The valve doesn't click | The mister's 2 A fuse, then the light on the relay |
 | Drips after it turns off | Lower the coolant bottle below the nozzle |
+
+<AfterUpgrade id="mister">
+
+| What you see | Check |
+| --- | --- |
+| The valve doesn't click | The mister's 2 A fuse, then the light on the relay |
 | Air never stops | The valve is in backward, or a chip is stuck in it |
+
+</AfterUpgrade>

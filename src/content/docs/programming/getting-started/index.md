@@ -20,7 +20,7 @@ After these programs are installed, your development environment is ready to use
 
 ### Install Optional Software
 
-You can write and simulate code without anything else. If you work on a real robot or its hardware, see [Optional Software](/programming/getting-started/optional-software/).
+You can write and simulate code without anything else. If you work on a real robot or its hardware, see [Optional Software](/programming/getting-started/optional-software/). Setting up the robot controller and radio is in [Electrical](/electrical/).
 
 ## Learn the Language
 

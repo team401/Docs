@@ -1,0 +1,86 @@
+---
+title: "Prepare the file"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+LightBurn takes your drawing and tells the laser how to cut it. Each **color** is a layer, and each layer has its own speed and power.
+
+## Bring in the drawing
+
+<Steps>
+
+1. In Onshape, right-click the flat face of the part and export it as a **DXF**.
+
+2. In LightBurn, choose **File > Import** and pick the DXF.
+
+3. **Check the size.** Select the part and read its width at the top. If it's 25.4 times too big or small, the units are wrong. Change the DXF import unit in **Settings** and import it again.
+
+4. Press `Alt+D` to delete duplicate lines. A line that's there twice gets cut twice, which burns the edge.
+
+5. If you have several parts, arrange them close together, but leave room between them.
+
+</Steps>
+
+## Give each job a layer
+
+Select the lines, then click a color at the bottom of the window. The **Cuts / Layers** window runs from top to bottom, so put them in this order:
+
+| Order | Layer | Mode |
+| --- | --- | --- |
+| 1 | Engraving and text | **Fill** for solid areas, **Line** for thin lines |
+| 2 | Holes and inside cuts | **Line** |
+| 3 | The outside of the part | **Line** |
+
+The outside goes last because a part can drop or shift once it's cut free.
+
+For each layer, check that:
+
+- **Output** is on. Turn it off for a layer you don't want.
+- **Air** is on for cuts. It turns on the air assist, which blows out flames and keeps smoke off the lens.
+
+## Set speed and power
+
+Power is a percentage of 130 W. **Stay between 10% and 70%.** Below 10%, the laser doesn't fire. Above 70%, the tube wears out quickly. If 70% doesn't cut through, go slower or use a second pass.
+
+Use the **Material Library** if our material is in it. Pick the exact material and thickness, then click **Assign**.
+
+:::caution[Don't copy settings from the internet]
+They depend on the laser's power, lens and age. Check the units, too. A speed in mm/min typed as mm/s, or the other way around, can start a fire.
+:::
+
+### Find new settings
+
+<Steps>
+
+1. Put a scrap of the **same** material in the laser.
+
+2. Choose **Laser Tools > Material Test**. It makes a grid of squares, each at a different speed and power.
+
+3. Set the highest power to **70%**, and turn on **Air**. Ask a mentor for the speeds to try, and watch it closely. The slow, high-power corner is the one that can catch fire.
+
+4. Pick the **fastest** square that cuts all the way through cleanly. Slower only adds burning.
+
+5. Save it in the Material Library with the material, thickness and date.
+
+</Steps>
+
+## Make parts fit
+
+The beam burns away a thin strip called the **kerf**, so parts come out slightly small and holes slightly big. If parts have to fit together:
+
+1. Cut a square in the same material and measure it.
+2. The kerf is the drawn size minus the size you measured.
+3. Double-click the layer and enter **half** of that as the **Kerf Offset**.
+
+It only works on closed shapes. If you use a kerf offset, don't also allow for the kerf in Onshape.
+
+## Check it in Preview
+
+Press `Alt+P`. Black lines are cuts and red lines are moves with the beam off. Press **Play** to watch the order.
+
+- [ ] Nothing is missing, doubled or filled in by mistake.
+- [ ] Inside cuts come before the outside.
+- [ ] No layer is above 70% power.
+- [ ] The job fits in 55 x 35 in.
+- [ ] The time looks about right. After 3.5 hours of running, the laser needs a 30-minute break.

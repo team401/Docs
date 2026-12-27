@@ -7,13 +7,20 @@
       { "slug": "", "label": "Overview" },
       "safety",
       { "label": "Use the router", "items": ["startup", "workholding", "cam", "zeroing", "running", "tool-changes", "feeds-speeds", "checklists"] },
-      { "label": "Mach3 screens", "items": ["screens", "screens/main", "screens/probing", "screens/diagnostics", "screens/g-code"] },
-      { "label": "Look after it", "items": ["maintenance", "troubleshooting"] },
-      {
-        "label": "Upgrades",
-        "items": ["upgrades", "upgrades/parts", "upgrades/baseline", "upgrades/cooling", "upgrades/screens", "upgrades/probe", "upgrades/tool-changes", "upgrades/mister", "upgrades/spoilboard", "upgrades/ideas"]
-      },
-      { "label": "Behind the scenes", "items": ["macros", "screenset", "references"] }
+      { "label": "Mach3 screens", "items": ["screens", "screens/main", { "slug": "screens/probing", "label": "Probing page", "needs": "screens" }, "screens/diagnostics", "screens/g-code"] },
+      { "label": "Look after it", "items": ["maintenance", "troubleshooting"] }
     ]
+  },
+  {
+    "slug": "protomax",
+    "name": "ProtoMAX waterjet",
+    "about": "Abrasive waterjet for metal and plastic parts up to 12 x 12 in",
+    "sidebar": [{ "slug": "", "label": "Overview" }, "safety", "startup", "cam", "operation", "maintenance", "troubleshooting"]
+  },
+  {
+    "slug": "co2-laser",
+    "name": "CO2 laser",
+    "about": "Laser cutter for plywood, acrylic and cardboard, run from LightBurn",
+    "sidebar": [{ "slug": "", "label": "Overview" }, "safety", "startup", "lightburn", "operation", "maintenance", "troubleshooting"]
   }
 ]

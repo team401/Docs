@@ -3,7 +3,8 @@ title: "Start up and shut down"
 ---
 
 import { Steps } from '@astrojs/starlight/components';
-import NeedsUpgrade from '~/components/NeedsUpgrade.astro';
+import AfterUpgrade from '~/components/AfterUpgrade.astro';
+import BeforeUpgrade from '~/components/BeforeUpgrade.astro';
 
 ## Start up
 
@@ -11,9 +12,19 @@ import NeedsUpgrade from '~/components/NeedsUpgrade.astro';
 
 1. **Look it over.** The table is clear, nothing is left in the machine, and the E-stop is pressed in.
 
-2. **Turn on the cooler.** Check that water is moving and the level is good.
+2. **Turn on the water.**
 
-   <NeedsUpgrade id="cooling">Until then, plug in the pump in the bucket. Check that it's fully under water and that water is coming back.</NeedsUpgrade>
+   <BeforeUpgrade id="cooling">
+
+   Plug in the pump in the bucket. Check that it's fully under water and that water is coming back.
+
+   </BeforeUpgrade>
+
+   <AfterUpgrade id="cooling">
+
+   Turn on the cooler. Check that water is moving and the level is good.
+
+   </AfterUpgrade>
 
 3. **Turn on the control box**, then start Mach3 on the PC.
 
@@ -23,11 +34,13 @@ import NeedsUpgrade from '~/components/NeedsUpgrade.astro';
 
 6. **Check the position.** Turn on **MACHINE COORDINATES** for a moment. X, Y and Z should read close to 0. Turn it off again.
 
-7. **Check the settings** on the Probing page. If they look wrong or blank, press **LOAD DEFAULTS**, then enter **BALL DIA** and **PLATE HEIGHT**.
-
-   <NeedsUpgrade id="screens">Until then, the original WCP screens have no settings page.</NeedsUpgrade>
-
 </Steps>
+
+<AfterUpgrade id="screens">
+
+Then check the settings on the [Probing page](/fabrication/omio-x8/screens/probing/). If they look wrong or blank, press **LOAD DEFAULTS**, then enter **BALL DIA** and **PLATE HEIGHT**.
+
+</AfterUpgrade>
 
 :::caution[Home every time]
 Home again after you turn the machine on, after an E-stop, and after any crash. Until it's homed, the machine doesn't know where it is, and soft limits can't protect it.
@@ -37,14 +50,12 @@ Home again after you turn the machine on, after an E-stop, and after any crash. 
 
 If the wireless remote does nothing, plug in its USB receiver and press **RESET** on the remote. Its left light comes on when it connects. If Mach3's RESET is still flashing, press RESET on the remote again.
 
-The remote talks straight to Mach3, so our changes to the screen buttons don't apply to it.
-
 | Remote button | Use it? |
 | --- | --- |
 | Jog, step size, Stop, Cycle Start | Yes |
-| **Go to Zero** | **No.** It can still move Z down to zero, through your stock. Use **GO TO XY 0** on the screen |
-| **Home Machine** | Use **REFERENCE ALL** on the screen instead. It should land in the same place more reliably |
-| **Auto Z Set** | Use **TOUCH PLATE Z** on the screen, until someone has tested what this does with our macros |
+| **Go to Zero** | **No.** It can move Z down to zero, through your stock |
+| **Home Machine** | No. Use **REFERENCE ALL** on the screen |
+| **Auto Z Set** | No. Use **PROBE Z** on the main page |
 
 ## Shut down
 
@@ -56,11 +67,11 @@ The remote talks straight to Mach3, so our changes to the screen buttons don't a
 
 3. Leave the water running for a few minutes so the spindle cools.
 
-4. Brush and vacuum chips off the table, rails and cooler filter.
+4. Brush and vacuum chips off the table and rails.
 
 5. Close Mach3, press the E-stop, and turn off the control box.
 
-6. Turn off the cooler and the compressor.
+6. Turn off the water and the compressor.
 
 </Steps>
 

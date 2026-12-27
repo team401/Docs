@@ -1,0 +1,70 @@
+---
+title: "Cut a part"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Before this page, you need a [file](/fabrication/co2-laser/lightburn/), a [safe material](/fabrication/co2-laser/safety/#materials) and a [running machine](/fabrication/co2-laser/startup/).
+
+## Set up
+
+<Steps>
+
+1. **Check the material again.** Say its name out loud. If you're guessing, don't cut it.
+
+2. **Lay it flat** on the bed. Hold down warped sheet with weights or magnets, away from the path. A warped sheet goes out of focus, and the head can hit it.
+
+3. **Focus.** Jog the head so its focus sensor is over the **material**, not over a hole, a weight or the empty bed. Close the lid, then run **Auto Focus** from the control panel's menu. The bed rises until the sensor touches the material, then drops to the right height. Do it again whenever the thickness changes.
+
+   :::caution
+   If the sensor misses the material, the bed keeps rising into the head. Keep a hand on the **E-stop**, which stops the bed too.
+   :::
+
+4. **Set where the job starts.** In LightBurn's Laser window, look at **Start From**:
+
+   | Start From | The job goes |
+   | --- | --- |
+   | **Absolute Coords** | Exactly where it is on LightBurn's grid |
+   | **User Origin** | Where you set the origin. Jog the head there first, then set it |
+   | **Current Position** | Wherever the head is now |
+
+   For the last two, the nine dots under **Job Origin** say which part of the drawing sits at that spot. For a sheet, use the corner that matches the corner of the sheet.
+
+5. **Frame it.** Close the lid and click **Frame**. The head traces a box around the job with the beam off, and its red dot shows where it is. Check that the box is on the material and that the head doesn't hit a weight.
+
+</Steps>
+
+## Cut
+
+<Steps>
+
+1. Check: **exhaust on, water moving, lid closed, glasses on.**
+
+2. Click **Start**.
+
+3. **Watch the first cut.** You should hear the air assist start, and see a small bright spot with the smoke pulled away.
+
+4. Stay until it's done, within reach of the E-stop. On long jobs, keep checking the water. Pause at **38 °C** and let it cool.
+
+</Steps>
+
+## Stop right away if
+
+- a flame stays lit after the beam moves on
+- smoke fills the lid or comes into the room
+- a part tips up into the path of the head
+- the water stops moving or reaches 38 °C
+- the air assist stops
+- it smells sharp or like chlorine
+- the head grinds or bangs
+
+**Pause** lets you carry on afterward. **Stop** ends the job. For a fire, press the **E-stop**.
+
+## Take the part out
+
+1. Wait about 30 seconds for the smoke to clear, then open the lid.
+2. **Before you move the sheet**, push gently on one part. If it isn't cut through, close the lid and run the cut again without moving anything.
+3. Take out the parts and every scrap. Edges may be hot.
+4. Measure the part.
+
+Another job? Frame it again, even if nothing seems to have changed. When you're done, [shut down](/fabrication/co2-laser/startup/#shut-down).

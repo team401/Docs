@@ -1,0 +1,48 @@
+---
+title: "CO2 Laser"
+description: What our laser cutter can cut, and how a job goes from file to part.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+The laser cuts and engraves thin sheet, such as plywood, acrylic and cardboard. It's the fastest way to test a shape before you make it from metal. Ours is a 130 W VEVOR, and we run it from [LightBurn](https://lightburnsoftware.com/).
+
+:::danger[New here?]
+Read [Safety](/fabrication/co2-laser/safety/) first, especially the list of materials. A trained mentor has to be there whenever it's on.
+:::
+
+<CardGrid>
+  <LinkCard title="Can I cut this?" description="Safe and banned materials" href="/fabrication/co2-laser/safety/#materials" />
+  <LinkCard title="Prepare the file" description="Layers, speed and power in LightBurn" href="/fabrication/co2-laser/lightburn/" />
+  <LinkCard title="Cut a part" description="Every step at the machine" href="/fabrication/co2-laser/operation/" />
+  <LinkCard title="Something is wrong" description="Weak cuts, burns and wrong sizes" href="/fabrication/co2-laser/troubleshooting/" />
+</CardGrid>
+
+## Good for
+
+- Test pieces in cardboard or plywood, before you cut metal
+- Acrylic and plywood panels, signs and jigs
+- Engraving names and labels
+- Boxes and fixtures. Our [Laser Scripts](/design/featurescripts/) in Onshape add the joints for you
+
+## Not for
+
+- **PVC, vinyl or Teflon.** They make toxic, corrosive gas
+- Metal
+- Parts that carry loads on the robot. Acrylic shatters
+
+## Specifications
+
+| | |
+| --- | --- |
+| Model | VEVOR KH1490 |
+| Laser | 130 W CO2 glass tube. **Use 70% power or less** |
+| Work area | 55 x 35 in (1400 x 900 mm) |
+| Bed | Honeycomb. It moves up and down to focus |
+| Focus | Autofocus, which we added |
+| Air assist | Turned on and off by LightBurn |
+| Cooling | Built-in water tank with a temperature display |
+| Thickest acrylic | VEVOR says 0.79 in. Expect less in practice, and test first |
+| Power | 120 V, on its own circuit. No extension cords or power strips |
+
+The [VEVOR manual](https://images.thdstatic.com/catalog/pdfImages/80/809d85da-1a78-562f-943a-56bcda6283e5.pdf) covers the KH1490 and its smaller versions. It doesn't cover our autofocus.

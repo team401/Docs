@@ -3,7 +3,8 @@ title: "Omio X8 Router"
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
-import UpgradeTable from '~/components/UpgradeTable.astro';
+import AfterUpgrade from '~/components/AfterUpgrade.astro';
+import BeforeUpgrade from '~/components/BeforeUpgrade.astro';
 
 The Omio X8-2200L is our CNC router. It cuts flat parts from aluminum plate, polycarbonate, Delrin and wood, and it drills and slots tube. A Windows PC running Mach3 controls it.
 
@@ -13,24 +14,35 @@ Read [Safety](/fabrication/omio-x8/safety/) first, and have a mentor with you fo
 
 <CardGrid>
   <LinkCard title="Run a job" description="Every step from file to finished part" href="/fabrication/omio-x8/running/" />
-  <LinkCard title="Set the zero" description="Probe X and Y, then touch off Z" href="/fabrication/omio-x8/zeroing/" />
+  <LinkCard title="Set the zero" description="Tell the router where your part is" href="/fabrication/omio-x8/zeroing/" />
   <LinkCard title="Checklists" description="Before, during and after a job" href="/fabrication/omio-x8/checklists/" />
   <LinkCard title="Something is wrong" description="Symptoms and fixes" href="/fabrication/omio-x8/troubleshooting/" />
 </CardGrid>
 
 ## How a job goes
 
+<BeforeUpgrade id="probe">
+
+1. [Start and home the router](/fabrication/omio-x8/startup/).
+2. [Hold the stock](/fabrication/omio-x8/workholding/) so it can't move.
+3. [Fit the cutter](/fabrication/omio-x8/tool-changes/).
+4. [Set X, Y and Z zero](/fabrication/omio-x8/zeroing/).
+5. [Run the program in the air](/fabrication/omio-x8/running/#run-it-in-the-air).
+6. [Set Z again and cut](/fabrication/omio-x8/running/#cut).
+
+</BeforeUpgrade>
+
+<AfterUpgrade id="probe">
+
 ![Eight steps: check, home, hold the stock, probe X and Y, swap to the cutter, set Z, air cut, then cut](./images/job-flow.svg)
+
+</AfterUpgrade>
 
 ## Which way is which
 
 ![From above, X plus is to the right and Y plus is away from you. From the front, Z plus is up](./images/axes.svg)
 
 These docs describe directions as you see them standing at the front. Machine Z 0 is the top of travel, so machine Z numbers are negative everywhere below that.
-
-## What is connected to what
-
-![The PC controls the control box by USB. The control box runs the motors, spindle and mister, and reads the probe. The water cooler runs on its own](./images/system.svg)
 
 ## Specifications
 
@@ -44,8 +56,4 @@ These docs describe directions as you see them standing at the front. Machine Z 
 | Positioning accuracy | 0.05 mm (0.002 in) |
 | Weight | 90 kg (200 lb) |
 
-## Upgrades
-
-The router is being overhauled. Pages here describe how it works **once an upgrade is installed**, with a note saying what to do until then.
-
-<UpgradeTable />
+These pages match the router as it is now, and change when an [upgrade](/fabrication/omio-upgrades/) is finished.

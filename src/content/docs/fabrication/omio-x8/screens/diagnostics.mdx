@@ -2,6 +2,8 @@
 title: "Diagnostics page"
 ---
 
+import AfterUpgrade from '~/components/AfterUpgrade.astro';
+
 Look here when something doesn't work. The lights show what Mach3 sees from the machine, live.
 
 ![The Diagnostics page with numbered areas](../images/diagnostics-screen.png)
@@ -21,6 +23,15 @@ Look here when something doesn't work. The lights show what Mach3 sees from the 
 ## Quick tests
 
 - **Touch plate:** touch the clip to the plate. **PROBE IN** should come on.
-- **3D probe:** push the stylus gently. **PROBE IN** should come on, then go off when you let go.
 - **E-stop:** press it. **E-STOP** should come on.
+<AfterUpgrade id="probe">
+
+- **3D probe:** push the stylus gently. **PROBE IN** should come on, then go off when you let go.
+
+</AfterUpgrade>
+
+<AfterUpgrade id="mister">
+
 - **Mister:** type `M7` in MDI, and watch an output come on. Type `M9`, and it should go off.
+
+</AfterUpgrade>

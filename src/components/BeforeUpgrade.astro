@@ -1,0 +1,16 @@
+---
+/**
+ * Shows what's inside until an Omio upgrade is finished. Pair it with
+ * AfterUpgrade, so the router's pages always match the machine as it is today.
+ * Both read `done` in src/data/omio-upgrades.json. Don't put headings inside,
+ * because the page's table of contents would list them even while they're hidden.
+ */
+import { isDone } from '~/data/omio-upgrades';
+
+interface Props {
+  id: string;
+}
+const show = !isDone(Astro.props.id);
+---
+
+{show && <slot />}
