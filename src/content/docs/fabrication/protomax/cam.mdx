@@ -1,0 +1,75 @@
+---
+title: "Prepare the file"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Part Exporter CAM](https://cam.partexporter.app/waterjet/) turns your drawing into a tool path that the machine can follow. It runs in the browser, so you can do this on any computer before you go to the machine.
+
+## Export from Onshape
+
+1. Right-click the flat face of the part and choose **Export as DXF/DWG**.
+2. Choose **DXF** and name it after the part, such as `gusset`.
+
+## Import the part
+
+<Steps>
+
+1. Open [cam.partexporter.app/waterjet](https://cam.partexporter.app/waterjet/). Check that **Mode** says **Waterjet · ProtoMAX**.
+
+2. Under **Library**, click **Import file** and pick your DXF. The part goes onto the bed by itself.
+
+3. **Check the size** under the part's name. If it's 25.4 times too big or small, open **Jet and cutting** and change **DXF units**.
+
+</Steps>
+
+![The Library with a gusset imported. Its size, 5.000 by 5.000 inches, is under its name](./images/cam-import.png)
+
+## Set the material
+
+Type the **Sheet material** and **Sheet thickness**. You can't download the file without them.
+
+![Job and output, with Waterjet ProtoMAX, Aluminum 6061 and 0.125 inches filled in](./images/cam-job.png)
+
+These only label the file. You still have to set the real material and thickness in MAKE at the machine.
+
+## Place the part and add tabs
+
+<Steps>
+
+1. **Move the part in from the edge of the bed.** It starts right in the corner, which leaves no scrap around it. Click **Select**, then drag the part by one of its **lines**.
+
+2. **Need more than one?** Select the part and click **Copy**. Drag the copies apart. The **90°** and **Mirror** buttons can help them fit.
+
+3. **Add tabs.** Click **Tab**, then click the part's outside line where you want one. Two or three are enough for most parts. Without them, a part can fall between the slats, or tip up and break the nozzle.
+
+</Steps>
+
+![The bed with a gusset moved in from the corner and three small tabs on its outside edge](./images/cam-bed.png)
+
+The small notches on the outside edge are the tabs. **Undo** takes back your last change.
+
+## Set the quality
+
+Every line starts at quality 3, which is right for most parts. To change one, open **Cut order and quality**. The list has every hole and outside edge.
+
+| Quality | Use it for |
+| --- | --- |
+| 1 | Cutting scrap apart |
+| 3 | Most parts |
+| 5 | The few edges that have to be very smooth. It is much slower |
+
+![Cut order and quality, with ten holes and one outside edge all set to Q3](./images/cam-quality.png)
+
+## Check it and download
+
+- [ ] The part and its clamps fit in 12 x 12 in.
+- [ ] Every hole and edge is there. If there's a **notice** under the bed, open it and read it. Lines that don't close are left out.
+- [ ] The orange **Lead** lines start in scrap, not on the part.
+- [ ] Holes come first in the cut order and the outside comes last.
+- [ ] Holes that need an exact fit are drawn small, so you can ream or bore them.
+- [ ] A mentor has looked at it.
+
+Click **Download OMX**. The file name has the material, thickness and part in it, such as `aluminum-6061_0.125in_gusset-x1.omx`. Get that file onto the waterjet's computer.
+
+You don't need to allow for the width of the jet. MAKE does that with its **tool offset**.
