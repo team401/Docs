@@ -28,5 +28,11 @@
     "name": "Chop saw",
     "about": "Evolution Rage 2 for cutting tube, bar and angle to length",
     "sidebar": [{ "slug": "", "label": "Overview" }, "safety", "operation", "tube-jig", "maintenance", "troubleshooting"]
+  },
+  {
+    "slug": "grinder",
+    "name": "Pedestal grinder",
+    "about": "Grinding wheel for steel, and a wire wheel for rust and paint",
+    "sidebar": [{ "slug": "", "label": "Overview" }, "safety", "operation", "maintenance", "troubleshooting"]
   }
 ]
