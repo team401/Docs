@@ -22,5 +22,11 @@
     "name": "CO2 laser",
     "about": "Laser cutter for plywood, acrylic and cardboard, run from LightBurn",
     "sidebar": [{ "slug": "", "label": "Overview" }, "safety", "startup", "lightburn", "operation", "maintenance", "troubleshooting"]
+  },
+  {
+    "slug": "chop-saw",
+    "name": "Chop saw",
+    "about": "Evolution Rage 2 for cutting tube, bar and angle to length",
+    "sidebar": [{ "slug": "", "label": "Overview" }, "safety", "operation", "tube-jig", "maintenance", "troubleshooting"]
   }
 ]
