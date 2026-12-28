@@ -177,13 +177,15 @@ test('link preview bots get a card, and nothing else', async () => {
     const text = await response.text();
     assert.match(text, /property="og:title" content="Nuts &amp; bolts"/u);
     assert.match(text, /property="og:description" content="Say &quot;hi&quot; &lt;b&gt;"/u);
-    assert.match(text, /property="og:image" content="https:\/\/docs\.team401\.org\/link-preview\.png"/u);
+    assert.match(text, /property="og:image" content="https:\/\/docs\.team401\.org\/link-preview\/plan\.png"/u);
     assert.doesNotMatch(text, /private words/u);
     assert.equal((await get('/plan', bot)).headers.get('location'), '/plan/');
     for (const path of ['/pagefind/pagefind.js', '/_astro/x.webp', '/manuals/x.pdf'])
       assert.equal((await get(path, bot)).status, 401, path);
   }
-  assert.equal((await get('/link-preview.png', { accept: 'image/*' })).status, 200);
+  assert.equal((await get('/link-preview/plan.png', { accept: 'image/*' })).status, 200);
+  for (const path of ['/link-preview/../plan/', '/link-preview/plan/', '/link-preview/x.png/plan', '/link-preview/%2e%2e%2fplan.png'])
+    assert.equal((await get(path, { accept: '*/*' })).status, 401, path);
   const person = { ...page, 'user-agent': 'Mozilla/5.0 (iPhone) Safari/604.1' };
   assert.equal((await get('/plan/', person)).status, 303);
 });

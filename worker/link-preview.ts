@@ -1,13 +1,14 @@
 /**
  * Lets chat apps show a card for a link to the docs. Their bots can't sign in,
- * so they get a page with only the title, description and logo.
+ * so they get a page with only the title, description and picture.
  *
  * Anyone can claim to be one of these bots, so never put more than that here.
  */
 const BOTS =
   /facebookexternalhit|facebot|twitterbot|slackbot|discordbot|linkedinbot|telegrambot|skypeuripreview|^whatsapp\//iu;
 
-export const PREVIEW_IMAGE = '/link-preview.png';
+/** The pictures made by src/pages/link-preview. Bots load these without signing in. */
+export const isPreviewImage = (path: string) => /^\/link-preview\/[\w/-]+\.png$/u.test(path);
 
 export function isPreviewBot(request: Request) {
   return BOTS.test(request.headers.get('user-agent') ?? '');
@@ -33,17 +34,20 @@ export async function previewCard(url: URL, assets: Fetcher) {
     .transform(page)
     .arrayBuffer();
 
+  // Pages that don't exist get the home page's picture.
+  const slug = (page.ok && found['og:title'] && url.pathname.replace(/^\/|\/$/gu, '')) || 'index';
+  const title = found['og:title'] || '401 Docs';
   const tags = {
     'og:site_name': '401 Docs',
     'og:type': 'article',
     'og:url': url.origin + url.pathname,
-    'og:title': found['og:title'] || '401 Docs',
+    'og:title': title,
     'og:description': found['og:description'] || 'Documentation from FRC Team 401, Copperhead Robotics.',
-    'og:image': url.origin + PREVIEW_IMAGE,
+    'og:image': `${url.origin}/link-preview/${slug}.png`,
     'og:image:type': 'image/png',
     'og:image:width': '1200',
     'og:image:height': '630',
-    'og:image:alt': 'Team 401 logo',
+    'og:image:alt': `${title}, Team 401 Docs`,
   };
   const lines = Object.entries(tags).map(
     ([name, value]) => `    <meta property="${name}" content="${escapeText(value)}" />`,

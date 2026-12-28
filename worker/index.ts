@@ -1,5 +1,5 @@
 import { finishSignIn, isSignedIn, messagePage, safeNextPath, startSignIn } from './auth';
-import { isPreviewBot, PREVIEW_IMAGE, previewCard } from './link-preview';
+import { isPreviewBot, isPreviewImage, previewCard } from './link-preview';
 
 interface Env {
   ASSETS: Fetcher;
@@ -16,7 +16,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     url.protocol = 'https:';
     return Response.redirect(url.toString(), 301);
   }
-  if (url.pathname === '/robots.txt' || url.pathname === PREVIEW_IMAGE) return env.ASSETS.fetch(request);
+  if (url.pathname === '/robots.txt' || isPreviewImage(url.pathname)) return env.ASSETS.fetch(request);
   if (url.pathname === '/auth/start') return startSignIn(request, url.searchParams.get('next') ?? '/');
   if (url.pathname === '/auth/callback') return finishSignIn(request, env.SESSION_SECRET);
 

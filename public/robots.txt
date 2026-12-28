@@ -1,5 +1,5 @@
 # These bots draw the card when someone shares a link. They only get a page's
-# title, description and logo.
+# title, description and picture.
 User-agent: facebookexternalhit
 User-agent: Facebot
 User-agent: Twitterbot
