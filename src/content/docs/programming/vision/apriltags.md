@@ -1,5 +1,6 @@
 ---
 title: "Using AprilTags"
+description: Use AprilTags to find where the robot is on the field.
 ---
 
 AprilTags are a vital part of the modern FRC control system. They allow a robot to localize itself on the field without relying on dead-reckoning. Use the topics on this document to set up a robust AprilTag localization system.

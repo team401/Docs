@@ -1,5 +1,6 @@
 ---
 title: "Common PhotonVision Problems"
+description: Fixes for common PhotonVision camera and connection problems.
 ---
 
 ## When I select one of my cameras, the feed doesn't change, and my settings don't persist

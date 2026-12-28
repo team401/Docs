@@ -1,3 +1,17 @@
+# These bots draw the card when someone shares a link. They only get a page's
+# title, description and logo.
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: Twitterbot
+User-agent: Slackbot
+User-agent: Slackbot-LinkExpanding
+User-agent: Discordbot
+User-agent: LinkedInBot
+User-agent: TelegramBot
+User-agent: SkypeUriPreview
+User-agent: WhatsApp
+Allow: /
+
 # These docs are for the team, so keep them out of search engines.
 User-agent: *
 Disallow: /

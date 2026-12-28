@@ -1,5 +1,6 @@
 ---
 title: "Software Development Workflow"
+description: How a code change goes from a GitHub issue to merged.
 ---
 
 This document outlines the process to follow when working on software projects on the team.

@@ -1,5 +1,6 @@
 ---
 title: "What Affects AprilTag Accuracy?"
+description: What we have learned about getting accurate AprilTag poses.
 ---
 
 Strangely, there don't seem to be very comprehensive resources on the factors influencing the accuracy of an AprilTag pose. Here's some information we've been able to accumulate on the topic.

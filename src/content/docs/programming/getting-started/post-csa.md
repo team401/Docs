@@ -1,5 +1,6 @@
 ---
 title: "Post CSA Supplement"
+description: Java features that we use and AP CSA doesn't cover.
 ---
 
 If you've taken AP CSA, you have a pretty good overview of the Java language and its features. However, some Java features are left out. Here's a short overview of the features we use that aren't covered in CSA.

@@ -1,5 +1,6 @@
 ---
 title: "Using Overlayroot"
+description: Protect a coprocessor's files from sudden power loss with overlayroot.
 ---
 
 `overlayroot` is a Linux utility that makes your filesystem appear read-only. If a file is saved or edited, changes will still appear, but the filesystem will reset to some default arrangement after a reboot. Knowing how to enable and disable overlayroot often proves to be a vital skill during competition, in case configurations on the coprocessor need to be changed.
