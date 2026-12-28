@@ -39,7 +39,17 @@ before(async () => {
     script: outputFiles[0].text,
     compatibilityDate: '2026-11-28',
     bindings: { SESSION_SECRET: secret },
-    serviceBindings: { ASSETS: (request) => new Response(`asset ${new URL(request.url).pathname}`) },
+    serviceBindings: { ASSETS: (request) => {
+        const { pathname } = new URL(request.url);
+        if (pathname === '/plan') return new Response(null, { status: 307, headers: { location: '/plan/' } });
+        if (pathname !== '/plan/') return new Response(`asset ${pathname}`);
+        return new Response(
+          '<head><title>x</title><meta property="og:title" content="Nuts &amp; bolts"/>' +
+            "<meta property='og:description' content='Say \"hi\" <b>'/></head><body>private words</body>",
+          { headers: { 'content-type': 'text/html; charset=utf-8' } },
+        );
+      },
+    },
     outboundService: async (request) => {
       sent = { url: request.url, body: await request.json() };
       return reply();
@@ -150,6 +160,34 @@ test('a preview uses staging sign-in, and its session only works there', async (
   assert.equal((await get('/', signedIn)).status, 303);
   assert.equal((await get('/', page, preview)).status, 303);
   assert.equal((await get('/_astro/x.webp', { accept: '*/*' }, preview)).status, 401);
+});
+
+test('link preview bots get a card, and nothing else', async () => {
+  const agents = [
+    'Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)',
+    'Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)',
+    'Mozilla/5.0 (Macintosh) AppleWebKit/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0',
+    'WhatsApp/2.23.20.0',
+  ];
+  for (const agent of agents) {
+    const bot = { accept: '*/*', 'user-agent': agent, range: 'bytes=0-10' };
+    const response = await get('/plan/?a=1', bot);
+    assert.equal(response.status, 200, agent);
+    assert.equal(response.headers.get('x-robots-tag'), 'noindex');
+    const text = await response.text();
+    assert.match(text, /property="og:title" content="Nuts &amp; bolts"/u);
+    assert.match(text, /property="og:description" content="Say &quot;hi&quot; &lt;b&gt;"/u);
+    assert.match(text, /property="og:image" content="https:\/\/docs\.team401\.org\/link-preview\/plan\.png"/u);
+    assert.doesNotMatch(text, /private words/u);
+    assert.equal((await get('/plan', bot)).headers.get('location'), '/plan/');
+    for (const path of ['/pagefind/pagefind.js', '/_astro/x.webp', '/manuals/x.pdf'])
+      assert.equal((await get(path, bot)).status, 401, path);
+  }
+  assert.equal((await get('/link-preview/plan.png', { accept: 'image/*' })).status, 200);
+  for (const path of ['/link-preview/../plan/', '/link-preview/plan/', '/link-preview/x.png/plan', '/link-preview/%2e%2e%2fplan.png'])
+    assert.equal((await get(path, { accept: '*/*' })).status, 401, path);
+  const person = { ...page, 'user-agent': 'Mozilla/5.0 (iPhone) Safari/604.1' };
+  assert.equal((await get('/plan/', person)).status, 303);
 });
 
 test('without the secret, the site shows an error and not the docs', async () => {

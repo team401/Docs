@@ -1,5 +1,6 @@
 ---
 title: "Contributing to 401 Docs"
+description: Fix a page in your browser, or run the docs on your own computer.
 ---
 
 import { FileTree, Steps } from '@astrojs/starlight/components';
@@ -77,11 +78,12 @@ Do this for bigger changes, so you can see them as you work.
 
 1. Create a `.md` file in the right folder under `src/content/docs/`. The file path becomes the web address.
 
-2. Start it with a title. Don't add a `#` heading for the title, because the site does that for you.
+2. Start it with a title and a one-line description. The description shows when someone shares a link to the page, even to people who aren't signed in. Don't add a `#` heading for the title, because the site does that for you.
 
    ```md
    ---
    title: "My New Page"
+   description: What this page helps you do.
    ---
 
    Your first paragraph goes here.

@@ -37,6 +37,8 @@ The session is a signed cookie, so there is no database. It lasts 4 hours. After
 
 The `@team401/auth-worker` package isn't used here because it needs a D1 database.
 
+Links shared in Slack, Discord, iMessage and similar apps show a card. The bots that draw it can't sign in, so `worker/link-preview.ts` gives them only a page's title, description and picture. `src/pages/link-preview/` draws the pictures when the site builds. Anyone can pretend to be one of those bots, so treat titles and descriptions as public.
+
 `npm run dev` has no sign-in, because it only runs on your computer.
 
 ## Deployment

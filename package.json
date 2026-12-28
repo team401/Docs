@@ -29,9 +29,11 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@cloudflare/workers-types": "^5.20261223.1",
+    "@expo-google-fonts/inter": "^0.4.3",
     "esbuild": "^0.28.2",
     "markdownlint-cli2": "^0.25.0",
     "miniflare": "^5.20261217.1",
+    "satori": "^0.67.1",
     "typescript": "^6.0.3",
     "wrangler": "^4.177.0"
   }

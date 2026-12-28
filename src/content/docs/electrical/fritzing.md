@@ -1,5 +1,6 @@
 ---
 title: "Fritzing"
+description: Draw robot wiring diagrams with Fritzing.
 ---
 
 Team 401 uses [Fritzing](https://fritzing.org/) to draw robot wiring diagrams that show the parts and connections in our control system. Our finished diagrams are in the [Robot-Schematics repository](https://github.com/team401/Robot-Schematics). Look at last year's before you start a new one.
