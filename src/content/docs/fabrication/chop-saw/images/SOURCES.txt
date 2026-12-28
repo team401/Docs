@@ -1,0 +1,39 @@
+# Image sources
+
+All pictures are of the Evolution Rage 2 (355 mm / 14 in) chop saw. Nothing was generated or redrawn, and no image was enlarged beyond its source resolution.
+
+Manual URL: https://www.weldersupply.com/Content/files/ProductPDFs/RAGE2SAWOperatorsManual.pdf
+
+| File | Source | Page | What it shows |
+| --- | --- | --- | --- |
+| `saw.png` | Evolution Rage 2 product page, https://www.evolutionpowertools.com/us/build/chopsaws/rage2/ (archived copy: https://web.archive.org/web/20200310093511/https://www.evolutionpowertools.com/us/build/chopsaws/rage2/). Image file: https://www.evolutionpowertools.com/images/canvas/productpage/productgallery/us/build/rage2/01.jpg | Product page (no page number) | The whole saw. 500 x 500 px, the largest size the source has. |
+| `parts.png` | Manual (URL above) | 14 | "Machine Overview" box with numbered parts 1-6, plus the list that explains each number. Rendered at 200 dpi. |
+| `arbor-lock.png` | Manual (URL above) | 15 | Fig. 3 (arbor lock button, arrow) and Fig. 4 (hex key in the blade bolt / arbor screw, turn arrow), cropped together. Rendered at 200 dpi. |
+| `vise.png` | Manual (URL above) | 17 | Fig. 8: rear vise jaw and its two hex (socket head) screws, with arrows. Rendered at 200 dpi. |
+| `blade.png` | Manual (URL above) | 16 | Fig. 6: fitting the blade on the inner flange and arbor, with the rotation arrows on the blade and upper guard. Rendered at 200 dpi. |
+
+## Full documents
+
+| File | Source | Notes |
+| --- | --- | --- |
+| `rage2-manual.pdf` | https://www.weldersupply.com/Content/files/ProductPDFs/RAGE2SAWOperatorsManual.pdf | The Rage 2 operator's manual (English, 22 pages). This is the manual used for the cropped figures above. |
+| `rage2-parts.pdf` | http://evolutionpowertools.com/us/build/chopsaws/rage2/files/parts/us.pdf | Evolution Rage 2 US (085-0004.02) service parts list and schematic, 2 pages. |
+
+## Changes made for the docs
+
+- parts.png: cropped, with the small second photo and the list removed.
+- arbor-lock.png: split in two. Fig. 3 is arbor-lock.png and Fig. 4 is blade-bolt.png.
+- The PDFs are in public/manuals/.
+- jig.svg and line-up.svg are our own drawings.
+
+## Notes
+
+- The manual's figures are small raster images (about 132 x 132 px each in the PDF). Each manual crop is a 200 dpi render of its page, cropped to the figure (or to the figure pair named above). They are below 1000 px wide because the source does not allow a larger size without enlarging the pictures.
+- The current Evolution product page URL redirects to the newer R355CPS saw, so `saw.png` comes from the archived copy of Evolution's own Rage 2 product page.
+- `trigger.png` is not included: the manual covers the trigger and safety lock button in section 5.4 (page 18), but has no picture of them.
+- `angle.png` is not included: the manual has no picture of the vise turned to an angle. Fig. 8 shows the two screws, and Fig. 9 shows the jaw being repositioned, not angled.
+- Pictures of the lock-down chain (Fig. 1 on page 15, Fig. 7 and Fig. 9 on page 17) were skipped. Fig. 8 and the overview inset show the chain in the background, but the chain is not their subject.
+
+## Jig pictures
+
+- jig-photo.webp (cropped) and jig-on-tube.webp were supplied by the team. The jig is by cadandcookies: https://www.printables.com/model/373487-jig-for-cutting-10-hole-patterned-box-tube

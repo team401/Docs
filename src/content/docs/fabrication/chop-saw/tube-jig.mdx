@@ -1,0 +1,60 @@
+---
+title: "Cut punched tube"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Our punched tube has #10 holes every 1/2 in. This 3D-printed jig uses those holes to set where the cut goes, so you don't have to mark each piece.
+
+![The jig is a small block with two metal pins in the bottom and .25 on one end](./images/jig-photo.webp)
+
+The jig sits on top of the tube, with its two pins in two holes. The number on each end is how far the tube goes past the center of the last pinned hole:
+
+| End | Where the tube ends |
+| --- | --- |
+| **.25** | 1/4 in past the hole, halfway to the next one |
+| **.5** | 1/2 in past the hole, through the middle of the next one |
+
+![The jig on top of a tube, with its .5 end lined up with the end of the tube](./images/jig-on-tube.webp)
+
+The jig is cadandcookies' [Jig for Cutting #10 Hole-Patterned Box Tube](https://www.printables.com/model/373487-jig-for-cutting-10-hole-patterned-box-tube).
+
+## Use the jig
+
+Keep the part on the **left** of the blade and the scrap on the right. The jig goes on the part you're keeping and touches the blade, so the whole cut comes out of the scrap.
+
+![Seen from above: the jig sits on the part on the left and touches the side of a tooth, and the scrap is on the right](./images/jig.svg)
+
+<Steps>
+
+1. **Check the saw** and [brush off the chips](/fabrication/chop-saw/operation/#set-up).
+
+2. **Look at your part in CAD.** Count its holes, and check whether it ends 1/4 in or 1/2 in past the last one.
+
+3. **Set the jig on top of the tube**, on the side you're keeping, with that number facing the blade. Both pins should drop in without force, and the jig should sit flat. If it doesn't, clear the chips out of the holes.
+
+4. **Count the holes again** on the tube. Being one hole off is the easiest mistake to make.
+
+5. **Place the tube** in the vise with the part on the left, and hold up the long end.
+
+6. **Lower the blade with your fingers off the trigger**, and slide the tube until the jig touches the left side of the blade. It should touch the **side of a tooth**, because the teeth stick out a little past the rest of the blade.
+
+7. **Tighten the vise** on the left side without moving the tube. The scrap on the right stays loose.
+
+8. **Raise the blade and take the jig off.** The spinning teeth would cut into it.
+
+9. [Make the cut](/fabrication/chop-saw/operation/#cut).
+
+10. **Check the first part.** Count its holes, then measure from the last hole to the cut end and compare it with CAD.
+
+</Steps>
+
+To cut the other end, turn the tube around so the part is on the left again.
+
+## Print a new jig
+
+1. **Set the design's kerf to 0.** The designer's default is 1/32 in, which is for a different way of lining it up.
+2. Export and print it, then press in the two dowel pins.
+3. Cut a test piece and measure it before you use the jig for robot parts.
+
+Replace the jig if it's cracked, a pin is loose, or the edge that touches the blade is worn or cut.
