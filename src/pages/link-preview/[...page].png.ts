@@ -1,6 +1,6 @@
 /**
  * Draws the picture for each page's link preview while the site builds.
- * The Worker shows these without a sign-in, so they only hold a page's title.
+ * src/route-data.ts adds the picture to its page.
  */
 import { readFile } from 'node:fs/promises';
 import type { APIRoute, GetStaticPaths } from 'astro';

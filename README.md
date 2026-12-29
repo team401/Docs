@@ -24,22 +24,18 @@ Pages are in `src/content/docs/`. See the [contributing guide](src/content/docs/
 | `npm run preview` | Serve the built site locally |
 | `npm run lint` | Check Markdown style. `npm run lint:fix` fixes what it can |
 | `npm run typecheck` | Check the Astro and TypeScript files |
-| `npm test` | Check that the site can't be read without signing in |
+| `npm test` | Check that the Worker serves the site and its redirects |
 | `npm run check` | Run every check above, the same as Cloudflare does |
 | `npm run deploy` | Build and deploy to Cloudflare |
 | `npm run preview:cloudflare` | Upload the built site as a Cloudflare preview. Cloudflare runs this for each branch |
 
-## Sign-in
+## Who can read it
 
-Only Team 401 members can read the site. A small Worker in `worker/` checks every request, including pictures and search data, and sends signed-out visitors to [auth.team401.org](https://auth.team401.org).
+The site is public, and search engines can list it. Never add passwords, keys or personal details.
 
-The session is a signed cookie, so there is no database. It lasts 4 hours. After that, the browser checks with auth.team401.org again. Members who are still signed in there come straight back, and removed members don't.
+A small Worker in `worker/` serves the site. It adds security headers, moves `http` visits to `https` and fixes links to the old site.
 
-The `@team401/auth-worker` package isn't used here because it needs a D1 database.
-
-Links shared in Slack, Discord, iMessage and similar apps show a card. The bots that draw it can't sign in, so `worker/link-preview.ts` gives them only a page's title, description and picture. `src/pages/link-preview/` draws the pictures when the site builds. Anyone can pretend to be one of those bots, so treat titles and descriptions as public.
-
-`npm run dev` has no sign-in, because it only runs on your computer.
+Links shared in Slack, Discord, iMessage and similar apps show a card. `src/pages/link-preview/` draws the pictures when the site builds, and `src/route-data.ts` adds them to each page.
 
 ## Deployment
 
@@ -58,10 +54,6 @@ The site is live at docs.team401.org. Merging to `main` deploys it. The address 
 
 Still to do: turn off GitHub Pages and delete the `gh-pages` branch, which still holds a copy of the old site.
 
-The sign-in cookie is signed with the Worker's `SESSION_SECRET`, which is already set. To replace it, run `openssl rand -base64 48 | npx wrangler secret put SESSION_SECRET`. That signs everyone out.
-
 ### Previews
 
-Each branch gets its own address, ending in `team401-docs.team-401-resources.workers.dev`. Previews need a sign-in too, but they use auth-staging.team401.org, so you need an account there. It already accepts the team's `workers.dev` addresses.
-
-Previews have their own `SESSION_SECRET`. To replace it, run `openssl rand -base64 48 | npx wrangler preview base-config secret put SESSION_SECRET`, then push to the branch again. Never use the live secret. A session only works on the address that made it.
+Each branch gets its own address, ending in `team401-docs.team-401-resources.workers.dev`. Anyone with the link can open a preview, but search engines are told to skip them.
