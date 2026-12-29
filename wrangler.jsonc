@@ -7,19 +7,16 @@
   "assets": {
     "directory": "dist",
     "binding": "ASSETS",
-    // Every request goes through the sign-in check. Do not turn this off.
+    // The Worker adds headers and redirects old links, so it sees every request.
     "run_worker_first": true,
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page"
   },
-  // Signs the sign-in cookie. Set it with `npx wrangler secret put SESSION_SECRET`.
-  "secrets": { "required": ["SESSION_SECRET"] },
   // The live site only answers here. A route keeps the existing DNS record in place.
   "routes": [{ "pattern": "docs.team401.org/*", "zone_name": "team401.org" }],
   "workers_dev": false,
-  // Each pull request gets its own preview address. The sign-in check runs there too.
+  // Each pull request gets its own preview address.
   "preview_urls": true,
-  // Previews get their own SESSION_SECRET, never the live one. See the README.
   "previews": { "observability": { "enabled": true } },
   "observability": { "enabled": true }
 }

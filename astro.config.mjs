@@ -58,6 +58,7 @@ export default defineConfig({
       logo: { src: './src/assets/logo.png', alt: 'Team 401' },
       favicon: '/favicon.png',
       customCss: ['./src/styles/team401.css'],
+      routeMiddleware: './src/route-data.ts',
       lastUpdated: true,
       editLink: { baseUrl: 'https://github.com/team401/Docs/edit/main/' },
       social: [
