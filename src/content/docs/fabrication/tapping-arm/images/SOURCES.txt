@@ -1,0 +1,61 @@
+# Image sources
+
+The photos are of the MRCM MR-DS16 electric tapping arm (touchscreen version, M3-M16). The screens are from a general tapping machine manual that doesn't name the DS16. hole-depth.svg is our own drawing. Nothing was generated, redrawn, retouched or upscaled, and no watermark was removed. MRCM gave Team 401 permission to use its photos.
+
+File format rule used here: screens are PNG. Photos keep the source format, so their extension is `.jpg` (the names in the request were written with `.png`; the extension was changed to match the photo format). Where a photo came from a PDF, the embedded image was extracted and kept as JPEG.
+
+Manual URL: https://www.toolots.com/media/attachment/file/N/E/NEW%20TAPPING%20MACHINE%20USER%20MANUAL.pdf
+Catalogue URL: https://cordefer.pt/wp-content/uploads/2025/05/MRCM.pdf
+Product page URL: https://www.zjmrcm.com/products/tapping-machines-mr-ds16/
+
+| File | Source | Page | What it shows |
+| --- | --- | --- | --- |
+| `screen-ordinary.png` | Touchscreen manual (URL above), embedded image, extracted with `pdfimages -png` | PDF page 1 | "Ordinary Operation" screen: thread select, tapping pitch, tapping depth, tapping speed, torque setting, actual depth, return speed, count, Manual button, "Ordinary Operation" tab active. 1337 x 758 px, no crop. |
+| `screen-deep-hole.png` | Touchscreen manual (URL above), embedded image, extracted with `pdfimages -png` | PDF page 3 | "Deep Hole Operation" screen: tapping cycles, return depth, "Deep Hole Operation" tab active. 1337 x 758 px, no crop. |
+| `screen-user.png` | Touchscreen manual (URL above), embedded image, extracted with `pdfimages -png` | PDF page 6 | "User Parameter" screen: hole bottom delay, cycles, motor direction, cycle interval, retreat more cycles, user parameter initialization, Torque Protect OFF, After Torque Protection - Automatic Back OFF, Back. 1337 x 758 px, no crop. |
+| `arm.jpg` | MRCM catalogue (URL above), embedded image on PDF page 11 (printed pages 18-19), headed "MR-DS16 ELECTRIC TAPPING MACHINE(TOUCH-SCREEN)". Image URL: extracted from the PDF (no separate image URL). | PDF page 11 | The whole MR-DS16 touchscreen arm: yellow arm, motor head (universal head fitted), black handle, touchscreen controller and base. 1037 x 839 px, no crop. |
+| `head-universal.jpg` | MRCM catalogue (URL above), embedded image on PDF page 11, labelled "Universal head" in the MR-DS16 block. Image URL: extracted from the PDF with `pdfimages -j` (original JPEG bytes). | PDF page 11 | Close-up of the universal (tilting) head with collet. 158 x 211 px, no crop, original size kept. |
+| `head-vertical.jpg` | MRCM catalogue (URL above), embedded image on PDF page 11, labelled "Vertical head" in the MR-DS16 block. Image URL: extracted from the PDF with `pdfimages -j` (original JPEG bytes). | PDF page 11 | Close-up of the vertical head with collet. 158 x 212 px, no crop, original size kept. |
+| `collets.jpg` | MRCM catalogue (URL above), embedded image on PDF page 11, labelled "Collet: 1 set" in the MR-DS16 block. Image URL: extracted from the PDF. | PDF page 11 | Set of tap collets in a case. 247 x 203 px, no crop, original size kept (black-and-white photo as printed in the catalogue). |
+
+## Details and cropping
+
+- `screen-ordinary.png`: PDF page 1, embedded image (page 1, second image). Extracted with `pdfimages -png`. No crop was needed: the embedded image contains only the screen, with no bezel or page text. Lossless PNG was about 580 KB, so it was reduced to 256 colours with `pngquant` (quality 88-100) to go under 500 KB. Pixel size is unchanged. No password, "Machine Parameter" screen or wiring photo is shown.
+- `screen-deep-hole.png`: PDF page 3, embedded image. Extracted with `pdfimages -png`. No crop. Same `pngquant` step to go under 500 KB. Pixel size unchanged.
+- `screen-user.png`: PDF page 6, embedded image. Extracted with `pdfimages -png`. No crop. Same `pngquant` step. No password is shown.
+- `arm.jpg`: PDF page 11 of 22, embedded image 1037 x 839 px (object 498) plus its transparency mask (object 498). The picture was composited onto white, which is the catalogue page background, and saved as JPEG (quality 95) to keep the original JPEG format. No crop. This is the largest photo of the whole machine found in the listed sources (the product page photos are 577 x 434 px).
+- `head-universal.jpg`, `head-vertical.jpg`: PDF page 11, the two small head photos in the MR-DS16 block. Extracted with `pdfimages -j`, so these are the original embedded JPEG files with no re-encoding. The source is smaller than 800 px; the real size is kept. The product page has colour versions of the same two pictures, but smaller (118 x 162 px and 120 x 162 px, .webp).
+- `collets.jpg`: PDF page 11, "Collet: 1 set" photo, 247 x 203 px, with its transparency mask (object 503). Composited onto white and saved as JPEG (quality 95). It is grayscale in the catalogue. The product page has a colour version, but smaller (182 x 152 px, .webp).
+
+## Licence and reuse terms
+
+MRCM told the team in December 2026 that we can use any of its photos. The terms printed in each source are below.
+
+- Touchscreen manual (toolots.com PDF): none stated.
+- MRCM catalogue (cordefer.pt PDF): none stated. The pages carry the MRCM mark and www.zjmrcm.com.
+- MRCM product page (zjmrcm.com): no open licence. The page footer says "Copyright © Zhejiang Meiri Intelligent Machinery Co.,Ltd All Rights Reserved."
+- MRCM made-in-china.com store (zjmrcm.en.made-in-china.com): no open licence; the store pages state "Copyright ... All Rights Reserved". Checked for extra photos, but not used for any final file: each MR-DS16 listing has only one small (about 160 px) copy of the same studio photo, and the DS16 push-button/3-arm listings were not used.
+- MRCM alibaba.com store (mrcm.en.alibaba.com): blocked by an anti-bot page; no images could be read.
+
+## Full documents
+
+Not saved here, because only image files were requested. The PDFs used are the touchscreen manual (7 pages) and the MRCM catalogue (22 pages) at the URLs above. The product page photos were used directly from zjmrcm.com.
+
+## Missing pictures
+
+- `tapping.png` (arm tapping a clamped part, no gloves, no hands near the tap): missing. None of the listed sources has a photo of the MR-DS16 tapping a clamped part:
+  - the touchscreen manual has only screen images and the wiring photo;
+  - the MRCM catalogue has only studio photos on page 11 (the whole arm, two heads, the collet set, and the push-button and 3-arm versions);
+  - the MRCM product page has four studio photos only (front, touchscreen close-up, rear/base, arm on a cabinet);
+  - the MRCM made-in-china.com store listings each have one studio photo only;
+  - the MRCM alibaba.com store page could not be opened.
+  No substitute was used.
+
+## Not sure about / notes
+
+- `arm.jpg` name: the request listed `arm.png`, but the rule "for photos, keep the original format and change the extension in the name to match" was followed, so the photo is `arm.jpg` (and the other photos are `.jpg`). The three manual screens are `.png` as requested.
+- 110 V version: the sources do not give photos that say "110 V". The catalogue page 11 lists the MR-DS16 as touchscreen with 110V/220V; the appearance of the 110 V and 220 V machines is the same in the sources. The product page notes "Head type and control version may vary."
+- `arm.jpg` shows the universal head fitted. The product page "front" and "workbench" photos show the vertical head. Both heads are MR-DS16 options.
+- `head-universal.jpg`, `head-vertical.jpg` and `collets.jpg` are all below 800 px wide because the listed sources have no larger versions of these subjects. They are kept at the real source size (or crop, for crops) and are not upscaled.
+- The embedded screen images in the manual are 1337 x 758 px photos of the screen. Screens were reduced to 256 colours with pngquant to meet the 500 KB limit; no resizing was done.
+- Skipped on purpose: the "Machine Parameter" screen (manual page 5), the wiring photo (manual page 7), and the catalogue page 11 pictures of the push-button and 3-arm versions and the DS24/DS30/DS36/DS48 section.

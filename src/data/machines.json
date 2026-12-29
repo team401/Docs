@@ -34,5 +34,11 @@
     "name": "Pedestal grinder",
     "about": "Grinding wheel for steel, and a wire wheel for rust and paint",
     "sidebar": [{ "slug": "", "label": "Overview" }, "safety", "operation", "maintenance", "troubleshooting"]
+  },
+  {
+    "slug": "tapping-arm",
+    "name": "Tapping arm",
+    "about": "MRCM DS16 electric arm for threading drilled holes, M3 to M16",
+    "sidebar": [{ "slug": "", "label": "Overview" }, "safety", "operation", "screen", "maintenance", "troubleshooting"]
   }
 ]

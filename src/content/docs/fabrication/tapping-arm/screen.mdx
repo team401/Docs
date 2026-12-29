@@ -1,0 +1,87 @@
+---
+title: "Screen settings"
+description: What each setting on the tapping arm's touchscreen does.
+---
+
+The buttons along the bottom switch between four screens. You only need **Ordinary Operation** for most holes.
+
+All depths are in **millimeters**.
+
+:::note
+This page follows a [general manual](https://www.toolots.com/media/attachment/file/N/E/NEW%20TAPPING%20MACHINE%20USER%20MANUAL.pdf) for this type of machine. If a name on your screen is different, [fix this page](/contributing/).
+:::
+
+## Ordinary Operation
+
+![Ordinary Operation screen, set to M4 with a 0.7 mm pitch and 15 mm depth](./images/screen-ordinary.png)
+
+The numbers in these pictures are examples. Don't copy them.
+
+| Setting | What it does |
+| --- | --- |
+| Thread Select | Picks a thread, and fills in its pitch and torque |
+| Tapping Pitch | How far the tap moves in one turn. Type it in for a thread that isn't listed |
+| Tapping Depth | How deep the tap goes before it stops |
+| Tapping Speed | How fast it goes in, up to 312 rpm |
+| Return Speed | How fast it comes out |
+| Torque Setting | How hard it can twist before it backs off. It says **off** until you turn on [Torque Protect](#torque-protect) |
+| Actual Depth | How deep the tap is now. It goes back to zero each time you press forward, unless you paused in Auto |
+| Count | How many holes you've done. **Clear** sets it to zero |
+| Manual or Auto | Touch the hand picture to switch |
+
+The machine works out depth by counting turns and multiplying by the pitch. **If the pitch is wrong, the depth is wrong**, and the tap can hit the bottom of the hole.
+
+### Manual or Auto
+
+| Mode | Going in | Coming out |
+| --- | --- | --- |
+| Manual | Hold forward. It stops at the depth, or when you let go | Hold reverse |
+| Auto | Press forward once. It goes to the depth by itself | It waits a moment, then backs out by itself |
+
+To stop partway in Auto, press the button again. The next press carries on to the same depth. It doesn't start from zero.
+
+## Deep Hole Operation
+
+This goes in a few turns, backs up to break the chips, and repeats until it reaches the depth.
+
+![Deep Hole Operation screen, with Tapping Cycles at 5 and Return Depth at 2](./images/screen-deep-hole.png)
+
+| Setting | What it does |
+| --- | --- |
+| Tapping Cycles | How many turns it goes in each time. With a 0.5 mm pitch, 5 turns is 2.5 mm |
+| Return Depth | How many turns it backs up each time |
+
+The manual only describes this happening by itself in Auto mode, so ask a mentor before you use it.
+
+:::caution
+**Torque Protect doesn't work in Deep Hole Operation.** Nothing backs the tap off if it jams.
+:::
+
+## User Parameter
+
+![User Parameter screen, with Torque Protect off](./images/screen-user.png)
+
+| Setting | What it does | Usually |
+| --- | --- | --- |
+| Hole Bottom Delay | How long Auto waits before it backs out | 0.5 s |
+| Cycles | How many times Auto runs from one press. **Keep it at 1**, or it starts again by itself | 1 |
+| Cycle Interval | How long it waits between those runs | Not used at 1 cycle |
+| Retreat More Cycles | Extra turns when backing out, so the tap clears the hole | 1 |
+| Motor Direction | Right for normal threads. Left is only for left-hand taps | Right |
+| Torque Protect | Backs the tap off when it gets too hard to turn | On |
+| After Torque Protection - Automatic Back | The manual doesn't explain this one. Ask a mentor before you change it | Off |
+| User Parameter Initialization | Resets the settings on this screen. Don't press **Enter** next to it by accident | Blank |
+
+The "Usually" numbers are the ones shown in the manual, except for Torque Protect, which we suggest turning on.
+
+### Torque Protect
+
+When the tap reaches the torque limit, the motor stops, backs up a little, and then **keeps tapping**. It helps save taps, but it can still break one that's dull, crooked or at the bottom of a hole.
+
+1. On **User Parameter**, turn on **Torque Protect**.
+2. Go back to **Ordinary Operation** and pick your thread again. The screen fills in a torque.
+3. Test it in scrap.
+
+## Machine Parameter
+
+**Leave this alone.** It holds the motor and gearbox settings, and a wrong number can damage the motor. Only a mentor should open it.

@@ -1,0 +1,97 @@
+---
+title: "Tap a hole"
+description: Drill, clamp, set the screen and tap a hole with the tapping arm, step by step.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+## Drill the hole
+
+The hole has to be the right size before you tap it. Too small breaks the tap. Too big makes weak threads.
+
+| Thread | Drill | Pitch |
+| --- | --- | --- |
+| 8-32 | #29 (0.136 in) | 0.794 mm |
+| 10-32 | #21 (0.159 in) | 0.794 mm |
+| 1/4-20 | #7 (0.201 in) | 1.270 mm |
+| 3/8-16 | 5/16 in | 1.588 mm |
+| M3 x 0.5 | 2.5 mm | 0.5 mm |
+| M4 x 0.7 | 3.3 mm | 0.7 mm |
+| M5 x 0.8 | 4.2 mm | 0.8 mm |
+| M6 x 1.0 | 5.0 mm | 1.0 mm |
+| M8 x 1.25 | 6.8 mm | 1.25 mm |
+
+The pitch is how far the tap moves in one turn. You need it for the screen.
+
+If the hole doesn't go all the way through, **drill it deeper than the threads**. The tip of a tap doesn't cut full threads, and chips need somewhere to go. Leave at least 5 pitches of extra depth, which is about 1/4 in for a 1/4-20.
+
+![Two holes from the side. The tap goes all the way through one, and stops above the bottom of the other](./images/hole-depth.svg)
+
+Countersink the top of the hole a little, so the tap starts more easily.
+
+## Set up
+
+<Steps>
+
+1. **Pick the tap.** Use a **spiral point** tap for a hole that goes through, because it pushes chips out the bottom. Use a **spiral flute** tap for one that doesn't, because it pulls chips out the top. Don't use one that's chipped or dull.
+
+2. **Clamp the part** flat and level. If the hole goes through, leave space below it for the tap.
+
+3. With the power **off**, put the tap in the **collet that fits it**. The round part should be snug, and the square end should sit in the square hole. Our collets are metric, but they fit 10-32 and 1/4-20 taps closely enough. Pick the closest one that the tap slides into, and don't use it if the tap slips or falls out.
+
+   ![A case of tap collets](./images/collets.jpg)
+
+4. Snap the collet into the motor head, then tug on it to check that it's locked.
+
+5. **Check that the tap is square to the part.** Hold a small square next to it and look from two sides. If the head tilts, make sure it's locked.
+
+6. Turn the power on, then touch the screen to open **Ordinary Operation**.
+
+7. **Set the screen.** The [settings page](/fabrication/tapping-arm/screen/) explains each one.
+
+   - **Mode:** Manual
+   - **Thread Select:** your thread. For an inch thread that isn't listed, type its pitch from the table above into **Tapping Pitch**
+   - **Tapping Depth:** how deep the tap goes, in **millimeters** (inches x 25.4)
+   - **Tapping Speed** and **Return Speed:** start at 100 to 150 rpm
+
+8. **Try the buttons with the tap in the air.** Forward should turn a normal tap clockwise, seen from above. Reverse should turn it the other way.
+
+</Steps>
+
+## Tap
+
+:::caution
+Tap a hole in scrap of the same material first, then check it with a bolt.
+:::
+
+<Steps>
+
+1. Put **tapping fluid** on the tap. Don't use it on polycarbonate, because oils can make it crack. Tap polycarbonate dry and slowly.
+
+2. Pull the head over the hole and **rest the tap in the top of it**. The machine measures depth from where the tap is when you press the button.
+
+3. **Hold the forward button** and press down lightly until the tap bites. After that it pulls itself in, so just follow it down.
+
+4. Keep holding until it reaches the depth and **stops by itself**. If it slows down, squeaks or pushes the part around, let go.
+
+5. **Hold the reverse button** until the tap is all the way out. Let the head rise with it, and don't pull.
+
+6. Brush the chips off the tap and add more fluid before the next hole.
+
+</Steps>
+
+:::note
+Each press of the forward button **starts the depth at zero again**. If you let go partway down a hole that doesn't go through, back the tap all the way out and start over. Otherwise it can hit the bottom and break.
+:::
+
+## Deep holes
+
+If a hole is deeper than about twice the tap's diameter, chips can jam the tap. Back it out partway through, brush it off, and start again from the top. The machine can also do this for you with [Deep Hole Operation](/fabrication/tapping-arm/screen/#deep-hole-operation).
+
+## Finish
+
+1. Blow or brush the chips out of the holes. Wear safety glasses, and point the air away from people.
+2. **Check the threads** with a bolt. It should turn in by hand.
+3. Turn the power off, then take out the collet and tap.
+4. Wipe off the tap, and put it and the collet back where they go.
+5. Fold the arm in so nobody walks into it.
